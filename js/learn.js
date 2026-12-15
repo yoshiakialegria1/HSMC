@@ -100,7 +100,7 @@
     }
     lessonsBox.replaceChildren(
       el("h2", null, unit.course),
-      unit.lessons.map((lesson, i) => renderLesson(lesson, i, i === openIndex)));
+      ...unit.lessons.map((lesson, i) => renderLesson(lesson, i, i === openIndex)));
   }
 
   /* Links from the exam review point at a specific lesson, e.g. learn.html?subject=math#lesson-1 */

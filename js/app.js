@@ -54,7 +54,7 @@ function el(tag, attrs, ...children) {
     if (value === false || value == null) continue;
     node.setAttribute(name, value === true ? "" : value);
   }
-  for (const child of children.flat()) {
+  for (const child of children.flat(Infinity)) {
     if (child != null) node.append(child);
   }
   return node;
