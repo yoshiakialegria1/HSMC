@@ -1,11 +1,16 @@
 /*
  * HSMC curriculum registry. Load this first, then the subject files in js/data/.
  *
- * registerSubject({ id, name, icon, desc, strands, grades })
+ * registerSubject({ id, name, icon, desc, kind, strands, grades })
  *   grades:  { 7: unit, 8: unit, ... } — only the grades the subject is taught in.
+ *   kind:    Senior High only: "core" for the core (minor) subjects every strand takes;
+ *            leave it out for applied and strand subjects.
  *   strands: optional list of Senior High strand ids (e.g. ["stem"]). A subject with
  *            strands is offered only to Grade 11–12 learners in one of those strands.
  *            Leave it out for subjects every learner of that grade takes.
+ *
+ * pickUnit(fromId, grade, lessonIndexes, course)
+ *   Builds a unit from some lessons (and their questions) of another subject's unit.
  *
  * extendSubject(id, { 7: { lessons, questions }, ... })
  *   Adds more lessons and questions to a subject that is already registered.
@@ -41,7 +46,7 @@ const CURRICULUM = {};
 function registerSubject(subject) {
   SUBJECTS.push({
     id: subject.id, name: subject.name, icon: subject.icon, desc: subject.desc,
-    strands: subject.strands || null
+    kind: subject.kind || null, strands: subject.strands || null
   });
   CURRICULUM[subject.id] = subject.grades;
 }
@@ -55,6 +60,16 @@ function extendSubject(id, grades) {
       unit.questions.push([q[0], q[1], q[2], q[3], q[4], q[5] + offset, q[6]]);
     });
   });
+}
+
+function pickUnit(fromId, grade, lessonIndexes, course) {
+  const unit = CURRICULUM[fromId][grade];
+  const questions = [];
+  unit.questions.forEach(q => {
+    const position = lessonIndexes.indexOf(q[5]);
+    if (position >= 0) questions.push([q[0], q[1], q[2], q[3], q[4], position, q[6]]);
+  });
+  return { course, lessons: lessonIndexes.map(i => unit.lessons[i]), questions };
 }
 
 function isSenior(grade) {
