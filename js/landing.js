@@ -68,9 +68,11 @@
 
     if (senior) {
       const strandName = STRANDS.find(s => s.id === strand).name;
-      const applied = offered.filter(s => !s.strands);
+      const core = offered.filter(s => s.kind === "core");
+      const applied = offered.filter(s => s.kind !== "core" && !s.strands);
       const specialized = offered.filter(s => s.strands);
       subjectBox.append(...[
+        subjectGroup("Core subjects (minor subjects)", core),
         subjectGroup("Applied subjects", applied),
         subjectGroup(strandName + " strand subjects", specialized)
       ].flat().filter(Boolean));
