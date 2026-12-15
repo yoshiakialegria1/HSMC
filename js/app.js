@@ -22,8 +22,19 @@ const Store = {
 function getPrefs() {
   const prefs = Store.read("prefs", null);
   if (!prefs || !GRADES.includes(prefs.grade) || !Array.isArray(prefs.subjects)) return null;
-  const subjects = SUBJECTS.map(s => s.id).filter(id => prefs.subjects.includes(id));
-  return subjects.length ? { grade: prefs.grade, subjects } : null;
+  let strand = null;
+  if (isSenior(prefs.grade)) {
+    if (!STRANDS.some(s => s.id === prefs.strand)) return null;
+    strand = prefs.strand;
+  }
+  const subjects = subjectsFor(prefs.grade, strand).map(s => s.id).filter(id => prefs.subjects.includes(id));
+  return subjects.length ? { grade: prefs.grade, strand, subjects } : null;
+}
+
+/* "Grade 11 STEM" or "Grade 8" */
+function gradeLabel(grade, strand) {
+  const found = STRANDS.find(s => s.id === strand);
+  return "Grade " + grade + (found ? " " + found.name : "");
 }
 
 /* Pages that need a choice send the learner back to the landing page without one. */

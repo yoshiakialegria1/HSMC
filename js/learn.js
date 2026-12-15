@@ -10,7 +10,7 @@
   const wanted = new URLSearchParams(window.location.search).get("subject");
   let active = prefs.subjects.includes(wanted) ? wanted : prefs.subjects[0];
 
-  document.getElementById("learn-title").textContent = "Grade " + prefs.grade + " lessons";
+  document.getElementById("learn-title").textContent = gradeLabel(prefs.grade, prefs.strand) + " lessons";
   document.getElementById("learn-sub").textContent =
     "Open a lesson, read the explanation and worked examples, then tick it off when you understand it.";
 
