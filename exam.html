@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test exam – HSMC</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">HSMC</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="exam.html" aria-current="page">Test exam</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="exam-intro" class="panel">
+      <h1>Test exam</h1>
+      <p id="intro-text"></p>
+      <div class="actions">
+        <button id="start-exam" class="btn primary">Start exam</button>
+        <a class="btn" href="learn.html">Review lessons first</a>
+      </div>
+    </section>
+
+    <form id="exam-form" hidden>
+      <div class="progress-wrap sticky">
+        <div class="progress-label"><span>Answered</span><span id="answered-text"></span></div>
+        <div class="bar"><div id="answered-bar" class="bar-fill"></div></div>
+      </div>
+      <ol id="questions" class="questions"></ol>
+      <p id="exam-message" class="form-message" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="btn primary">Submit exam</button>
+      </div>
+    </form>
+
+    <section id="exam-results" hidden></section>
+
+    <section id="history" class="panel" hidden></section>
+  </main>
+
+  <footer class="site-footer">HSMC · Your progress is saved in this browser.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Shared helpers used by every page: saved state and small DOM utilities. */
+
+const Store = {
+  read(key, fallback) {
+    try {
+      const raw = localStorage.getItem("hsmc." + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  },
+  write(key, value) {
+    try {
+      localStorage.setItem("hsmc." + key, JSON.stringify(value));
+    } catch (e) {
+      /* storage unavailable (e.g. private mode): the site still works for this visit */
+    }
+  }
+};
+
+/* The learner's choice from the landing page, or null if it is missing or invalid. */
+function getPrefs() {
+  const prefs = Store.read("prefs", null);
+  if (!prefs || !GRADES.includes(prefs.grade) || !Array.isArray(prefs.subjects)) return null;
+  const subjects = SUBJECTS.map(s => s.id).filter(id => prefs.subjects.includes(id));
+  return subjects.length ? { grade: prefs.grade, subjects } : null;
+}
+
+/* Pages that need a choice send the learner back to the landing page without one. */
+function requirePrefs() {
+  const prefs = getPrefs();
+  if (!prefs) window.location.replace("index.html");
+  return prefs;
+}
+
+function subjectById(id) {
+  return SUBJECTS.find(s => s.id === id);
+}
+
+function lessonKey(subjectId, grade, index) {
+  return subjectId + "-" + grade + "-" + index;
+}
+
+/* Create an element: el("p", { class: "hint" }, "text", childNode, ...) */
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs || {})) {
+    if (value === false || value == null) continue;
+    node.setAttribute(name, value === true ? "" : value);
+  }
+  for (const child of children.flat()) {
+    if (child != null) node.append(child);
+  }
+  return node;
+}
+
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function percent(part, total) {
+  return total ? Math.round((part / total) * 100) : 0;
+}
+
+/* Turn a percentage score into a mastery level. */
+function levelFor(pct) {
+  if (pct >= 90) return { label: "Mastered", tone: "good", advice: "Excellent — you know this material well. Try the next grade level or add another subject." };
+  if (pct >= 75) return { label: "Proficient", tone: "good", advice: "Good work. Review the questions you missed to close the last gaps." };
+  if (pct >= 50) return { label: "Developing", tone: "", advice: "You're getting there. Re-read the lessons linked below, then retake the exam." };
+  return { label: "Needs review", tone: "bad", advice: "Go back through the lessons for the topics below before trying again." };
+}

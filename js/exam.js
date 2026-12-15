@@ -1,0 +1,205 @@
+/* Test exam: multiple-choice questions for the chosen grade and subjects,
+   scored overall and per subject, with a review and a history of attempts. */
+
+(function () {
+  const prefs = requirePrefs();
+  if (!prefs) return;
+
+  const intro = document.getElementById("exam-intro");
+  const form = document.getElementById("exam-form");
+  const questionList = document.getElementById("questions");
+  const message = document.getElementById("exam-message");
+  const resultsBox = document.getElementById("exam-results");
+  const historyBox = document.getElementById("history");
+  let exam = [];
+
+  const subjectNames = prefs.subjects.map(id => subjectById(id).name).join(", ");
+  const questionCount = prefs.subjects.reduce((n, id) => n + CURRICULUM[id][prefs.grade].questions.length, 0);
+  document.getElementById("intro-text").textContent =
+    "Grade " + prefs.grade + " · " + subjectNames + ". " + questionCount +
+    " multiple-choice questions, no time limit. You'll get a score for each subject and a list of what to review.";
+
+  function buildExam() {
+    const all = [];
+    prefs.subjects.forEach(subjectId => {
+      CURRICULUM[subjectId][prefs.grade].questions.forEach(q => {
+        all.push({
+          subjectId,
+          text: q[0],
+          correct: q[1],
+          options: shuffle(q.slice(1, 5)),
+          lessonIndex: q[5]
+        });
+      });
+    });
+    return shuffle(all);
+  }
+
+  function updateAnswered() {
+    const answered = new Set([...form.querySelectorAll("input:checked")].map(i => i.name)).size;
+    document.getElementById("answered-text").textContent = answered + " of " + exam.length;
+    document.getElementById("answered-bar").style.width = percent(answered, exam.length) + "%";
+    return answered;
+  }
+
+  function startExam() {
+    exam = buildExam();
+    questionList.replaceChildren();
+    exam.forEach((question, i) => {
+      questionList.append(
+        el("li", { id: "q" + i },
+          el("span", { class: "tag" }, subjectById(question.subjectId).name),
+          el("fieldset", null,
+            el("legend", null, question.text),
+            question.options.map(option =>
+              el("label", { class: "option" },
+                el("input", { type: "radio", name: "q" + i, value: option }),
+                el("span", null, option)))))
+      );
+    });
+    message.textContent = "";
+    intro.hidden = true;
+    resultsBox.hidden = true;
+    historyBox.hidden = true;
+    form.hidden = false;
+    updateAnswered();
+    window.scrollTo(0, 0);
+  }
+
+  function gradeExam() {
+    const bySubject = {};
+    prefs.subjects.forEach(id => { bySubject[id] = { score: 0, total: 0 }; });
+    let score = 0;
+
+    exam.forEach((question, i) => {
+      const picked = form.querySelector("input[name=q" + i + "]:checked");
+      question.answer = picked ? picked.value : null;
+      question.isRight = question.answer === question.correct;
+      bySubject[question.subjectId].total++;
+      if (question.isRight) {
+        bySubject[question.subjectId].score++;
+        score++;
+      }
+    });
+
+    const result = {
+      date: new Date().toISOString(),
+      grade: prefs.grade,
+      subjects: prefs.subjects,
+      score,
+      total: exam.length,
+      bySubject
+    };
+    const results = Store.read("results", []);
+    const previous = [...results].reverse().find(r =>
+      r.grade === result.grade && r.subjects.join() === result.subjects.join());
+    results.push(result);
+    Store.write("results", results);
+
+    showResults(result, previous);
+    showHistory(results);
+  }
+
+  function scoreBar(pct) {
+    const tone = pct >= 75 ? " good" : pct < 50 ? " bad" : "";
+    const fill = el("div", { class: "bar-fill" + tone });
+    fill.style.width = pct + "%";
+    return el("div", { class: "bar" }, fill);
+  }
+
+  function showResults(result, previous) {
+    const pct = percent(result.score, result.total);
+    const level = levelFor(pct);
+    let comparison = null;
+    if (previous) {
+      const change = pct - percent(previous.score, previous.total);
+      comparison = el("p", { class: "hint" },
+        change > 0 ? "Up " + change + " points from your previous attempt — you're improving."
+          : change < 0 ? "Down " + -change + " points from your previous attempt."
+          : "Same score as your previous attempt.");
+    }
+
+    const retake = el("button", { type: "button", class: "btn primary" }, "Retake exam");
+    retake.addEventListener("click", startExam);
+
+    const summary = el("section", { class: "panel score-card" },
+      el("h1", null, "Your results"),
+      el("div", { class: "score-big" }, pct + "%"),
+      el("p", null, result.score + " of " + result.total + " correct"),
+      el("div", { class: "level " + level.tone }, level.label),
+      el("p", null, level.advice),
+      comparison,
+      el("div", { class: "actions" }, retake, el("a", { class: "btn", href: "learn.html" }, "Back to lessons")));
+
+    const breakdown = el("section", { class: "panel" }, el("h2", null, "Score by subject"));
+    result.subjects.forEach(id => {
+      const part = result.bySubject[id];
+      const partPct = percent(part.score, part.total);
+      breakdown.append(
+        el("div", { class: "breakdown-row" },
+          el("div", { class: "progress-label" },
+            el("span", null, subjectById(id).name + " · " + levelFor(partPct).label),
+            el("span", null, part.score + "/" + part.total + " (" + partPct + "%)")),
+          scoreBar(partPct)));
+    });
+
+    const review = el("section", { class: "panel" }, el("h2", null, "Review your answers"));
+    exam.forEach((question, i) => {
+      const lesson = CURRICULUM[question.subjectId][result.grade].lessons[question.lessonIndex];
+      const item = el("div", { class: "review-item " + (question.isRight ? "right" : "wrong") },
+        el("p", { class: "q" }, (i + 1) + ". " + question.text),
+        el("p", { class: question.isRight ? "right-text" : "wrong-text" },
+          (question.isRight ? "✓ Correct: " : "✗ Your answer: ") + (question.answer || "No answer")));
+      if (!question.isRight) {
+        item.append(
+          el("p", null, "Correct answer: ", el("strong", null, question.correct)),
+          el("p", null, "Review: ",
+            el("a", { href: "learn.html?subject=" + question.subjectId + "#lesson-" + question.lessonIndex },
+              subjectById(question.subjectId).name + " — " + lesson.title)));
+      }
+      review.append(item);
+    });
+
+    resultsBox.replaceChildren(summary, breakdown, review);
+    form.hidden = true;
+    resultsBox.hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  function showHistory(results) {
+    if (!results.length) return;
+    const rows = [...results].reverse().slice(0, 10).map(r => {
+      const pct = percent(r.score, r.total);
+      return el("tr", null,
+        el("td", null, new Date(r.date).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })),
+        el("td", null, "Grade " + r.grade),
+        el("td", null, r.subjects.map(id => subjectById(id).name).join(", ")),
+        el("td", null, r.score + "/" + r.total + " (" + pct + "%)"),
+        el("td", null, levelFor(pct).label));
+    });
+    historyBox.replaceChildren(
+      el("h2", null, "Your past attempts"),
+      el("div", { class: "table-scroll" },
+        el("table", null,
+          el("thead", null, el("tr", null,
+            ["Date", "Grade", "Subjects", "Score", "Level"].map(h => el("th", { scope: "col" }, h)))),
+          el("tbody", null, rows))));
+    historyBox.hidden = false;
+  }
+
+  document.getElementById("start-exam").addEventListener("click", startExam);
+  form.addEventListener("change", () => { message.textContent = ""; updateAnswered(); });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const answered = updateAnswered();
+    if (answered < exam.length) {
+      const firstBlank = exam.findIndex((q, i) => !form.querySelector("input[name=q" + i + "]:checked"));
+      message.textContent = "You still have " + (exam.length - answered) + " unanswered question(s).";
+      document.getElementById("q" + firstBlank).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    gradeExam();
+  });
+
+  showHistory(Store.read("results", []));
+})();
