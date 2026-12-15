@@ -239,6 +239,7 @@ table.spot a { color: var(--accent-strong); }
 .activity-head h4 { margin: .2rem 0 .4rem; font-size: 1.05rem; }
 .activity-label { font: var(--label); text-transform: uppercase; letter-spacing: .18em; color: var(--accent-strong); }
 .activity-goal { color: var(--muted); }
+.activity-sub { font: var(--label); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); margin: 0 0 .4rem; }
 .activity-steps { padding-left: 1.3rem; margin: 0 0 1rem; }
 .activity-items { padding-left: 1.3rem; margin: 0; }
 .activity-items > li { margin-bottom: .8rem; }

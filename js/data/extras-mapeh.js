@@ -363,3 +363,361 @@ addExtras("mapeh", 8, {
     }
   ]
 });
+
+addExtras("mapeh", 9, {
+  tips: {
+    spot: [
+      ["Gregorian chant, polyphony, harpsichord, fugue, symphony, program music, or a composer such as Bach, Mozart, Chopin", 0, "Music strand, Lesson 1: periods of Western music. First place the composer or feature in a period: chant = Medieval, polyphony = Renaissance, ornaments and harpsichord = Baroque, balance and symphony = Classical, strong feeling = Romantic."],
+      ["Aria, recitative, libretto, overture, soprano, tenor, Verdi, Puccini, Wagner, leitmotif, lied, Schubert's Erlkönig", 4, "Music strand, Lesson 5: Romantic opera and art song. If the question is about the parts of an opera or voice types, it is Lesson 5, not the general period survey of Lesson 1."],
+      ["Hieroglyphics, Parthenon, Doric or Ionic columns, mosaics, Gothic arches, linear perspective, chiaroscuro, Mona Lisa", 1, "Arts strand, Lesson 2: from Egyptian to Baroque art. Use the clue to name the period first, then the artist or feature."],
+      ["A painting described as calm or stormy, David, Ingres, Canova, Géricault, Delacroix, Goya, or Juan Luna's Spoliarium", 5, "Arts strand, Lesson 6: Neoclassical vs Romantic. Calm, smooth, sharp edges, lesson about duty = Neoclassicism; stormy, loose brushwork, strong emotion = Romanticism."],
+      ["Cha-cha-cha, waltz, tango, dance mixer, dance etiquette, or Sinulog, Dinagyang, Kadayawan", 2, "PE strand, Lesson 3. Latin American (cha-cha, rumba, samba, paso doble, jive) vs Modern Standard (waltz, tango, foxtrot, quickstep, Viennese waltz)."],
+      ["Sedentary lifestyle, weight management, crash diets, 60 minutes of activity", 2, "Weight management is the last part of Lesson 3. Healthy weight comes from balanced eating and activity, not skipping meals."],
+      ["Referee, umpire, scorer, violation vs foul, hand signals, five fouls, ball in or out", 6, "PE strand, Lesson 7: officiating. A violation (traveling, double dribble) gives the ball away; a foul (illegal contact) is charged to a player."],
+      ["Waste segregation, RA 9003, 3Rs, RA 9165, stimulants, depressants, protective factors", 3, "Health strand, Lesson 4: community health and drug-abuse prevention. Waste and environment clues and drug clues both belong here."],
+      ["A bleeding wound, burn, sprain, nosebleed, RICE, or calling 911 after an accident", 3, "First aid is in Lesson 4. Accidents are unintentional injuries; if someone meant to cause the harm, go to Lesson 8 instead."],
+      ["Bullying, cyberbullying, harassment, catcalling, hazing, abuse, RA 10627, Safe Spaces Act, Bantay Bata 163", 7, "Health strand, Lesson 8: intentional injuries. The key word is 'on purpose': someone meant to hurt."]
+    ],
+    study: [
+      "Make a timeline strip from 700 to 1900 and write the music periods above it and the art periods below it. Many exam questions ask you to match a feature to a period.",
+      "For every composer or artist, learn one famous work with them: Vivaldi with The Four Seasons, Leonardo with Mona Lisa, Verdi with Aida.",
+      "Practice the officiating hand signals in front of a mirror while saying the violation aloud.",
+      "Count dance steps out loud before you dance: 'one, two, three' for waltz, 'two, three, cha-cha-cha' for cha-cha. Warm up first.",
+      "Make a first-aid card for your bag with the steps for bleeding, burns, sprains (RICE) and nosebleeds, plus 911 and Bantay Bata 163."
+    ]
+  },
+  activities: [
+    {
+      title: "Which Period Is It?",
+      kind: "Practice",
+      goal: "Identify the period of a piece of Western music from its features and composer.",
+      steps: [
+        "Copy the five periods across a page: Medieval, Renaissance, Baroque, Classical, Romantic.",
+        "Read each clue and write the period before checking.",
+        "If you can, listen to one classical piece on the radio or at church and guess its period."
+      ],
+      items: [
+        ["A single melody sung in Latin by monks, with no instruments and no regular beat.", "Medieval: Gregorian chant (monophonic)."],
+        ["A soloist plays with an orchestra over a harpsichord and a continuous bass, with many ornaments.", "Baroque: a concerto (for example by Vivaldi)."],
+        ["Several independent voices imitate one another in a sacred Mass by Palestrina.", "Renaissance: polyphony."],
+        ["A four-movement work for orchestra with even, balanced phrases by Haydn.", "Classical: a symphony; Haydn is the Father of the Symphony."],
+        ["A piano piece full of personal feeling, with wide changes of tempo and dynamics, by Chopin.", "Romantic."],
+        ["A piece that paints a storm at sea without words, using a huge orchestra and a folk tune of the composer's country.", "Romantic: program music with nationalism."]
+      ],
+      reflection: "Which period's sound do you like most, and what Filipino song do you know that has a similar feeling?"
+    },
+    {
+      title: "Art History Detective",
+      kind: "Practice",
+      goal: "Recognize the features and key artists of Egyptian, Greek, Roman, Medieval, Renaissance and Baroque art.",
+      steps: [
+        "Look at a church, municipal hall or old building in your town and note its columns, arches and windows.",
+        "Answer the clue items.",
+        "Draw a simple room using linear perspective: draw the floor lines so they meet at one vanishing point."
+      ],
+      items: [
+        ["A wall painting shows a pharaoh drawn larger than others, with head and legs from the side but the eye from the front.", "Egyptian art."],
+        ["A column with scrolls at the top.", "Ionic order (Greek)."],
+        ["A tall church with pointed arches, flying buttresses and large stained-glass windows.", "Gothic (Medieval), like Notre-Dame in Paris."],
+        ["Which artist painted the Sistine Chapel ceiling and carved David?", "Michelangelo (Renaissance)."],
+        ["A dark painting with a spotlight-like contrast of light and dark, by Caravaggio. What is the technique?", "Chiaroscuro, typical of Baroque art."],
+        ["In your perspective drawing, where do the parallel floor lines meet?", "At the vanishing point; this makes a flat picture look deep (linear perspective, a Renaissance system)."]
+      ],
+      reflection: "Which features of Western art can you find in a church or building in your own town?"
+    },
+    {
+      title: "Living-Room Cha-Cha and Waltz",
+      kind: "Performance",
+      goal: "Count and dance basic social dance rhythms safely and relate dancing to weight management.",
+      steps: [
+        "Warm up for five to ten minutes: march in place, roll your shoulders, swing your arms and do gentle ankle circles.",
+        "Clear a space free of furniture and use a non-slippery floor. Play a waltz (3/4) and a cha-cha (4/4) song from the radio or phone.",
+        "Step in place for 2 minutes to each song while counting aloud. Invite a family member to be your partner and practice asking politely.",
+        "Cool down by walking slowly and stretching, then answer the items."
+      ],
+      items: [
+        ["What is the count of the waltz and the cha-cha-cha?", "Waltz: 'one, two, three' in 3/4 with the accent on one. Cha-cha-cha: 'two, three, cha-cha-cha' in 4/4."],
+        ["Is the tango Latin American or Modern Standard? The samba?", "Tango: Modern Standard. Samba: Latin American."],
+        ["In a dance, partners keep changing so everyone meets. What is it called?", "A dance mixer."],
+        ["A classmate politely declines your invitation to dance. What is good etiquette?", "Accept it kindly, say thank you and move on; do not insist or tease."],
+        ["Which festival in Cebu City honors the Santo Niño, and which festival in Davao is a harvest thanksgiving?", "Sinulog (Cebu City); Kadayawan (Davao City)."],
+        ["Your cousin wants to lose weight by skipping lunch. What healthier advice does the lesson give?", "Keep balanced meals and add regular activity such as dancing, at least 60 minutes a day on average; ask a doctor, nurse or nutritionist rather than using crash or fad diets."]
+      ],
+      reflection: "How many minutes did you actually move today, and where can you add more dancing or walking?"
+    },
+    {
+      title: "Barangay Safety Walk",
+      kind: "Data hunt",
+      goal: "Check your community for health risks, review drug-abuse prevention, and apply first aid steps.",
+      steps: [
+        "Walk around your street with an adult and note how garbage is handled and where water collects.",
+        "Sort your household's trash for one day into biodegradable, recyclable, residual and special waste.",
+        "Answer the items."
+      ],
+      items: [
+        ["Sort: banana peels, an empty plastic bottle, a used diaper, an old battery.", "Banana peels: biodegradable. Plastic bottle: recyclable. Used diaper: residual. Battery: special waste. (RA 9003 requires segregation at the source.)"],
+        ["Your little brother touches a hot pan and has a small burn. What do you do?", "Cool it under clean running water for at least 10 minutes. Do not apply toothpaste or ice."],
+        ["A friend twists her ankle in a game. What does RICE mean?", "Rest, Ice (wrapped in cloth), Compression with a bandage, Elevation of the injured part."],
+        ["A classmate has a nosebleed. How should he sit?", "Sit up, lean slightly forward and pinch the soft part of the nose for about 10 minutes."],
+        ["Shabu speeds up the nervous system. Which drug category is it, and which law penalizes its sale and use?", "A stimulant; RA 9165, the Comprehensive Dangerous Drugs Act of 2002."],
+        ["Name two protective factors in your own life.", "Model answer: a close family, good friends, joining sports or the arts, and skill in saying no. Any two that apply to you."]
+      ],
+      reflection: "What is one thing your family can do this week to make your barangay cleaner or safer?"
+    },
+    {
+      title: "Sing the Voice Types",
+      kind: "Discussion",
+      goal: "Explain the parts of an opera, the singing voice types and the work of key Romantic opera and art-song composers.",
+      steps: [
+        "Think of singers in your family or church choir and guess their voice types.",
+        "Retell a favorite teleserye scene as if it were an opera, naming where an aria and a recitative would go.",
+        "Discuss the items with a family member or classmate, then check."
+      ],
+      items: [
+        ["In an opera, which part pauses the action so a character can pour out deep feelings?", "The aria."],
+        ["Which speech-like singing moves the story forward?", "Recitative."],
+        ["The heroine and the hero of an opera are usually which voice types? And the villain?", "Heroine: soprano. Hero: tenor. Villain, king or father: often baritone or bass."],
+        ["What is the script of an opera called, and the orchestral piece before the curtain rises?", "Libretto; overture."],
+        ["A short musical idea returns whenever a certain character appears. What is it and which composer used it?", "A leitmotif, used by Richard Wagner."],
+        ["In Schubert's Erlkönig, what do the fast repeated piano notes imitate?", "A galloping horse. In an art song (lied) the piano paints the scene."]
+      ],
+      reflection: "Which song in your life would make a good aria, and why does it express deep feeling?"
+    },
+    {
+      title: "Calm or Stormy? Picture Sorting",
+      kind: "Writing",
+      goal: "Tell Neoclassical from Romantic art using three questions and connect them to Filipino painters.",
+      steps: [
+        "Remember the three questions: calm or stormy? smooth or loose brushwork? mind or heart?",
+        "Read each description and classify it.",
+        "Write a short paragraph about Juan Luna's Spoliarium using the three questions."
+      ],
+      items: [
+        ["Three brothers stand straight and calm, swearing an oath; the outlines are sharp and the brushwork smooth.", "Neoclassical: Jacques-Louis David's Oath of the Horatii."],
+        ["Shipwreck survivors on a tilting raft, full of dark drama and despair.", "Romantic: Géricault's The Raft of the Medusa."],
+        ["A woman with a flag leads people over barricades; strong diagonals and rich color.", "Romantic: Delacroix's Liberty Leading the People (1830)."],
+        ["Civilians face a firing squad in Spain.", "Romantic: Goya's The Third of May 1808."],
+        ["Smooth white marble lovers by an Italian sculptor.", "Neoclassical: Antonio Canova (Psyche Revived by Cupid's Kiss)."],
+        ["Write your paragraph about Spoliarium.", "A good answer says: the subject (dead gladiators in ancient Rome) is Neoclassical in source, but the dark drama and strong emotion are Romantic; it won a gold medal in Madrid in 1884."]
+      ],
+      reflection: "Do you prefer art that makes you think or art that makes you feel? Give an example from something you have seen."
+    },
+    {
+      title: "Be the Referee",
+      kind: "Performance",
+      goal: "Identify violations, fouls and faults and show the correct officiating signals.",
+      steps: [
+        "Warm up your arms and shoulders with arm circles and gentle stretches for five minutes.",
+        "Stand in front of a mirror or a family member. For each situation, say the call and show the signal.",
+        "Then answer the items in writing."
+      ],
+      items: [
+        ["A player takes three steps holding the ball without dribbling. Call and signal?", "Traveling (a violation): rotate the fists around each other. The other team gets the ball."],
+        ["A player stops dribbling, then dribbles again. Call and signal?", "Double dribble: both hands patting the air up and down."],
+        ["An offensive player stays too long in the painted area.", "Three-second violation: arm extended showing three fingers."],
+        ["The referee stops the clock for a foul. Open hand or closed fist?", "Closed fist (an open hand is for a violation)."],
+        ["Under FIBA rules, how many fouls send a player out of the game?", "Five."],
+        ["In volleyball, the ball lands completely outside the lines. Signal?", "Ball out: both forearms raised straight up with open hands, palms facing the body."]
+      ],
+      reflection: "Which quality of a good official (physical, mental, emotional or social) would be hardest for you, and how could you build it?"
+    },
+    {
+      title: "Safe Spaces Action Plan",
+      kind: "Writing",
+      goal: "Identify intentional injuries, the laws that protect young people, and safe ways to respond and get help.",
+      steps: [
+        "Read each situation and name the kind of intentional injury.",
+        "Write what the person can do and which law protects them.",
+        "List your own help contacts: a trusted adult at home, in school, and in the barangay, plus 911 and Bantay Bata 163."
+      ],
+      items: [
+        ["Classmates keep posting mean edited photos of Jessa in a group chat. What is it and which law requires the school to act?", "Cyberbullying; RA 10627, the Anti-Bullying Act of 2013."],
+        ["Men on a street corner catcall students walking home. Which law punishes this?", "RA 11313, the Safe Spaces Act."],
+        ["An older student demands your baon every day or he will hurt you. What is this called?", "Extortion (a form of intentional injury). Tell a trusted adult right away."],
+        ["What should you do with threatening messages online?", "Do not reply; save evidence (screenshots), block the person and report to a trusted adult or the platform."],
+        ["A friend tells you a family member hurts her at home. What should you do?", "Believe her, do not blame her, and help her reach a trusted adult, the barangay desk for women and children, or Bantay Bata 163; call 911 in an emergency."],
+        ["Write an assertive response to someone touching you without permission.", "Model answer: 'Stop, I don't like that,' in a firm voice, then walk away to a safe, public place and tell an adult. Do not answer violence with violence."]
+      ],
+      reflection: "Who are the three adults you would tell if you were hurt, and do they know you trust them?"
+    }
+  ]
+});
+
+addExtras("mapeh", 10, {
+  tips: {
+    spot: [
+      ["Debussy, whole-tone scale, atonal, twelve-tone, Stravinsky, musique concrète, John Cage's 4′33″", 0, "Music strand, Lesson 1: 20th-century music. Dreamy and soft-edged = Impressionism; harsh, tense, no home note = Expressionism; recorded everyday sounds = musique concrète; left to chance = aleatory."],
+      ["Samba, bossa nova, tango, reggae, jazz, polyrhythm, Abelardo, San Pedro, Maceda, OPM", 0, "Afro-Latin, popular and Philippine contemporary music are also Lesson 1. Name the country first: Brazil, Argentina, Cuba, Jamaica, United States or the Philippines."],
+      ["Opera vs ballet vs musical, Broadway, West End, Miss Saigon, Rama Hari, Rak of Aegis, jukebox musical", 4, "Music strand, Lesson 5. Ask how the story is told: all sung in classical voice = opera; all danced, no words = ballet; speaking plus popular songs plus dance = musical."],
+      ["Monet, Van Gogh, The Scream, Picasso, Dalí, Pollock, Warhol, optical illusions, rule of thirds", 1, "Arts strand, Lesson 2: modern art and media arts. Note: Impressionism and Expressionism appear in both Music (Lesson 1) and Arts (Lesson 2); a painting or painter means Lesson 2, a composer means Lesson 1."],
+      ["PETA, Repertory Philippines, Dulaang UP, Tanghalang Pilipino, stage manager, cue sheet, blocking", 5, "Arts strand, Lesson 6: theater groups and staging. If the question is about who does what in a production or the steps to stage a play, it is Lesson 6, not Lesson 5."],
+      ["Kilocalories, energy intake vs expenditure, active vs passive recreation, cheerdance stunts and spotters", 2, "PE strand, Lesson 3: energy balance and cheerdance. Compare intake with expenditure: more in = weight up; more out = weight down."],
+      ["Breaking, locking, popping, krumping, tutting, 8-counts, formations, transitions, talk test", 6, "PE strand, Lesson 7: street dance styles and safe routines. Lesson 3 only introduces street dance; detailed styles, elements of dance and injury prevention are Lesson 7."],
+      ["Quackery, FDA-registered, consumer rights, RA 7394, RA 11036, RA 8423, health careers", 3, "Health strand, Lesson 4: consumer health. If the question is about buying or judging a product, service or health claim, it is Lesson 4."],
+      ["WHO, World Health Day, MDGs, SDG 3, FCTC, Global Fund, Gavi, universal health coverage", 7, "Health strand, Lesson 8: global health. Laws like RA 9211 or RA 11223 can show up in both; if the question links them to a world agreement or the SDGs, it is Lesson 8."]
+    ],
+    study: [
+      "Build a 'who, what, where' table for 20th-century music and modern art side by side, since Impressionism and Expressionism appear in both strands.",
+      "For energy balance, always write intake and expenditure first, then subtract to see which is bigger before deciding if weight goes up or down.",
+      "Learn each Philippine law with its number and one key word: RA 7394 consumer, RA 11036 mental health, RA 11223 universal health care, RA 9211 tobacco.",
+      "When practicing a dance routine, warm up for 5 to 10 minutes, count in 8-counts, and use the talk test to check your intensity.",
+      "Practice telling opera, ballet and musical apart by watching a short clip or remembering a school show and asking: is it sung, danced or both with speaking?"
+    ]
+  },
+  activities: [
+    {
+      title: "Found-Sound Composition",
+      kind: "Performance",
+      goal: "Create a short piece using 20th-century ideas and identify modern, Afro-Latin and Philippine contemporary music.",
+      steps: [
+        "Record or listen to everyday sounds around your house for one minute: a jeepney horn, rain on the roof, a rooster, the kitchen.",
+        "Arrange four of them in an order and perform or play them back. This is your own musique concrète.",
+        "Try a chance version: roll a die or draw folded papers to decide the order, so each performance is different.",
+        "Answer the items."
+      ],
+      items: [
+        ["Your piece uses recorded everyday sounds that are cut and rearranged. What is this kind of music called?", "Musique concrète (a kind of electronic music)."],
+        ["Your second version used a die to decide the order. What is this called, and who wrote the best-known example?", "Chance or aleatory music; John Cage, 4′33″."],
+        ["Dreamy, soft-edged music using the whole-tone scale, like Clair de Lune. Which style and composer?", "Impressionism; Claude Debussy."],
+        ["Match the style to the country: bossa nova, tango, reggae.", "Bossa nova: Brazil. Tango: Argentina. Reggae: Jamaica."],
+        ["Who composed Sa Ugoy ng Duyan, and who wrote its words?", "Music by Lucio San Pedro, words by Levi Celerio."],
+        ["What does OPM stand for, and name one OPM song you know.", "Original Pilipino Music. Any popular song by a Filipino artist (ballad, rock, rap, folk) is a correct example."]
+      ],
+      reflection: "Which everyday sound in your barangay would you put in a song, and what feeling would it create?"
+    },
+    {
+      title: "Phone Camera Art Walk",
+      kind: "Hands-on",
+      goal: "Apply the rule of thirds and identify modern art movements by their features.",
+      steps: [
+        "Using a phone (or by drawing a rectangle on paper), take or sketch three pictures of things around your home or street.",
+        "Imagine two horizontal and two vertical lines dividing each frame into nine parts. Put the main subject on a line or crossing point.",
+        "Answer the items about modern art movements."
+      ],
+      items: [
+        ["Where should the main subject go under the rule of thirds?", "On one of the dividing lines or where two lines cross, not dead center."],
+        ["A painting of a sunrise over water done quickly outdoors with short, visible brushstrokes.", "Impressionism; the movement is named after Claude Monet's Impression, Sunrise."],
+        ["Melting clocks in a dreamlike desert.", "Surrealism; Salvador Dalí's The Persistence of Memory."],
+        ["Objects broken into geometric shapes and shown from several viewpoints at once.", "Cubism (Picasso and Braque)."],
+        ["Prints of soup cans and movie stars.", "Pop art; Andy Warhol."],
+        ["Black and white stripes that seem to move or vibrate.", "Op art (optical art), as in works by Bridget Riley or Victor Vasarely."]
+      ],
+      reflection: "Which modern art movement would best show your own feelings today, and why?"
+    },
+    {
+      title: "My Energy Balance Diary",
+      kind: "Data hunt",
+      goal: "Track active recreation and compute energy balance to explain weight change safely.",
+      steps: [
+        "For two days, list your free-time activities and mark each as active or passive recreation.",
+        "Before any active recreation, warm up for 5 to 10 minutes with marching in place and arm circles; after, cool down with slow walking and stretching.",
+        "Solve the energy balance items."
+      ],
+      items: [
+        ["Mark each as active or passive: biking around the plaza, watching videos, playing patintero, scrolling social media.", "Active: biking, patintero. Passive: watching videos, scrolling social media."],
+        ["Nico takes in 2,300 kcal a day and uses 2,100 kcal. What happens over time? What is the daily difference?", "Intake is greater by 200 kcal a day, so the extra is stored and his weight goes up over time."],
+        ["Over one week, how much extra energy does Nico store at that rate?", "200 × 7 = 1,400 kcal."],
+        ["Rina takes in 1,900 kcal and uses 1,900 kcal. What happens to her weight?", "It stays about the same, because intake equals expenditure."],
+        ["What is a healthy way for Nico to balance his energy?", "Change both sides a little: sensible portions, water instead of sugary drinks, and more activity. No starving, diet pills or fad diets; ask a doctor or nutritionist-dietitian for a plan."],
+        ["Your friends want to try a cheerdance toss in the yard without a coach. What should you say?", "No. Stunts such as lifts and tosses need trained spotters, mats and a coach."]
+      ],
+      reflection: "How many minutes of active recreation did you get in a day, and how close is it to 60?"
+    },
+    {
+      title: "Sari-Sari Store Label Check",
+      kind: "Data hunt",
+      goal: "Judge health products and claims as a wise consumer and know your consumer rights and health laws.",
+      steps: [
+        "Collect three health products at home (medicine, vitamins, soap, lotion) and read their labels.",
+        "Check for the brand, the expiry date and whether it says it is FDA-registered.",
+        "Answer the items."
+      ],
+      items: [
+        ["An online ad says a herbal drink cures cancer, diabetes and pimples in 3 days, with only testimonials as proof. What is this?", "Quackery. Warning signs: a miracle or quick cure, curing many unrelated diseases, and proof made only of testimonials."],
+        ["Which agency registers medicines, food supplements and cosmetics in the Philippines?", "The Food and Drug Administration (FDA)."],
+        ["You bought a sealed bottle of medicine that turned out to be expired, and the store replaced it. Which consumer right is this?", "The right to redress (compensation for defective goods)."],
+        ["Which law is the Consumer Act of the Philippines?", "Republic Act 7394."],
+        ["Match the law: RA 11036, RA 11223, RA 8423.", "RA 11036: Mental Health Act. RA 11223: Universal Health Care Act. RA 8423: Traditional and Alternative Medicine Act of 1997."],
+        ["Plan your path to a health career you like using the four steps.", "A good answer: know yourself (interests, skills, values), explore (read, interview a health worker), decide and set goals (SHS track and college course), act and review the plan."]
+      ],
+      reflection: "Where do you usually get health information, and how will you check if it is reliable?"
+    },
+    {
+      title: "Opera, Ballet or Musical?",
+      kind: "Discussion",
+      goal: "Tell opera, ballet and musical theater apart and recall key foreign and Philippine works.",
+      steps: [
+        "Recall a stage show, school play or TV performance you have seen.",
+        "Decide if it was sung, danced, or spoken with popular songs and dance.",
+        "Discuss the items with a family member or classmate, then check."
+      ],
+      items: [
+        ["Nobody speaks or sings; dancers on the tips of their toes tell the whole story with music.", "Ballet (dancing en pointe)."],
+        ["Actors with microphones speak, sing pop-style songs and dance.", "Musical theater."],
+        ["Almost everything is sung in trained classical voices without microphones, with an orchestra.", "Opera."],
+        ["Which Filipino singer played Kim in the original Miss Saigon?", "Lea Salonga."],
+        ["A PETA musical uses songs of the band Aegis to tell the story of a flooded barangay. What is it, and what kind of musical is it?", "Rak of Aegis (2014), a jukebox musical."],
+        ["Rama Hari is based on which epic, and who wrote the music?", "The Ramayana; music by Ryan Cayabyab (libretto by Bienvenido Lumbera, choreography by Alice Reyes)."]
+      ],
+      reflection: "If you staged a story from your barangay, would you make it an opera, a ballet or a musical, and why?"
+    },
+    {
+      title: "Plan a Five-Minute Barangay Play",
+      kind: "Writing",
+      goal: "Plan an original short performance with production roles, media and a cue sheet.",
+      steps: [
+        "Choose a theme from your community, such as flooding, waste or bullying, and the audience.",
+        "Write a short script outline with a beginning, a conflict and an ending.",
+        "Assign roles to family members or classmates and write a cue sheet with at least three cues."
+      ],
+      items: [
+        ["Who calls the cues for lights, sound and set changes during the show?", "The stage manager."],
+        ["Who leads the whole production so that everything fits one vision?", "The director."],
+        ["What is blocking?", "Where actors stand and move on stage, practiced during rehearsal."],
+        ["Write one line of your cue sheet.", "A good cue says what happens and what triggers it, for example: 'Cue 2 – Sound: rain and thunder – when Lola says, “Ang lakas ng ulan!”'"],
+        ["You want to use a song from the internet in your play. What should you do?", "Ask permission or use music that is free to use, and give credit."],
+        ["Which theater company is the resident company of the CCP, and which one, founded by Cecile Guidote, stages Filipino plays on social issues?", "Tanghalang Pilipino is CCP's resident company; PETA was founded by Cecile Guidote in 1967."]
+      ],
+      reflection: "Which production role suits you best, and what skill of yours would you bring to it?"
+    },
+    {
+      title: "Build a Safe 4 × 8 Routine",
+      kind: "Performance",
+      goal: "Choreograph and perform a short street dance routine using the elements of dance and safety rules.",
+      steps: [
+        "Warm up for 5 to 10 minutes: light jog or easy grooves in place, then moving stretches for the neck, shoulders, hips, knees and ankles.",
+        "Wear rubber shoes with good grip, use a non-slippery floor with clear space, and keep water nearby. Do standing moves only; no spins, flips or lifts without mats, a coach and spotters.",
+        "Make four 8-counts: one toprock step, one popping or locking move, one tutting arm pattern, and a freeze. Change level or direction at least once.",
+        "Cool down with slow walking and gentle stretching. Stop and tell an adult if you feel sharp pain. Then answer the items."
+      ],
+      items: [
+        ["How many counts are in your routine?", "4 × 8 = 32 counts."],
+        ["You suddenly hold a pose, then continue, with pointing and wrist rolls. Which style?", "Locking (created by Don Campbell)."],
+        ["Your arms make sharp right angles and box shapes. Which style?", "Tutting."],
+        ["Moving from a line to a V shape is called what?", "A transition (between formations)."],
+        ["During your routine you can talk but not sing. What is the intensity?", "Moderate (if you could say only a few words, it would be vigorous)."],
+        ["Why should you bend your knees when landing from a jump?", "To absorb the impact and protect the knees and ankles."]
+      ],
+      reflection: "Which element of dance (body, action, space, time, energy) did you find hardest to vary, and how will you improve it?"
+    },
+    {
+      title: "From Geneva to Our Barangay",
+      kind: "Research",
+      goal: "Explain how global health initiatives connect to health programs and habits in the Philippines.",
+      steps: [
+        "Ask a barangay health worker, a parent or a teacher about one health program in your area (vaccination, TB, anti-smoking, PhilHealth).",
+        "Find the global initiative or SDG target it is linked to, using the lesson.",
+        "Answer the items."
+      ],
+      items: [
+        ["Where is WHO's headquarters, and where is its Western Pacific regional office?", "Headquarters: Geneva, Switzerland. Western Pacific office: Manila."],
+        ["Why is World Health Day celebrated on 7 April?", "WHO's constitution took effect on 7 April 1948."],
+        ["How many MDGs and SDGs are there, and what are their target years?", "8 MDGs (2000 to 2015); 17 SDGs (2015 to 2030)."],
+        ["What is SDG 3?", "Good Health and Well-Being: ensure healthy lives and promote well-being for all at all ages."],
+        ["Your barangay posts 'No Smoking' signs in public places. Which global treaty and which Philippine law are behind this?", "The WHO Framework Convention on Tobacco Control (FCTC, 2003) and RA 9211, the Tobacco Regulation Act of 2003."],
+        ["Name two things you can do as a student to take part in global health.", "Any two: complete vaccinations, refuse tobacco, remove mosquito breeding sites, and share only health information from reliable sources such as DOH and WHO."]
+      ],
+      reflection: "Which global health problem worries you most, and what small step can your family take about it?"
+    }
+  ]
+});

@@ -190,3 +190,195 @@ addExtras("esp", 8, {
     }
   ]
 });
+
+addExtras("esp", 9, {
+  tips: {
+    spot: [
+      ["Binabanggit ang ‘kabutihan ng lahat’ laban sa pansariling ginhawa, o ang tatlong elemento: paggalang sa indibidwal, katarungan o kapakanang panlipunan, at kapayapaan", 0, "Kabutihang panlahat (Aralin 1). Itanong: para ba ito sa bawat isa at sa lahat, o sa iilan lamang?"],
+      ["Tumutulong ang pamahalaan pero hindi inaagaw ang gawain ng mamamayan; o nagtutulungan ang mga mamamayan mismo", 0, "Aralin 1: kung ang mas mataas na antas ang sumusuporta sa mas mababa, subsidiarity; kung mamamayan sa mamamayan (bayanihan, community pantry), solidarity."],
+      ["Itinatanong kung pantay o patas ang hatian ng yaman, baon o sahod", 0, "Lipunang pang-ekonomiya (Aralin 1): patas na pagkakataon ayon sa pangangailangan at kakayahan, hindi pare-parehong halaga."],
+      ["May karapatang binanggit at itinatanong ang katumbas na tungkulin", 1, "Aralin 2: bawat karapatan ay may katambal na tungkulin. Hanapin kung paano gagamitin ang karapatan nang hindi nalalabag ang karapatan ng iba."],
+      ["‘Legal naman’ pero mukhang hindi makatarungan; o may manggagawang hindi nabibigyan ng nararapat", 1, "Batas at katarungan (Aralin 2): ang sukatan ay ang Likas na Batas Moral at ang pagbibigay sa kapwa ng nararapat sa kaniya."],
+      ["Mañana habit, prayoridad, iskedyul, o pagpili ng STEM, ABM, HUMSS o TVL", 2, "Aralin 3: sa oras, ilista at unahin ang mahalaga at malapit ang takda; sa track, ibatay sa talento, hilig, pagpapahalaga, mithiin at kalagayan, hindi sa barkada."],
+      ["Itinatanong ang dangal ng trabaho (drayber, tindera, guro) o ang layunin ng paggawa", 2, "Paggawa (Aralin 3): marangal ang lahat ng tapat na hanapbuhay; tatlong layunin: kumita, umunlad, maglingkod."],
+      ["NGO, kooperatiba, samahan ng boluntaryo; o itinatanong ang mga katangian ng isang samahan", 3, "Lipunang sibil (Aralin 4): suriin ang limang katangian: kusang-loob, bukas na pagtatalastasan, walang pang-uuri, organisado, may isinusulong na pagpapahalaga."],
+      ["Balitang kalahati lang ang totoo, post na humihingi ng password, o papel ng simbahan sa feeding program", 3, "Media at simbahan (Aralin 4): tungkulin ng media ang maghatid ng katotohanan, at ng gumagamit ang suriin bago ibahagi."],
+      ["Bumagsak pero hindi sumuko; o ginawa ang gawain nang buong husay at kusa", 4, "Aralin 5: hindi pagsuko sa kabila ng kabiguan = pagpupunyagi; husay at malasakit sa paggawa = kasipagan."],
+      ["May kuwentahan ng baon o ipon; o itinatanong ang pagkakaiba ng matipid at kuripot", 4, "Pagtitipid at pag-iimpok (Aralin 5): i-multiply ang itinatabi sa bilang ng araw; ang matipid ay gumagastos sa kailangan, ang kuripot ay ayaw gumastos kahit kailangan."]
+    ],
+    study: [
+      "Gumawa ng ‘pares na tsart’ para sa mga konseptong madalas pagpalitin: subsidiarity at solidarity, pantay at patas, kasipagan at pagpupunyagi, matipid at kuripot.",
+      "Iugnay ang bawat aralin sa barangay mo: sino ang lipunang pampolitika, pang-ekonomiya at sibil sa inyong lugar? Isulat ang tiyak na pangalan ng samahan o tanggapan.",
+      "Sa mga tanong tungkol sa karapatan, laging hanapin ang katumbas na tungkulin; madalas itong tanong sa pagsusulit.",
+      "Itala ang iyong oras sa loob ng isang araw at bilugan ang mga oras na nasayang sa pag-scroll; gamitin itong halimbawa ng pamamahala ng oras.",
+      "Sanayin ang mga simpleng kuwentahan ng ipon (halaga bawat araw × bilang ng araw) dahil lumalabas ito sa mga sitwasyon."
+    ]
+  },
+  activities: [
+    {
+      title: "Mapa ng Kabutihang Panlahat sa Aming Barangay",
+      kind: "Data hunt",
+      goal: "Makikilala mo ang subsidiarity, solidarity at ang tatlong mukha ng lipunan sa sarili mong pamayanan.",
+      steps: ["Maglakad sa paligid ng inyong barangay o alalahanin ang mga nakita mo roon.", "Ilista ang mga tanggapan, negosyo at samahang nakita mo (barangay hall, health center, palengke, kooperatiba, simbahan, samahan ng kabataan).", "Uriin ang bawat isa: lipunang pampolitika, pang-ekonomiya o sibil.", "Sagutin ang mga sitwasyon sa ibaba."],
+      items: [
+        ["Nagbigay ang munisipyo ng bangka at pagsasanay sa isang samahan ng mangingisda, pero ang mga mangingisda pa rin ang namamahala sa kanilang huli at kita. Anong prinsipyo?", "Subsidiarity: tumutulong ang mas mataas na antas nang hindi inaagaw ang kaya ng mamamayan."],
+        ["Nang masunugan ang isang pamilya sa Tondo, nag-ambagan ang mga kapitbahay ng damit, kaldero at pera. Anong prinsipyo?", "Solidarity o pagkakaisa."],
+        ["Uriin: (a) Sangguniang Barangay, (b) talipapa at sari-sari store, (c) samahan ng mga nanay na nagluluto para sa feeding program.", "(a) Lipunang pampolitika, (b) lipunang pang-ekonomiya, (c) lipunang sibil."],
+        ["Sinemento ng isang may-ari ng resort ang bahagi ng ilog na pinagkukunan ng tubig ng buong barangay para sa sariling swimming pool. Anong elemento ng kabutihang panlahat ang nilalabag?", "Katarungan o kapakanang panlipunan ng pangkat: inaalisan ang mga kasapi ng pangunahing pangangailangan (tubig) para sa kapakinabangan ng iisa. Nalalabag din ang paggalang sa karapatan ng bawat isa."],
+        ["Isulat ang isang problema sa inyong lugar at kung paano ito malulutas gamit ang solidarity.", "Mahusay na sagot: tiyak na problema (hal. baradong kanal tuwing tag-ulan) at tiyak na pagtutulungan (hal. buwanang Linggo ng paglilinis ng magkakapitbahay, ambagan sa sako at pala, pagpapaalam sa barangay kung kailangan ng trak ng basura)."]
+      ],
+      reflection: "Kailan mo inuuna ang sariling ginhawa kaysa sa kabutihan ng lahat, at ano ang maaari mong baguhin dito?"
+    },
+    {
+      title: "Karapatan-Tungkulin: Pagtatapat",
+      kind: "Practice",
+      goal: "Maitatapat mo ang bawat karapatan sa katumbas na tungkulin at masusuri mo kung makatarungan ang isang sitwasyon.",
+      steps: ["Gumuhit ng dalawang hanay: Karapatan at Tungkulin.", "Para sa bawat karapatan sa ibaba, isulat ang katumbas na tungkulin.", "Suriin kung makatarungan ang mga sitwasyon gamit ang kahulugan ng katarungan."],
+      items: [
+        ["Karapatang maghanapbuhay ni Mang Celso bilang tricycle driver. Ano ang katumbas na tungkulin?", "Magtrabaho nang tapat at maayos: sumunod sa batas-trapiko at tamang singil ng pamasahe, at igalang ang kaligtasan ng pasahero."],
+        ["Karapatan mo sa pribadong ari-arian (hal. iyong cellphone). Ano ang tungkulin mo sa ari-arian ng iba?", "Igalang ang ari-arian ng iba: huwag kunin, gamitin o sirain nang walang pahintulot; isauli ang hiniram."],
+        ["Bakit tinatawag na pinakapangunahing karapatan ang karapatan sa buhay?", "Dahil kung wala ito, walang ibang karapatang mapakikinabangan."],
+        ["Pinagbabayad ng isang may-ari ng paupahan ang lahat ng nangungupahan ng parehong ₱300 sa tubig, kahit si Aling Rosa ay mag-isa lang at ang katabi ay walong tao. Makatarungan ba?", "Hindi. Ang katarungan ay pagbibigay ng nararapat; dapat ibatay ang singil sa nakonsumo, hindi sa pare-parehong halaga."],
+        ["Totoo o Mali: Kapag legal ang isang gawain, tiyak na moral din ito.", "Mali. Maaaring legal ngunit hindi moral; ang sukatan ng mabuting batas ay ang Likas na Batas Moral at ang dignidad ng tao."]
+      ],
+      reflection: "Aling karapatan mo ang madalas mong ipaglaban, at tinutupad mo ba ang katumbas nitong tungkulin?"
+    },
+    {
+      title: "Isang Linggong Iskedyul at Pagpili ng Track",
+      kind: "Hands-on",
+      goal: "Makagagawa ka ng iskedyul na may prayoridad at makapipili ka ng track gamit ang tamang batayan.",
+      steps: ["Ilista ang lahat ng gawain mo sa susunod na pitong araw, kasama ang takdang araw.", "Lagyan ng bilang ang prayoridad (1 ang pinakamahalaga at pinakamalapit).", "Gumawa ng iskedyul na may oras para sa pahinga at pamilya.", "Punan ang talahanayan ng talento, hilig, pagpapahalaga at mithiin, saka sagutin ang mga gawain."],
+      items: [
+        ["May ulat si Rhea sa AP sa Miyerkoles, pagsusulit sa English sa Biyernes, at gusto niyang manood ng serye. Lunes ngayon. Ayusin ang prayoridad.", "1) Ulat sa AP (pinakamalapit, Miyerkoles), 2) pagrerepaso sa English (Huwebes), 3) serye bilang pahinga pagkatapos ng mga gawain at may takdang haba."],
+        ["Mahusay si Jerome sa pagkukumpuni ng bentilador at radyo, hilig niyang gumamit ng kagamitan, at nais niyang makatulong agad sa kita ng pamilya. Anong landas ang tugma?", "Teknikal-bokasyonal na landas (hal. electrical o electronics na espesyalisasyon), dahil tugma ito sa talento, hilig, mithiin at kalagayang pinansiyal. Dapat pa rin siyang kumonsulta sa guidance office."],
+        ["Bakit marangal ang trabaho ng isang kargador sa palengke gaya ng isang abogado?", "Dahil ang dangal ng paggawa ay mula sa taong gumagawa, hindi sa laki ng sahod o uri ng trabaho; pareho silang kumikita nang tapat, umuunlad at naglilingkod sa kapwa."],
+        ["Magbigay ng dalawang katangian ng kagalingan sa paggawa at isang halimbawa ng bawat isa mula sa paaralan.", "Hal.: Masigasig na pagtatapos: tinatapos ang poster kahit gabi na. Malikhaing pag-iisip: gumamit ng lumang karton para gumawa ng 3D na modelo. (Iba pang tamang sagot: kasipagan, tiyaga, disiplina sa sarili.)"],
+        ["Ipakita ang iyong iskedyul para sa isang araw.", "Checklist: may tiyak na oras ang bawat gawain; nauna ang may pinakamalapit na takda; may limitasyon sa cellphone; may oras ng pahinga, pamilya at sapat na tulog."]
+      ],
+      reflection: "Anong gawain ang lagi mong ipinagpapabukas, at ano ang unang maliit na hakbang na gagawin mo ngayon din?"
+    },
+    {
+      title: "Suri-Samahan at Suri-Balita",
+      kind: "Research",
+      goal: "Masusuri mo kung lipunang sibil ang isang samahan at kung tumutupad sa tungkulin ang isang balita o post.",
+      steps: ["Pumili ng isang samahan sa inyong lugar (hal. kooperatiba, youth org, samahan ng tricycle driver, grupo sa simbahan).", "Tanungin ang isang kasapi o alalahanin ang alam mo: sino ang mga kasapi, paano sila nagpapasiya, ano ang layunin nila?", "Suriin ito gamit ang limang katangian.", "Pumili rin ng isang balita sa TV, radyo o social media at suriin ito."],
+      items: [
+        ["Ang ‘Samahan ng Kabataan ng Purok 3’ ay tumatanggap lamang ng kasapi na may kayang magbayad ng ₱500 at ang pangulo lang ang nagpapasiya ng lahat. Aling mga katangian ng lipunang sibil ang kulang?", "Walang pang-uuri (may hadlang na bayad) at bukas na pagtatalastasan (iisang tao lang ang nagpapasiya)."],
+        ["Bakit hindi lipunang sibil ang isang malaking kompanya ng softdrinks kahit nagbibigay ito ng scholarship?", "Dahil itinatag ito upang kumita (lipunang pang-ekonomiya); ang lipunang sibil ay hindi bahagi ng pamahalaan at hindi itinatag para kumita."],
+        ["Iniulat ng isang page na ‘Nasunog ang palengke dahil sa pabaya ng mga tindera’ nang hindi binanggit na faulty wiring ng gusali ang natuklasang sanhi. Anong pagkukulang ng media ito?", "Kalahati lamang ng totoo ang sinabi, kaya nailigaw ang publiko."],
+        ["Magbigay ng dalawang paraan kung paano tumutulong sa lipunan ang mga samahang panrelihiyon.", "Alinman sa: paaralan, feeding program, tulong sa nasalanta ng kalamidad, pagtataguyod ng kapayapaan, paggabay sa pananampalataya at kahulugan ng buhay."],
+        ["Isulat ang iyong pagsusuri sa samahang pinili mo.", "Checklist: pangalan at layunin ng samahan; tsek o ekis sa bawat isa sa limang katangian na may patunay; pasiya kung lipunang sibil ito; isang mungkahi para mapabuti ito."]
+      ],
+      reflection: "Bago ka mag-share ng post, ano ang tatlong tanong na itatanong mo na sa sarili mo mula ngayon?"
+    },
+    {
+      title: "Hamon ng Ipon: Talaan ng Gastos",
+      kind: "Data hunt",
+      goal: "Makapagtatala ka ng sariling gastos, makapaghihiwalay ng pangangailangan at kagustuhan, at makapagkukuwenta ng maiipon.",
+      steps: ["Sa loob ng limang araw ng pasok, itala ang bawat gastos mo at kung pangangailangan (P) o kagustuhan (K) ito.", "Kuwentahin ang kabuuan ng P at K.", "Magtakda ng halagang itatabi muna bago gumastos.", "Sagutin ang mga gawain sa ibaba."],
+      items: [
+        ["₱80 ang baon ni Lance. Nagtatabi siya ng ₱12 araw-araw. Magkano ang maiipon niya sa 20 araw ng pasok at sa 10 buwan?", "₱12 × 20 = ₱240 bawat buwan; ₱240 × 10 = ₱2,400 sa 10 buwan. Ang matitirang panggastos ay ₱80 − ₱12 = ₱68 bawat araw."],
+        ["Gusto ni Nica ng ₱1,200 na sapatos. Kung nagtatabi siya ng ₱20 bawat araw ng pasok, ilang araw ng pasok ang kailangan?", "₱1,200 ÷ ₱20 = 60 araw ng pasok (mga 3 buwan kung 20 araw bawat buwan)."],
+        ["Uriin kung P o K: pamasahe sa jeep, bagong keychain, lapis at papel, milk tea, ulam sa tanghalian.", "P: pamasahe, lapis at papel, ulam. K: keychain, milk tea."],
+        ["Ayaw bumili ni Mang Isko ng gamot para sa ubo kahit lumalala ito dahil sayang daw ang pera. Matipid ba siya?", "Hindi; kuripot ito. Ang matipid ay gumagastos sa kailangan (kalusugan) at umiiwas lamang sa aksaya."],
+        ["Tatlong beses nang natalo si Andrea sa try-out sa volleyball pero nagsasanay pa rin siya tuwing hapon at nagtanong sa coach kung ano ang dapat niyang ayusin. Anong ugali ito?", "Pagpupunyagi: hindi sumusuko sa kabila ng kabiguan, inaalam ang kulang at sumusubok muli (kasama ang kasipagan sa pagsasanay)."]
+      ],
+      reflection: "Batay sa iyong talaan, saan napupunta ang karamihan ng iyong pera, at magkano ang kaya mong itabi bawat araw simula bukas?"
+    }
+  ]
+});
+
+addExtras("esp", 10, {
+  tips: {
+    spot: [
+      ["Paghinga, pagkurap, paghikab laban sa sinadyang kilos; o ‘act of man’ at ‘human act’", 0, "Aralin 1: kung walang isip at kilos-loob, kilos ng tao (walang moral na aspekto); kung may kaalaman, malaya at kusa, makataong kilos."],
+      ["May tauhang tinakot, pinilit, galit na galit, nakasanayan na, o hindi alam ang patakaran, at itinatanong kung nabawasan ang pananagutan", 0, "Limang salik (Aralin 1): kamangmangan, masidhing damdamin, takot, karahasan, gawi. Tukuyin ang salik, saka kung nabawasan o nawala ang pananagutan."],
+      ["Itinatanong kung kusang-loob, di kusang-loob o walang kusang-loob ang kilos", 0, "Aralin 1: tingnan ang kaalaman at pagsang-ayon. May dalawa = kusang-loob; may kaalaman pero labag sa loob = di kusang-loob; walang kaalaman = walang kusang-loob."],
+      ["Mabuti ang hangarin pero masama ang ginawa (o kabaligtaran), o binabanggit ang ‘layunin, paraan, sirkumstansiya’", 1, "Aralin 2: suriin ang tatlo. Hindi napabubuti ng mabuting layunin ang masamang paraan; dapat parehong mabuti ang layunin at paraan."],
+      ["Labindalawang yugto, gansal at tukol, o anim na hakbang sa mabigat na pasiya", 1, "Aralin 2: gansal = isip, tukol = kilos-loob. Sa mabigat na pasiya: patunay, posibilidad, ibang kaalaman, kalooban, panalangin, pasiya."],
+      ["Ipinagbabawal na gamot, plagiarism, pirated na pelikula, fake news, whistleblower, RA 9003 o pagpila at pagboto", 2, "Aralin 3: itapat ang isyu sa apat na paksa: buhay, bayan, kalikasan o katotohanan."],
+      ["Itinatanong ang tunguhin ng isip at kilos-loob, ang panloob na pandama, o ang ‘pinakamataas na gamit’", 3, "Aralin 4: isip → katotohanan; kilos-loob → kabutihan; magkasama → magmahal at maglingkod. Kamalayan, memorya, imahinasyon, instinct ang panloob na pandama."],
+      ["Mabuti ang hangarin pero mali ang impormasyong pinagbatayan (hal. gamot na nabasa lang sa post)", 3, "Aralin 4: umaasa ang kilos-loob sa isip; hanapin muna ang katotohanan. Kung ang tanong ay ang paghatol sa kilos mismo (layunin at paraan), Aralin 2 iyon."],
+      ["Tamang o maling konsensiya, apat na yugto ng konsensiya, o pangalawang prinsipyo ng Likas na Batas Moral", 4, "Aralin 5: alamin at naisin ang mabuti → kilatisin → humatol → magnilay. Kung kamangmangan ang tanong at tungkol sa konsensiya ang konteksto, dito ito; kung kasama ng takot, karahasan at gawi, Aralin 1."]
+    ],
+    study: [
+      "Gumawa ng isang pahinang tsart ng mga listahan: 3 uri ng kilos, 5 salik, 3 batayan (layunin-paraan-sirkumstansiya), 6 na hakbang, 4 na yugto ng konsensiya.",
+      "Para sa kamangmangan, laging itanong: ‘May paraan ba upang malaman niya?’ Kung oo at hindi nagsikap, madaraig at may pananagutan.",
+      "Kapag sinusuri ang kilos, isulat nang hiwalay ang layunin at ang paraan bago humatol; dito madalas magkamali sa pagsusulit.",
+      "Basahin ang balita sa TV o radyo at tukuyin kung alin sa apat na isyu (buhay, bayan, kalikasan, katotohanan) ang sangkot.",
+      "Sumulat ng maikling pagninilay gabi-gabi gamit ang ikaapat na yugto ng konsensiya: ano ang ginawa ko, mabuti ba, ano ang babaguhin ko?"
+    ]
+  },
+  activities: [
+    {
+      title: "Hukuman ng Pananagutan",
+      kind: "Practice",
+      goal: "Matutukoy mo kung makataong kilos ang isang gawa, ang uri nito, at kung aling salik ang nakababawas sa pananagutan.",
+      steps: ["Basahin ang bawat kaso.", "Isulat: (a) kilos ng tao o makataong kilos, (b) salik na sangkot, (c) nabawasan, nawala o nanatili ang pananagutan.", "Ihambing sa susi."],
+      items: [
+        ["Napabahing si Lito habang tahimik ang klase at nagulat ang lahat. May pananagutan ba siya?", "Wala; kilos ng tao ang pagbahing (hindi ginamitan ng isip at kilos-loob), kaya walang moral na aspekto."],
+        ["Sa sobrang galit nang madaya sa basketbol, biglang naitulak ni Jomar ang kalaro. Hindi niya ito pinlano. Anong salik at ano ang epekto?", "Masidhing damdamin na nauna sa kilos at hindi sinadya: nababawasan ang pananagutan, ngunit hindi nawawala ang tungkulin niyang humingi ng tawad."],
+        ["Nakasanayan na ni Bryan ang pagmumura kaya lumalabas ito kahit sa harap ng guro. Wala na ba siyang pananagutan?", "Mayroon pa. Gawi ito: nababawasan ngunit hindi nawawala ang pananagutan dahil kusa niyang sinimulan ang ugali."],
+        ["Bagong lipat mula sa malayong probinsiya si Aira at walang nagsabi sa kaniya, at wala ring nakapaskil, na bawal ang cellphone sa library. Anong uri ng kamangmangan?", "Di nadaraig (invincible): wala siyang paraan upang malaman, kaya nawawala ang pananagutan. Pero dapat na siyang sumunod ngayong alam na niya."],
+        ["Hinila ng mas malalaking estudyante si Kevin sa loob ng CR at pinilit na sumali sa pagsusulat sa pader kahit lumaban siya. Anong uri ng kilos ito?", "Di kusang-loob (may kaalaman pero walang pagsang-ayon) dahil sa karahasan. Dahil lumaban siya sa abot ng makakaya, wala siyang pananagutan."]
+      ],
+      reflection: "Anong gawi mo ang ginagamit mong dahilan ngayon (‘nakasanayan ko na’), at paano mo ito sisimulang baguhin?"
+    },
+    {
+      title: "Timbangan ng Kilos: Layunin, Paraan, Sirkumstansiya",
+      kind: "Writing",
+      goal: "Mahuhusgahan mo ang kabutihan o kasamaan ng kilos gamit ang layunin, paraan at sirkumstansiya at magagamit ang mga hakbang sa moral na pagpapasiya.",
+      steps: ["Gumawa ng talahanayang may apat na hanay: Kilos, Layunin, Paraan, Sirkumstansiya.", "Punan ito para sa bawat kaso sa ibaba.", "Isulat ang iyong hatol: mabuti o masama, at bakit."],
+      items: [
+        ["Nagnakaw si Mario ng bigas sa grocery para may makain ang kaniyang mga kapatid. Mabuti ba ang kilos?", "Masama. Mabuti ang layunin (pakainin ang kapatid) pero masama ang paraan (pagnanakaw). Hindi napabubuti ng mabuting layunin ang masamang paraan. Ang sirkumstansiya (matinding gutom) ay maaaring makabawas sa bigat, ngunit may mabuting paraan pa ring dapat hanapin, gaya ng paghingi ng tulong sa barangay o DSWD."],
+        ["Nag-donate si Konsehal Bert ng 100 sako ng bigas pero ipinalagay ang malaking larawan niya sa bawat sako ilang linggo bago ang halalan. Suriin.", "Mabuti ang paraan (pagbibigay ng tulong), ngunit kung ang tunay na layunin ay mangampanya o magyabang, nababahiran nito ang kilos. Ang sirkumstansiya (malapit ang halalan) ay nagpapabigat sa hinala."],
+        ["Sa mga yugto ng makataong kilos, ang ika-8 (pagpili) ba ay gawain ng isip o ng kilos-loob?", "Kilos-loob: tukol (even) ang 8."],
+        ["Ang ika-7 yugto (praktikal na paghuhusga sa pinili) ay gawain ng?", "Isip: gansal (odd) ang 7."],
+        ["Nalaman ni Ivy na kumukuha ng pera sa kahon ng ambagan ng klase ang treasurer, na kaibigan niya. Isulat kung paano niya gagamitin ang anim na hakbang.", "Mahusay na sagot: (1) tiyakin ang patunay (bilangin, tingnan ang talaan); (2) isipin ang mga posibilidad at bunga (manahimik, kausapin, magsumbong); (3) humingi ng payo sa magulang o guro; (4) pakinggan ang konsensiya; (5) magnilay o manalangin; (6) magpasiya at panindigan, hal. kausapin muna ang kaibigan na ibalik ito, at iulat sa adviser kung tumanggi."]
+      ],
+      reflection: "Naranasan mo na bang gumawa ng mali dahil sa mabuting hangarin? Ano sana ang mas mabuting paraan?"
+    },
+    {
+      title: "Apat na Isyu sa Aming Komunidad",
+      kind: "Data hunt",
+      goal: "Makikilala mo ang mga isyu tungkol sa buhay, bayan, kalikasan at katotohanan sa iyong paligid at makapagmumungkahi ng makataong tugon.",
+      steps: ["Sa loob ng isang linggo, maghanap ng isang halimbawa ng bawat isyu sa inyong lugar, balita sa radyo o TV, o sa paaralan.", "Isulat ang nakita, kung anong pagpapahalaga ang nalabag o naisabuhay, at ang iyong mungkahing tugon.", "Sagutin ang mga gawain sa ibaba."],
+      items: [
+        ["Nakita mong pinaghahalo ng kapitbahay ang nabubulok at di nabubulok na basura at sinusunog sa bakuran. Anong batas ang nilalabag at ano ang dapat gawin?", "RA 9003 (Ecological Solid Waste Management Act of 2000): dapat ihiwalay ang basura. Bilang katiwala ng kalikasan, magalang na ipaalam sa kapitbahay ang tamang paghihiwalay at iskedyul ng koleksiyon ng barangay; gawing compost ang nabubulok."],
+        ["Nagbebenta ang pinsan mo ng kopya ng bagong pelikulang Pilipino na ni-record niya sa sinehan. Anong paglabag ito?", "Intellectual piracy: pagkopya at paggamit ng likha ng iba nang walang pahintulot. Nalulugi ang mga manggagawa ng pelikula."],
+        ["Magbigay ng tatlong pang-araw-araw na paraan ng pagmamahal sa bayan na kaya mo na ngayon.", "Alinman sa: mag-aral nang mabuti; sumunod sa batas-trapiko at pumila nang maayos; tangkilikin ang sariling produkto at kultura; huwag makisangkot sa katiwalian (hal. hindi pandaraya sa eleksiyon ng SSLG)."],
+        ["Inalok ka ng barkada ng vape at alak sa isang party. Ano ang kaugnayan nito sa paggalang sa buhay?", "Sinisira nito ang katawan at isip at pinahihina ang isip at kilos-loob kaya nahihirapang magpasiya nang tama; ang paggalang sa sariling buhay ay pag-iwas dito. Magalang na tumanggi at umalis kung kailangan."],
+        ["Inilantad ng isang kawani ng munisipyo sa Ombudsman ang pagnanakaw ng pondo para sa flood control. Anong kilos ito?", "Whistleblowing: paninindigan sa katotohanan para sa kabutihang panlahat."]
+      ],
+      reflection: "Alin sa apat na isyu ang pinakamalapit sa iyong buhay ngayon, at ano ang isang kongkretong gagawin mo rito?"
+    },
+    {
+      title: "Isip at Kilos-loob sa Aksiyon",
+      kind: "Reflection",
+      goal: "Maipaliliwanag mo kung paano ginagamit ang isip para sa katotohanan at ang kilos-loob para sa kabutihan, hanggang sa pagmamahal at paglilingkod.",
+      steps: ["Gumuhit ng tatlong kahon na magkakadugtong: Isip → Kilos-loob → Paglilingkod.", "Pumili ng isang totoong pangangailangan sa bahay o barangay (hal. may sakit na lola, kapitbahay na binaha).", "Punan ang mga kahon ng iyong gagawin, saka sagutin ang mga tanong."],
+      items: [
+        ["Uriin kung panlabas o panloob na pandama: (a) naaalala mo ang amoy ng bibingka ni Lola, (b) naaamoy mo ang sinangag ngayon, (c) naiisip mo ang itsura ng bahay na gusto mong ipagawa balang-araw, (d) agad mong iniiwas ang kamay sa mainit na kaldero.", "(a) Panloob: memorya, (b) Panlabas: pang-amoy, (c) Panloob: imahinasyon, (d) Panloob: instinct."],
+        ["Sumulat si Dana ng sanaysay tungkol sa ‘katarungan’ mula sa mga karanasan niya sa klase. Anong kakayahan ng isip ito?", "Abstraksiyon: pagbuo ng pangkalahatang konsepto mula sa tiyak na karanasan."],
+        ["Gabi-gabi, binabalikan ni Leo ang mga ginawa niya maghapon at tinatanong kung tama ang pakikitungo niya sa kapatid. Anong kakayahan ng isip ito?", "Pagninilay."],
+        ["Bakit sinasabing ‘hindi tapos’ ang tao?", "Hindi pa buo ang pagkatao sa pagsilang; siya mismo ang bumubuo nito sa pamamagitan ng kaniyang mga pasiya gamit ang isip at kilos-loob."],
+        ["Isulat ang plano mo para sa pangangailangang pinili mo gamit ang tatlong kahon.", "Halimbawa: Isip: inalam ko na mahina na ang paningin ni Lola at hindi na niya mabasa ang reseta. Kilos-loob: pinili kong tulungan siya kaysa maglaro. Paglilingkod: binabasa ko at inaayos ang kaniyang gamot sa lalagyang may araw tuwing Linggo. Dapat may totoong impormasyon, malinaw na pasiya at kongkretong paglilingkod."]
+      ],
+      reflection: "Ginagamit mo ba ang iyong talino para lamang sa sarili, o para rin sa paglilingkod? Magbigay ng isang halimbawa."
+    },
+    {
+      title: "Talaarawan ng Konsensiya",
+      kind: "Reflection",
+      goal: "Mailalapat mo ang apat na yugto ng konsensiya at makikilala ang tamang konsensiya, maling konsensiya at uri ng kamangmangan.",
+      steps: ["Sa loob ng tatlong araw, pumili ng isang maliit na moral na pasiyang hinarap mo bawat araw.", "Isulat ito ayon sa apat na yugto: naisin ang mabuti, kilatisin, humatol, magnilay.", "Sagutin ang mga gawain sa ibaba."],
+      items: [
+        ["Naniniwala si Ronald na tama lang na pakopyahin ang kaibigan sa pagsusulit dahil ‘tulong’ daw iyon sa kaibigan. Anong uri ng konsensiya?", "Maling konsensiya: napagkakamalang mabuti ang masama dahil sa maling pangangatwiran (ang pagpapakopya ay pandaraya, hindi tunay na tulong)."],
+        ["Nagtapon si Mang Tonyo ng langis ng sasakyan sa kanal; hindi niya alam na nakasasama ito dahil walang nagturo sa kaniya at wala siyang paraang malaman sa kanilang liblib na sitio. Anong kamangmangan at ano ang tungkulin niya ngayon?", "Kamangmangang di-madaraig: nababawasan o nawawala ang pananagutan, ngunit kapag nalaman na niya ang totoo, tungkulin niyang ituwid ito at hindi na ulitin."],
+        ["Ibigay ang tatlong pangalawang prinsipyo ng Likas na Batas Moral.", "Pangalagaan ang buhay; pangalagaan ang susunod na salinlahi at papag-aralin ang mga anak; alamin ang katotohanan at mabuhay nang maayos sa lipunan."],
+        ["Kailan kumikilos ang konsensiya?", "Bago ang kilos (nagpapayo), habang ginagawa (nagbabantay) at pagkatapos (humahatol: kapanatagan o pagsisisi)."],
+        ["Isulat ang isang pasiya mo ngayong linggo ayon sa apat na yugto.", "Checklist: may tiyak na sitwasyon; ipinakita ang hangaring gumawa ng mabuti; may pagkilatis (impormasyon o payo na kinuha); may malinaw na hatol at kilos; may pagninilay at aral para sa susunod."]
+      ],
+      reflection: "May pagkakataon bang binalewala mo ang iyong konsensiya hanggang sa hindi ka na nababagabag? Paano mo ito mahuhubog muli?"
+    }
+  ]
+});

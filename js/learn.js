@@ -66,7 +66,10 @@
         el("span", { class: "activity-label" }, "Activity" + (activity.kind ? " · " + activity.kind : "")),
         el("h4", null, activity.title)),
       activity.goal ? el("p", { class: "activity-goal" }, activity.goal) : null,
-      activity.steps && activity.steps.length ? el("ol", { class: "activity-steps" }, activity.steps.map(step => el("li", null, step))) : null,
+      activity.steps && activity.steps.length ? [
+        el("p", { class: "activity-sub" }, "What to do"),
+        el("ol", { class: "activity-steps" }, activity.steps.map(step => el("li", null, step)))] : null,
+      el("p", { class: "activity-sub" }, "Your tasks"),
       el("ol", { class: "activity-items" }, activity.items.map(item =>
         el("li", null,
           el("p", null, item[0]),
