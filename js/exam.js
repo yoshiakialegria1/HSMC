@@ -136,12 +136,10 @@
       bySubject
     };
     const results = Store.read("results", []);
-    const previous = [...results].reverse().find(r =>
-      r.grade === result.grade && r.strand == result.strand && r.subjects.join() === result.subjects.join());
     results.push(result);
     Store.write("results", results);
 
-    showResults(result, previous);
+    showResults(result, results);
     showHistory(results);
   }
 
@@ -152,17 +150,59 @@
     return el("div", { class: "bar" }, fill);
   }
 
-  function showResults(result, previous) {
+  /* Compare this exam with the one before it, overall and subject by subject. */
+  function comparePanel(result, results) {
+    const index = results.length - 1;
+    const pct = percent(result.score, result.total);
+    const previous = previousResult(results, index);
+    const panel = el("section", { class: "panel compare" }, el("h2", null, "Compared with your last exam"));
+
+    if (!previous) {
+      panel.append(el("p", { class: "hint" },
+        "This is your first test exam for " + gradeLabel(result.grade, result.strand) +
+        ". Take another one after studying and your scores will be compared here."));
+      return panel;
+    }
+
+    const before = percent(previous.score, previous.total);
+    const diff = pct - before;
+    const sameSet = previous.subjects.join() === result.subjects.join();
+    panel.append(
+      el("div", { class: "compare-scores" },
+        el("div", null, el("span", { class: "label" }, "Last exam"), el("strong", null, before + "%"),
+          el("span", { class: "hint" }, new Date(previous.date).toLocaleDateString([], { dateStyle: "medium" }))),
+        el("div", { class: "compare-arrow" }, "→"),
+        el("div", null, el("span", { class: "label" }, "This exam"), el("strong", null, pct + "%"),
+          el("span", { class: "hint" }, "Today")),
+        changeBadge(pct, before)),
+      el("p", { class: "hint" },
+        (diff > 0 ? "You improved by " + diff + " points — keep it up."
+          : diff < 0 ? "Your score went down by " + -diff + " points. Review the lessons for the subjects that dropped."
+          : "Same score as last time. Review the questions you missed to move up.") +
+        (sameSet ? "" : " (Your last exam had a different set of subjects.)")));
+
+    const rows = result.subjects.map(id => {
+      const part = result.bySubject[id];
+      const now = percent(part.score, part.total);
+      const was = previousSubjectScore(results, index, id);
+      return el("tr", null,
+        el("td", null, subjectName(id)),
+        el("td", null, was === null ? "—" : was + "%"),
+        el("td", null, now + "%"),
+        el("td", null, changeBadge(now, was)));
+    });
+    panel.append(
+      el("div", { class: "table-scroll" },
+        el("table", null,
+          el("thead", null, el("tr", null,
+            ["Subject", "Last time", "This time", "Change"].map(h => el("th", { scope: "col" }, h)))),
+          el("tbody", null, rows))));
+    return panel;
+  }
+
+  function showResults(result, results) {
     const pct = percent(result.score, result.total);
     const level = levelFor(pct);
-    let comparison = null;
-    if (previous) {
-      const change = pct - percent(previous.score, previous.total);
-      comparison = el("p", { class: "hint" },
-        change > 0 ? "Up " + change + " points from your previous attempt — you're improving."
-          : change < 0 ? "Down " + -change + " points from your previous attempt."
-          : "Same score as your previous attempt.");
-    }
 
     const retake = el("button", { type: "button", class: "btn primary" }, "Take another exam");
     retake.addEventListener("click", () => {
@@ -177,7 +217,6 @@
       el("p", null, result.score + " of " + result.total + " correct"),
       el("div", { class: "level " + level.tone }, level.label),
       el("p", null, level.advice),
-      comparison,
       el("div", { class: "actions" }, retake, el("a", { class: "btn", href: "learn.html" }, "Back to lessons")));
 
     const breakdown = el("section", { class: "panel" }, el("h2", null, "Score by subject"));
@@ -214,7 +253,7 @@
       review.append(item);
     });
 
-    resultsBox.replaceChildren(summary, breakdown, review);
+    resultsBox.replaceChildren(summary, comparePanel(result, results), breakdown, review);
     form.hidden = true;
     resultsBox.hidden = false;
     window.scrollTo(0, 0);
@@ -222,21 +261,23 @@
 
   function showHistory(results) {
     if (!results.length) return;
-    const rows = [...results].reverse().slice(0, 10).map(r => {
+    const rows = results.map((r, index) => ({ r, index })).reverse().slice(0, 10).map(({ r, index }) => {
       const pct = percent(r.score, r.total);
+      const previous = previousResult(results, index);
       return el("tr", null,
         el("td", null, new Date(r.date).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })),
         el("td", null, gradeLabel(r.grade, r.strand)),
         el("td", null, r.subjects.length > 4 ? r.subjects.length + " subjects" : r.subjects.map(subjectName).join(", ")),
         el("td", null, r.score + "/" + r.total + " (" + pct + "%)"),
-        el("td", null, levelFor(pct).label));
+        el("td", null, levelFor(pct).label),
+        el("td", null, changeBadge(pct, previous ? percent(previous.score, previous.total) : null)));
     });
     historyBox.replaceChildren(
       el("h2", null, "Your past attempts"),
       el("div", { class: "table-scroll" },
         el("table", null,
           el("thead", null, el("tr", null,
-            ["Date", "Grade", "Subjects", "Score", "Level"].map(h => el("th", { scope: "col" }, h)))),
+            ["Date", "Grade", "Subjects", "Score", "Level", "Change"].map(h => el("th", { scope: "col" }, h)))),
           el("tbody", null, rows))));
     historyBox.hidden = false;
   }

@@ -130,6 +130,7 @@
   if (results.length) {
     const last = results[results.length - 1];
     const pct = percent(last.score, last.total);
+    const previous = previousResult(results, results.length - 1);
     const subjects = last.subjects.length > 4 ? last.subjects.length + " subjects" : last.subjects.map(subjectName).join(", ");
     const panel = document.getElementById("last-result");
     panel.hidden = false;
@@ -137,7 +138,8 @@
       el("h2", null, "Your last test exam"),
       el("p", null,
         gradeLabel(last.grade, last.strand) + " · " + subjects + " — ",
-        el("strong", null, last.score + "/" + last.total + " (" + pct + "%) · " + levelFor(pct).label)),
+        el("strong", null, last.score + "/" + last.total + " (" + pct + "%) · " + levelFor(pct).label), " ",
+        changeBadge(pct, previous ? percent(previous.score, previous.total) : null)),
       el("a", { class: "btn", href: "exam.html" }, "See your results history"));
   }
 })();
