@@ -93,3 +93,21 @@ function subjectsFor(grade, strand) {
     return !subject.strands || subject.strands.includes(strand);
   });
 }
+
+/*
+ * Study tips for each subject and grade, and one activity for each lesson.
+ *   addExtras("math", 7, {
+ *     tips: { spot: [[clue, lessonIndex, howToTell], ...], study: [tip, ...] },
+ *     activities: [ { title, kind, goal, steps: [...], items: [[task, answer], ...], reflection }, ... ]
+ *   });
+ * activities[i] belongs to lesson i of that subject and grade.
+ */
+const TIPS = {};
+function addExtras(id, grade, extras) {
+  const unit = CURRICULUM[id] && CURRICULUM[id][grade];
+  if (!unit) throw new Error("addExtras: no unit " + id + " grade " + grade);
+  if (extras.tips) (TIPS[id] = TIPS[id] || {})[grade] = extras.tips;
+  (extras.activities || []).forEach((activity, i) => {
+    if (activity && unit.lessons[i]) unit.lessons[i].activity = activity;
+  });
+}

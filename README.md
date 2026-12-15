@@ -26,7 +26,7 @@ In total: 42 subjects and 411 lessons, each with 4 exam questions. The Senior Hi
 ## How it works
 
 1. **Landing page** (`index.html`) – choose a grade level, a strand (Senior High only) and one or more subjects.
-2. **Lessons** (`learn.html`) – each lesson has a step-by-step explanation, worked examples, words to know and key points to remember. Tick off what you've learned.
+2. **Lessons** (`learn.html`) – each lesson has a step-by-step explanation, worked examples, words to know and key points to remember. Each subject opens with **tips** — a table of clues that tell you which lesson a problem or text belongs to, plus study tips — and every lesson ends with an **activity** you can do at home, with an answer key you reveal when ready. Tick off what you've learned.
 3. **Test exam** (`exam.html`) – test your own subjects or all subjects of your grade, as a quick check or the full exam. Then see your overall score, a score per subject, an explanation for every answer, which lessons to review, and how you compare with past attempts.
 
 No build step or server is needed: open `index.html` in a browser. Progress and results are saved in the browser's local storage.
@@ -42,6 +42,7 @@ No build step or server is needed: open `index.html` in a browser. Progress and 
 | `js/data/<subject>-more.js` | Additional lessons for that subject |
 | `js/data/shs-core.js`, `shs-core-*.js` | Senior High core (minor) subjects, EAPP, Filipino sa Piling Larang and their extra lessons |
 | `js/data/shs-<strand>.js` | Senior High strand and applied subjects |
+| `js/data/extras-*.js` | Subject tips and one activity per lesson (`addExtras`, loaded by `learn.html`) |
 | `js/app.js` | Shared helpers (saved state, scoring levels) |
 | `js/landing.js`, `js/learn.js`, `js/exam.js` | Behaviour for each page |
 
