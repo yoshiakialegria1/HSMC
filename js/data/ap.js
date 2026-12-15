@@ -390,6 +390,405 @@ registerSubject({
         ["Dalawang bansa ang nagpapaligsahan sa armas at impluwensiya ngunit hindi tuwirang naglalaban ang kanilang mga hukbo. Saang pangyayari sa kasaysayan ito kahawig?", "Cold War", "Unang Digmaang Pandaigdig", "Repormasyon", "Rebolusyong Industriyal", 2, "Ang Cold War ay tunggalian ng Estados Unidos at Soviet Union na walang tuwirang digmaan sa pagitan nila."]
       ]
     },
+    9: {
+      course: "Ekonomiks",
+      lessons: [
+        {
+          title: "Kakapusan, Pangangailangan at Sistemang Pang-ekonomiya",
+          summary: "Ipakikilala rito ang ekonomiks at ang pangunahing suliranin nito, ang kakapusan. Matututuhan mo kung paano pumili nang matalino at kung paano sinasagot ng iba't ibang lipunan ang suliraning ito.",
+          sections: [
+            { heading: "Ekonomiks at kakapusan",
+              body: [
+                "Ang ekonomiks ay agham panlipunan na nag-aaral kung paano tinutugunan ng tao ang kaniyang walang-katapusang pangangailangan at kagustuhan gamit ang limitadong pinagkukunang-yaman. Kabilang sa pinagkukunang-yaman ang lupa, paggawa, kapital at maging ang oras at salapi.",
+                "Ang kakapusan (scarcity) ay ang permanenteng kalagayan na limitado ang pinagkukunang-yaman samantalang walang hanggan ang nais ng tao. Iba ito sa kakulangan (shortage), na pansamantala lamang—halimbawa, kapag nagkulang ang suplay ng sibuyas sa palengke dahil sa bagyo. Malulutas ang kakulangan kapag dumating na ang bagong suplay, ngunit ang kakapusan ay laging naririyan."
+              ] },
+            { heading: "Pangangailangan, kagustuhan at pagpili",
+              body: [
+                "Ang pangangailangan ay mga bagay na dapat mayroon ang tao upang mabuhay, gaya ng pagkain, tubig, damit at tirahan. Ang kagustuhan ay mga bagay na nagbibigay ng ginhawa o kasiyahan ngunit maaaring mabuhay ang tao kahit wala ito, gaya ng bagong modelo ng cellphone.",
+                "Dahil may kakapusan, kailangang pumili. Ang trade-off ay ang pagpili ng isang bagay kapalit ng iba. Ang opportunity cost ay ang halaga ng pinakamainam na alternatibong isinuko mo nang ikaw ay pumili. Halimbawa, kung ginamit mo ang isang oras sa paglalaro sa halip na mag-aral, ang opportunity cost ng paglalaro ay ang natutuhan mo sana sa pag-aaral."
+              ] },
+            { heading: "Alokasyon at mga sistemang pang-ekonomiya",
+              body: [
+                "Ang alokasyon ay ang paraan ng pamamahagi ng limitadong pinagkukunang-yaman sa iba't ibang gamit. Sinasagot ng bawat lipunan ang apat na pangunahing tanong: Ano ang gagawing produkto? Paano ito gagawin? Para kanino? Gaano karami? Ang sistemang pang-ekonomiya ang paraan ng lipunan sa pagsagot sa mga tanong na ito."
+              ],
+              list: [
+                "Tradisyonal – nakabatay sa kaugalian, paniniwala at nakagawian ng mga ninuno",
+                "Market economy – ang mga mamimili at nagbebenta ang nagpapasiya sa pamamagitan ng presyo sa pamilihan",
+                "Command economy – ang pamahalaan ang nagpaplano at nagpapasiya sa produksiyon at pamamahagi",
+                "Mixed economy – pinagsamang market at command; may malayang pamilihan ngunit nakikialam ang pamahalaan kung kailangan, gaya sa Pilipinas"
+              ] }
+          ],
+          examples: [
+            { title: "Opportunity cost ng baon",
+              problem: "May ₱100 na baon si Mika. Pinagpipilian niya ang notebook na kailangan sa proyekto (₱100) at milk tea (₱100). Binili niya ang notebook. Ano ang trade-off at opportunity cost?",
+              steps: [
+                "Limitado ang salapi: ₱100 lamang, kaya isa lang ang mabibili—ito ang kakapusan.",
+                "Trade-off: pinili ang notebook kapalit ng milk tea.",
+                "Opportunity cost: ang isinukong pinakamainam na alternatibo, ibig sabihin ang milk tea at ang kasiyahang dulot sana nito."
+              ],
+              answer: "Ang trade-off ay ang pagpili sa notebook kaysa milk tea; ang opportunity cost ay ang milk tea na hindi niya nabili." },
+            { title: "Kakapusan o kakulangan?",
+              problem: "Pagkatapos ng malakas na bagyo, naubos ang de-lata sa mga tindahan sa isang bayan sa loob ng isang linggo. Kakapusan ba ito o kakulangan?",
+              steps: [
+                "Tanungin: pansamantala ba o permanente ang kalagayan?",
+                "Isang linggo lamang ito at bunga ng bagyo; babalik ang suplay kapag nakarating na ang mga delivery.",
+                "Ang pansamantalang pagkaubos ng produkto ay kakulangan."
+              ],
+              answer: "Kakulangan (shortage), dahil pansamantala lamang ito at malulutas kapag dumating ang bagong suplay." }
+          ],
+          terms: [
+            ["ekonomiks", "pag-aaral kung paano ginagamit ang limitadong yaman para sa walang-hanggang nais ng tao"],
+            ["kakapusan", "permanenteng kalagayan na limitado ang pinagkukunang-yaman (scarcity)"],
+            ["kakulangan", "pansamantalang pagkaubos o pagkukulang ng suplay ng produkto (shortage)"],
+            ["opportunity cost", "halaga ng pinakamainam na alternatibong isinuko sa pagpili"],
+            ["alokasyon", "pamamahagi ng limitadong pinagkukunang-yaman sa iba't ibang gamit"],
+            ["mixed economy", "sistemang pinagsasama ang malayang pamilihan at pakikialam ng pamahalaan"]
+          ],
+          points: [
+            "Kakapusan ang pangunahing suliranin ng ekonomiks; permanente ito, di gaya ng kakulangan.",
+            "Unahin ang pangangailangan bago ang kagustuhan.",
+            "Bawat pagpili ay may trade-off at opportunity cost.",
+            "Apat ang sistemang pang-ekonomiya: tradisyonal, market, command at mixed."
+          ]
+        },
+        {
+          title: "Demand, Suplay at Estruktura ng Pamilihan",
+          summary: "Ipaliliwanag dito kung paano kumikilos ang mamimili (demand) at ang nagbebenta (suplay), at kung paano nabubuo ang presyo sa pamilihan. Makatutulong ito upang maintindihan kung bakit tumataas o bumababa ang presyo ng bilihin.",
+          sections: [
+            { heading: "Demand at ang batas nito",
+              body: [
+                "Ang demand ay ang dami ng produkto o serbisyo na gusto at kayang bilhin ng mga mamimili sa iba't ibang presyo. Ayon sa Batas ng Demand, kapag tumaas ang presyo, bumababa ang dami ng binibili; kapag bumaba ang presyo, tumataas ang dami ng binibili—kung hindi nagbabago ang iba pang salik (ceteris paribus). Magkasalungat ang galaw ng presyo at ng quantity demanded (Qd).",
+                "Bukod sa presyo, nakaaapekto rin sa demand ang kita ng mamimili, panlasa, dami ng mamimili, presyo ng kaugnay na produkto, at inaasahang presyo sa hinaharap."
+              ] },
+            { heading: "Suplay at ang batas nito",
+              body: [
+                "Ang suplay ay ang dami ng produkto o serbisyo na handa at kayang ipagbili ng mga prodyuser sa iba't ibang presyo. Ayon sa Batas ng Suplay, kapag tumaas ang presyo, dumarami ang ipinagbibili; kapag bumaba ang presyo, kumakaunti ito. Magkasabay ang galaw ng presyo at ng quantity supplied (Qs) dahil mas malaki ang kikitain ng nagbebenta kapag mataas ang presyo.",
+                "Nakaaapekto rin sa suplay ang gastos sa produksiyon, teknolohiya, dami ng nagbebenta, panahon, at buwis o subsidiya."
+              ] },
+            { heading: "Ekwilibriyo, surplus at shortage",
+              body: [
+                "Ang ekwilibriyo ay ang kalagayan na pantay ang dami ng gustong bilhin at ang dami ng gustong ipagbili (Qd = Qs). Ang presyo rito ay tinatawag na ekwilibriyong presyo.",
+                "Kapag mas mataas ang presyo kaysa ekwilibriyo, mas marami ang ipinagbibili kaysa binibili; may sobra o surplus, kaya ibababa ng nagbebenta ang presyo. Kapag mas mababa ang presyo kaysa ekwilibriyo, mas marami ang gustong bumili kaysa ipinagbibili; may kakulangan o shortage, kaya tataas ang presyo."
+              ] },
+            { heading: "Estruktura ng pamilihan",
+              body: ["Ang pamilihan ay ang mekanismo kung saan nagtatagpo ang mamimili at nagbebenta. Nag-iiba ang estruktura nito ayon sa dami ng nagbebenta at uri ng produkto."],
+              list: [
+                "Ganap na kompetisyon – napakaraming nagbebenta ng magkakatulad na produkto; walang sinumang makapagdidikta ng presyo (hal. mga nagtitinda ng gulay sa palengke)",
+                "Monopolyo – iisa lamang ang nagbebenta ng produktong walang malapit na kapalit (hal. nag-iisang kompanya ng koryente sa isang lugar)",
+                "Oligopolyo – iilang malalaking kompanya ang nagbebenta (hal. mga kompanya ng langis o telekomunikasyon)",
+                "Monopolistikong kompetisyon – maraming nagbebenta ng magkakahawig ngunit may pagkakaibang produkto dahil sa tatak, lasa o pakete (hal. sabon, shampoo, fast food)"
+              ] }
+          ],
+          examples: [
+            { title: "Paghanap ng ekwilibriyo",
+              problem: "Para sa isang kilong mangga, Qd = 100 − 2P at Qs = 20 + 2P, kung saan P ang presyo sa piso. Hanapin ang ekwilibriyong presyo at dami.",
+              steps: [
+                "Sa ekwilibriyo, Qd = Qs: 100 − 2P = 20 + 2P.",
+                "Ilipat ang magkakatulad: 100 − 20 = 2P + 2P, kaya 80 = 4P.",
+                "Hatiin sa 4: P = 20.",
+                "Ipalit sa Qd: 100 − 2(20) = 60. Suriin sa Qs: 20 + 2(20) = 60. Pantay."
+              ],
+              answer: "Ekwilibriyong presyo: ₱20 bawat kilo; ekwilibriyong dami: 60 kilo." },
+            { title: "Surplus o shortage?",
+              problem: "Gamit ang parehong Qd = 100 − 2P at Qs = 20 + 2P, ano ang mangyayari kung ₱30 ang presyo?",
+              steps: [
+                "Qd = 100 − 2(30) = 100 − 60 = 40 kilo.",
+                "Qs = 20 + 2(30) = 20 + 60 = 80 kilo.",
+                "Mas malaki ang Qs kaysa Qd: 80 − 40 = 40 kilo ang sobra."
+              ],
+              answer: "May surplus na 40 kilo, kaya inaasahang bababa ang presyo pabalik sa ₱20." }
+          ],
+          terms: [
+            ["demand", "dami ng produktong gusto at kayang bilhin ng mamimili sa iba't ibang presyo"],
+            ["suplay", "dami ng produktong handa at kayang ipagbili ng prodyuser sa iba't ibang presyo"],
+            ["ekwilibriyo", "kalagayang pantay ang quantity demanded at quantity supplied"],
+            ["surplus", "sobra; mas marami ang ipinagbibili kaysa binibili"],
+            ["shortage", "kakulangan; mas marami ang gustong bumili kaysa ipinagbibili"],
+            ["monopolyo", "pamilihang iisa lamang ang nagbebenta"]
+          ],
+          points: [
+            "Batas ng Demand: tumataas ang presyo, bumababa ang Qd.",
+            "Batas ng Suplay: tumataas ang presyo, tumataas ang Qs.",
+            "Sa ekwilibriyo, Qd = Qs; kapag mas mataas ang presyo, surplus; kapag mas mababa, shortage.",
+            "Apat ang estruktura ng pamilihan: ganap na kompetisyon, monopolyo, oligopolyo at monopolistikong kompetisyon."
+          ]
+        },
+        {
+          title: "Makroekonomiks: Pambansang Kita, Implasyon at mga Patakaran",
+          summary: "Titingnan dito ang ekonomiya ng buong bansa: kung paano sinusukat ang produksiyon (GDP at GNP), ano ang implasyon, at paano ginagamit ng pamahalaan at ng Bangko Sentral ang patakarang piskal at pananalapi.",
+          sections: [
+            { heading: "GDP at GNP",
+              body: [
+                "Ang makroekonomiks ay ang sangay ng ekonomiks na tumitingin sa kabuuang ekonomiya ng bansa. Isa sa pangunahing panukat nito ang Gross Domestic Product (GDP), ang kabuuang halaga sa pamilihan ng lahat ng tapos na produkto at serbisyong nagawa sa loob ng bansa sa isang takdang panahon, karaniwang isang taon—Pilipino man o dayuhan ang gumawa.",
+                "Ang Gross National Product (GNP), na tinatawag ding Gross National Income (GNI), ay ang kabuuang halaga ng produkto at serbisyong nagawa ng mga mamamayan ng bansa, nasa loob man sila o nasa labas ng bansa. Kaya kasama sa GNP ng Pilipinas ang kita ng mga OFW ngunit hindi kasama ang kita ng mga dayuhang kompanya rito.",
+                "Pormula: GNP = GDP + net factor income from abroad (NFIA), kung saan ang NFIA ay ang kita ng mga mamamayan mula sa ibang bansa bawas ang kita ng mga dayuhan sa loob ng bansa."
+              ] },
+            { heading: "Implasyon",
+              body: [
+                "Ang implasyon ay ang patuloy na pagtaas ng pangkalahatang presyo ng mga bilihin. Kapag may implasyon, bumababa ang kakayahang bumili (purchasing power) ng piso: mas kaunti ang mabibili ng ₱100 ngayon kaysa noon.",
+                "Sinusukat ito gamit ang Consumer Price Index (CPI), na sumusubaybay sa presyo ng mga karaniwang binibili ng sambahayan. Pormula: antas ng implasyon = (CPI ngayong taon − CPI noong nakaraang taon) ÷ CPI noong nakaraang taon × 100."
+              ] },
+            { heading: "Patakarang piskal at patakarang pananalapi",
+              body: [
+                "Ang patakarang piskal ay ang paggamit ng pamahalaan sa paggasta at pagbubuwis upang impluwensiyahan ang ekonomiya. Kapag matamlay ang ekonomiya, maaaring dagdagan ang paggasta o bawasan ang buwis (expansionary). Kapag masyadong mabilis ang pagtaas ng presyo, maaaring bawasan ang paggasta o taasan ang buwis (contractionary).",
+                "Ang patakarang pananalapi (monetary policy) ay pinangangasiwaan ng Bangko Sentral ng Pilipinas (BSP). Kinokontrol nito ang dami ng salapi sa sirkulasyon at ang antas ng interes. Kapag mataas ang implasyon, maaaring itaas ng BSP ang interes upang mabawasan ang pangungutang at paggasta (tight money policy). Kapag kailangang pasiglahin ang ekonomiya, ibinababa ang interes (easy money policy)."
+              ] },
+            { heading: "Mga sektor ng ekonomiya",
+              body: ["Nahahati ang ekonomiya sa tatlong pangunahing sektor na nagtutulungan."],
+              list: [
+                "Agrikultura – pagsasaka, pangingisda, paghahayupan at paggugubat; pinagmumulan ng pagkain at hilaw na materyales",
+                "Industriya – pagmamanupaktura, pagmimina, konstruksiyon, koryente at tubig; nagpoproseso ng hilaw na materyales",
+                "Paglilingkod – transportasyon, kalakalan, pananalapi, edukasyon, kalusugan at iba pang serbisyo"
+              ] }
+          ],
+          examples: [
+            { title: "Pagkuwenta ng antas ng implasyon",
+              problem: "Ang CPI noong nakaraang taon ay 120 at ngayong taon ay 126. Ano ang antas ng implasyon?",
+              steps: [
+                "Kunin ang pagbabago: 126 − 120 = 6.",
+                "Hatiin sa CPI noong nakaraang taon: 6 ÷ 120 = 0.05.",
+                "I-multiply sa 100: 0.05 × 100 = 5."
+              ],
+              answer: "5% ang antas ng implasyon; sa karaniwan, tumaas nang 5% ang presyo ng mga bilihin." },
+            { title: "Mula GDP patungong GNP",
+              problem: "Ang GDP ng isang bansa ay ₱20 trilyon. Ang kita ng mga mamamayan nito mula sa ibang bansa ay ₱3 trilyon, at ang kita ng mga dayuhan sa loob ng bansa ay ₱1 trilyon. Magkano ang GNP?",
+              steps: [
+                "Kunin ang NFIA: ₱3 trilyon − ₱1 trilyon = ₱2 trilyon.",
+                "Gamitin ang pormula: GNP = GDP + NFIA.",
+                "GNP = ₱20 trilyon + ₱2 trilyon = ₱22 trilyon."
+              ],
+              answer: "₱22 trilyon ang GNP." }
+          ],
+          terms: [
+            ["GDP", "kabuuang halaga ng tapos na produkto at serbisyong nagawa sa loob ng bansa sa takdang panahon"],
+            ["GNP", "kabuuang halaga ng produkto at serbisyong nagawa ng mga mamamayan ng bansa, saanman sila naroon"],
+            ["implasyon", "patuloy na pagtaas ng pangkalahatang presyo ng mga bilihin"],
+            ["CPI", "Consumer Price Index; panukat ng pagbabago sa presyo ng karaniwang binibili ng sambahayan"],
+            ["patakarang piskal", "paggamit ng pamahalaan sa paggasta at pagbubuwis upang impluwensiyahan ang ekonomiya"],
+            ["patakarang pananalapi", "pagkontrol ng BSP sa dami ng salapi at antas ng interes"]
+          ],
+          points: [
+            "GDP: nagawa sa loob ng bansa. GNP: nagawa ng mga mamamayan ng bansa. GNP = GDP + NFIA.",
+            "Binabawasan ng implasyon ang kakayahang bumili ng salapi.",
+            "Patakarang piskal: pamahalaan (paggasta at buwis). Patakarang pananalapi: BSP (salapi at interes).",
+            "Tatlo ang sektor ng ekonomiya: agrikultura, industriya at paglilingkod."
+          ]
+        }
+      ],
+      questions: [
+        ["Ano ang tawag sa permanenteng kalagayan na limitado ang pinagkukunang-yaman samantalang walang hanggan ang nais ng tao?", "Kakapusan", "Kakulangan", "Alokasyon", "Implasyon", 0, "Ang kakapusan (scarcity) ay permanente; ang kakulangan (shortage) ay pansamantala lamang."],
+        ["Pinili ni Ben na manood ng sine sa halip na magtinda sa palengke kung saan kikita sana siya ng ₱300. Ano ang opportunity cost ng panonood niya?", "Ang ₱300 na kikitain sana niya sa pagtitinda", "Ang halaga ng tiket na binayaran niya sa sine", "Ang kasiyahang nakuha niya sa panonood ng sine", "Ang kabuuang salaping dala niya nang araw na iyon", 0, "Ang opportunity cost ay ang halaga ng pinakamainam na alternatibong isinuko—dito, ang kita sana sa pagtitinda."],
+        ["Sa aling sistemang pang-ekonomiya ang pamahalaan ang nagpaplano at nagpapasiya sa produksiyon at pamamahagi?", "Command economy", "Market economy", "Tradisyonal na ekonomiya", "Mixed economy", 0, "Sa command economy, sentralisadong pinaplano ng pamahalaan ang ekonomiya."],
+        ["Alin sa mga sumusunod ang halimbawa ng pangangailangan at hindi lamang kagustuhan?", "Malinis na tubig na maiinom", "Pinakabagong modelo ng cellphone", "Mamahaling sapatos na may tatak", "Tiket sa konsiyerto ng banda", 0, "Ang pangangailangan ay mga bagay na dapat mayroon upang mabuhay, gaya ng tubig, pagkain at tirahan."],
+        ["Ayon sa Batas ng Demand, ano ang nangyayari sa dami ng binibili kapag tumaas ang presyo, kung hindi nagbabago ang ibang salik?", "Bumababa ang dami ng binibili", "Tumataas ang dami ng binibili", "Hindi nagbabago ang dami ng binibili", "Dumodoble ang dami ng binibili", 1, "Magkasalungat ang galaw ng presyo at quantity demanded ayon sa Batas ng Demand."],
+        ["Kung Qd = 100 − 2P at Qs = 20 + 2P, ano ang ekwilibriyong presyo?", "₱20", "₱30", "₱40", "₱60", 1, "100 − 2P = 20 + 2P, kaya 80 = 4P at P = 20."],
+        ["Gamit ang Qd = 100 − 2P at Qs = 20 + 2P, ano ang kalagayan ng pamilihan kung ₱10 ang presyo?", "May shortage na 40 yunit", "May surplus na 40 yunit", "May shortage na 20 yunit", "May surplus na 20 yunit", 1, "Sa P = 10, Qd = 80 at Qs = 40; mas malaki ang Qd nang 40, kaya may shortage na 40 yunit."],
+        ["Iisa lamang ang kompanyang nagsusuplay ng koryente sa isang lalawigan. Anong estruktura ng pamilihan ito?", "Monopolyo", "Oligopolyo", "Ganap na kompetisyon", "Monopolistikong kompetisyon", 1, "Monopolyo ang pamilihang iisa lamang ang nagbebenta ng produktong walang malapit na kapalit."],
+        ["Alin ang sumusukat sa kabuuang halaga ng tapos na produkto at serbisyong nagawa sa loob ng bansa sa isang takdang panahon?", "Gross Domestic Product", "Gross National Product", "Consumer Price Index", "Net factor income from abroad", 2, "Ang GDP ay nakabatay sa lokasyon: lahat ng nagawa sa loob ng bansa, sinuman ang gumawa."],
+        ["Ang CPI noong nakaraang taon ay 200 at ngayong taon ay 210. Ano ang antas ng implasyon?", "5%", "10%", "2%", "4.8%", 2, "(210 − 200) ÷ 200 × 100 = 10 ÷ 200 × 100 = 5%."],
+        ["Aling institusyon ang nangangasiwa sa patakarang pananalapi ng Pilipinas?", "Bangko Sentral ng Pilipinas", "Kawanihan ng Rentas Internas", "Kagawaran ng Kalakalan at Industriya", "Kongreso ng Pilipinas", 2, "Ang BSP ang kumokontrol sa dami ng salapi sa sirkulasyon at sa antas ng interes."],
+        ["Si Aling Rosa ay nagtatrabaho bilang guro sa isang pampublikong paaralan. Sa aling sektor ng ekonomiya siya kabilang?", "Paglilingkod", "Agrikultura", "Industriya", "Pagmimina", 2, "Ang edukasyon ay isang serbisyo, kaya bahagi ito ng sektor ng paglilingkod."]
+      ]
+    },
+    10: {
+      course: "Mga Kontemporaryong Isyu",
+      lessons: [
+        {
+          title: "Mga Isyung Pangkapaligiran at Disaster Risk Reduction",
+          summary: "Tatalakayin dito ang climate change at iba pang suliraning pangkapaligiran, at kung paano naghahanda ang pamayanan sa mga sakuna sa pamamagitan ng CBDRRM. Mahalaga ito dahil madalas dalawin ng bagyo, lindol at baha ang Pilipinas.",
+          sections: [
+            { heading: "Climate change at iba pang suliraning pangkapaligiran",
+              body: [
+                "Ang kontemporaryong isyu ay mga usapin o suliraning nangyayari sa kasalukuyan at nakaaapekto sa maraming tao. Isa sa pinakamalaki ang climate change, ang pangmatagalang pagbabago sa klima ng daigdig. Pangunahing sanhi nito ang pagdami ng greenhouse gases gaya ng carbon dioxide (CO₂) at methane sa atmospera, na nagmumula sa pagsusunog ng fossil fuels (langis, karbon), pagkakalbo ng kagubatan at ilang gawaing pang-agrikultura at pang-industriya. Kinukulong ng mga gas na ito ang init, kaya umiinit ang mundo (global warming).",
+                "Kabilang sa mga epekto nito ang mas malalakas na bagyo, matinding tagtuyot, pagtaas ng lebel ng dagat at pagkasira ng mga pananim. May dalawang pangunahing tugon: ang mitigation, o pagbabawas sa sanhi (hal. paggamit ng renewable energy at pagtatanim ng puno), at ang adaptation, o pag-angkop sa epekto (hal. pagtatayo ng bahay na matibay sa baha).",
+                "Suliranin din sa bansa ang basura. Itinatakda ng Republic Act 9003 (Ecological Solid Waste Management Act of 2000) ang paghihiwalay ng basura sa pinagmulan at ang pagre-recycle."
+              ] },
+            { heading: "Hazard, vulnerability at risk",
+              body: ["Upang maunawaan ang sakuna, kailangang malinaw ang ilang konsepto."],
+              list: [
+                "Hazard – banta na maaaring magdulot ng pinsala; maaaring likas (bagyo, lindol) o gawa ng tao (sunog, polusyon)",
+                "Vulnerability – kahinaan o pagiging lantad ng tao, lugar o imprastruktura sa pinsala",
+                "Capacity – kakayahan ng pamayanan na harapin ang hazard",
+                "Risk – inaasahang pinsala sa tao, ari-arian at buhay; lumalaki kapag malakas ang hazard at mataas ang vulnerability, at lumiliit kapag mataas ang capacity",
+                "Disaster – pangyayaring nagdudulot ng malawakang pinsala na hindi kayang harapin ng pamayanan gamit lamang ang sarili nitong kakayahan",
+                "Resilience – kakayahang makabangon agad matapos ang sakuna"
+              ] },
+            { heading: "DRRM at ang CBDRRM approach",
+              body: [
+                "Ang Republic Act 10121 o Philippine Disaster Risk Reduction and Management Act of 2010 ang pangunahing batas sa paghahanda sa sakuna. Itinatag nito ang National Disaster Risk Reduction and Management Council (NDRRMC). Apat ang yugto o thematic areas ng DRRM: (1) Prevention and Mitigation – pag-iwas at pagbabawas ng panganib bago pa dumating ang hazard; (2) Preparedness – paghahanda gaya ng drill at early warning; (3) Response – pagtugon habang at kaagad pagkatapos ng sakuna; (4) Rehabilitation and Recovery – pagbangon at muling pagtatayo.",
+                "Ang Community-Based Disaster Risk Reduction and Management (CBDRRM) ay pamamaraang aktibong kasali ang mga mamamayan ng pamayanan sa pagtukoy, pagsusuri, pagtugon at pagsubaybay sa mga panganib sa kanilang lugar. Gumagamit ito ng bottom-up approach: nagmumula sa mga mamamayan ang impormasyon at plano, dahil sila ang higit na nakakikilala sa kanilang lugar. Kabaligtaran ito ng top-down approach, kung saan nasa nakatataas na tanggapan ng pamahalaan ang lahat ng pagpapasiya."
+              ] }
+          ],
+          examples: [
+            { title: "Pagtukoy sa yugto ng DRRM",
+              problem: "Nagsagawa ng earthquake drill ang isang paaralan sa Marikina at itinuro kung saan ang evacuation area. Aling yugto ng DRRM ito?",
+              steps: [
+                "Tanungin: nangyari na ba ang sakuna? Hindi pa.",
+                "Layunin ng drill na sanayin ang mga tao sa dapat gawin kapag lumindol.",
+                "Ang pagsasanay at paghahanda bago ang sakuna ay saklaw ng Preparedness."
+              ],
+              answer: "Preparedness (paghahanda)." },
+            { title: "Pagsusuri ng risk",
+              problem: "Parehong dinaanan ng malakas na bagyo ang Barangay A at Barangay B. Ang A ay nasa tabing-ilog, yari sa magagaang materyales ang mga bahay at walang evacuation plan. Ang B ay nasa mataas na lugar at may sanay na rescue team. Alin ang may mas mataas na risk?",
+              steps: [
+                "Pareho ang hazard: malakas na bagyo.",
+                "Vulnerability: mas mataas sa A dahil sa lokasyon at mahihinang bahay.",
+                "Capacity: mas mataas sa B dahil may plano at rescue team.",
+                "Mas mataas ang risk kapag mataas ang vulnerability at mababa ang capacity."
+              ],
+              answer: "Mas mataas ang risk sa Barangay A." }
+          ],
+          terms: [
+            ["climate change", "pangmatagalang pagbabago sa klima ng daigdig"],
+            ["hazard", "banta na maaaring magdulot ng pinsala sa tao, ari-arian at kapaligiran"],
+            ["vulnerability", "kahinaan o pagiging lantad sa pinsala"],
+            ["resilience", "kakayahang makabangon agad matapos ang sakuna"],
+            ["mitigation", "pagbabawas sa sanhi o tindi ng panganib"],
+            ["CBDRRM", "pamamahala sa panganib ng sakuna na pinangungunahan ng pamayanan"]
+          ],
+          points: [
+            "Pangunahing sanhi ng climate change ang pagdami ng greenhouse gases mula sa gawain ng tao.",
+            "RA 10121 ang batas sa DRRM; may apat itong yugto mula pag-iwas hanggang pagbangon.",
+            "Lumalaki ang risk kapag mataas ang vulnerability at mababa ang capacity.",
+            "Sa CBDRRM, ang mga mamamayan mismo ang kasali sa pagpaplano (bottom-up)."
+          ]
+        },
+        {
+          title: "Mga Isyung Pang-ekonomiya: Globalisasyon, Paggawa at Migrasyon",
+          summary: "Susuriin dito kung paano pinag-uugnay ng globalisasyon ang mga bansa, anong mga isyu ang kinakaharap ng mga manggagawa, at bakit lumilipat ang mga tao sa ibang lugar. Kaugnay ito ng buhay ng maraming pamilyang Pilipino.",
+          sections: [
+            { heading: "Globalisasyon",
+              body: [
+                "Ang globalisasyon ay ang proseso ng mabilis at malawak na pagdaloy ng tao, produkto, salapi, impormasyon at ideya sa iba't ibang panig ng daigdig, kaya lalong nagkakaugnay ang mga bansa. Pinabilis ito ng makabagong transportasyon, internet at malayang kalakalan.",
+                "May iba't ibang anyo ito: pang-ekonomiya (pagpasok ng mga multinational na kompanya at dayuhang produkto), teknolohikal at sosyo-kultural (paglaganap ng cellphone, social media, K-pop at pelikulang banyaga), at pampolitika (pagtutulungan ng mga bansa sa mga samahang gaya ng ASEAN at UN).",
+                "May mabuti at di-mabuting epekto ito. Mabuti: mas maraming mapagpipiliang produkto, bagong trabaho at mabilis na komunikasyon. Di-mabuti: nahihirapang makipagsabayan ang maliliit na lokal na negosyo, at maaaring mapabayaan ang sariling kultura at produkto."
+              ] },
+            { heading: "Mga isyu sa paggawa",
+              body: [
+                "Ang lakas-paggawa (labor force) ay ang mga taong may edad 15 pataas na may trabaho o naghahanap ng trabaho. Ilan sa mga isyung kinakaharap nito:"
+              ],
+              list: [
+                "Unemployment – kawalan ng trabaho ng taong handa at naghahanap nito",
+                "Underemployment – may trabaho ngunit nais pa ng dagdag na oras o dagdag na hanapbuhay dahil kulang ang kita",
+                "Job mismatch – hindi tugma ang natapos na kurso o kasanayan sa trabahong makukuha",
+                "Kontraktuwalisasyon – pagkuha ng manggagawa sa maikling kontrata lamang, kaya walang katiyakan sa trabaho at kulang sa benepisyo",
+                "Mababang pasahod at di-ligtas na kalagayan sa trabaho"
+              ] },
+            { heading: "Migrasyon",
+              body: [
+                "Ang migrasyon ay ang paglipat ng tao mula sa isang lugar patungo sa iba upang doon manirahan, pansamantala man o permanente. Panloob ito kung sa loob lamang ng bansa (hal. mula Samar patungong Maynila) at panlabas kung patungo sa ibang bansa.",
+                "Ipinaliliwanag ang migrasyon ng push factors, mga dahilang nagtutulak sa tao na umalis (kahirapan, kawalan ng trabaho, kaguluhan, kalamidad), at pull factors, mga dahilang humihila sa kaniya sa bagong lugar (mas mataas na sahod, mas mabuting edukasyon, kapayapaan).",
+                "Maraming Pilipino ang Overseas Filipino Workers (OFW). Nakatutulong sa pamilya at sa ekonomiya ang remittance o perang ipinadadala nila. Ngunit may kapalit ito: pagkawalay sa pamilya, panganib ng pang-aabuso, at brain drain, ang pag-alis ng mga propesyonal at bihasang manggagawa gaya ng nars at inhinyero na kailangan din ng bansa."
+              ] }
+          ],
+          examples: [
+            { title: "Push o pull?",
+              problem: "Umalis si Liza sa kanilang bayan dahil nasira ng bagyo ang kanilang sakahan. Pumunta siya sa Cebu City dahil maraming pabrikang tumatanggap ng manggagawa roon. Tukuyin ang push at pull factor.",
+              steps: [
+                "Push factor ang dahilan ng pag-alis sa pinanggalingan: nasirang sakahan dahil sa bagyo.",
+                "Pull factor ang dahilan ng pagpili sa pupuntahan: maraming trabaho sa mga pabrika sa Cebu City.",
+                "Sa loob lamang ng Pilipinas ang paglipat, kaya ito ay panloob na migrasyon."
+              ],
+              answer: "Push: pagkasira ng sakahan. Pull: oportunidad sa trabaho sa Cebu City. Uri: panloob na migrasyon." },
+            { title: "Unemployed o underemployed?",
+              problem: "Si Mang Tonyo ay nagtatrabaho nang tatlong araw lamang kada linggo bilang karpintero at naghahanap pa ng dagdag na trabaho dahil kulang ang kita. Ano ang kalagayan niya?",
+              steps: [
+                "May trabaho ba siya? Mayroon, kaya hindi siya unemployed.",
+                "Sapat ba ang oras at kita? Hindi; gusto pa niya ng dagdag na trabaho.",
+                "Ang may trabaho ngunit naghahangad ng dagdag na oras o hanapbuhay ay underemployed."
+              ],
+              answer: "Underemployed si Mang Tonyo." }
+          ],
+          terms: [
+            ["globalisasyon", "mabilis at malawak na pagdaloy ng tao, produkto, salapi at impormasyon sa buong daigdig"],
+            ["underemployment", "kalagayang may trabaho ngunit nais pa ng dagdag na oras o hanapbuhay"],
+            ["kontraktuwalisasyon", "pagkuha ng manggagawa sa maikling kontrata nang walang katiyakan sa trabaho"],
+            ["migrasyon", "paglipat ng tao sa ibang lugar upang doon manirahan"],
+            ["remittance", "perang ipinadadala ng manggagawa sa ibang lugar sa kaniyang pamilya"],
+            ["brain drain", "pag-alis ng mga propesyonal at bihasang manggagawa patungong ibang bansa"]
+          ],
+          points: [
+            "Pinag-uugnay ng globalisasyon ang mga bansa; may mabuti at di-mabuti itong epekto.",
+            "Magkaiba ang unemployed (walang trabaho) at underemployed (kulang ang trabaho o kita).",
+            "Push factors ang nagtutulak na umalis; pull factors ang humihila sa bagong lugar.",
+            "Nakatutulong ang remittance ng mga OFW, ngunit may kapalit gaya ng brain drain at pagkawalay sa pamilya."
+          ]
+        },
+        {
+          title: "Karapatang Pantao, Kasarian at Pagkamamamayan",
+          summary: "Aalamin dito ang mga karapatang taglay ng bawat tao, ang mga isyu tungkol sa kasarian, at ang kahulugan ng pagiging mamamayang Pilipino. Gabay ito upang maging mulat at aktibong kasapi ng lipunan.",
+          sections: [
+            { heading: "Karapatang pantao",
+              body: [
+                "Ang karapatang pantao ay mga karapatang taglay ng bawat tao dahil lamang siya ay tao, anuman ang kaniyang lahi, kasarian, relihiyon o katayuan sa buhay. Ang Universal Declaration of Human Rights (UDHR), na pinagtibay ng United Nations noong Disyembre 10, 1948, ay may 30 artikulong naglalahad ng mga karapatang ito.",
+                "Sa Pilipinas, nakasaad ang mga pangunahing karapatan sa Artikulo III ng 1987 Konstitusyon, ang Katipunan ng mga Karapatan (Bill of Rights). Kabilang dito ang karapatan sa buhay, kalayaan at ari-arian, kalayaan sa pananalita, at kalayaan sa relihiyon. Ang Commission on Human Rights (CHR) ang nagsisiyasat sa mga paglabag sa karapatang pantao."
+              ],
+              list: [
+                "Karapatang sibil – hal. karapatang mabuhay, kalayaan sa pananalita",
+                "Karapatang pampolitika – hal. karapatang bumoto at kumandidato",
+                "Karapatang panlipunan at pangkabuhayan – hal. karapatan sa edukasyon, kalusugan at trabaho",
+                "Karapatan ng akusado – hal. karapatang ituring na walang sala hangga't hindi napatutunayan"
+              ] },
+            { heading: "Kasarian at mga kaugnay na isyu",
+              body: [
+                "Ang sex ay tumutukoy sa biyolohikal na katangian ng pagiging lalaki o babae. Ang gender naman ay tumutukoy sa mga gampanin, kilos at inaasahan ng lipunan sa lalaki at babae; natututuhan ito at nag-iiba-iba sa bawat kultura at panahon. Halimbawa, biyolohikal ang kakayahang manganak (sex), ngunit ang paniniwalang ‘babae lamang ang dapat magluto’ ay itinakda ng lipunan (gender).",
+                "Ang diskriminasyon ay ang di-makatarungang pagtrato sa tao dahil sa kaniyang kasarian o iba pang katangian. May mga batas na nagtataguyod ng pagkakapantay-pantay, gaya ng Republic Act 9710 o Magna Carta of Women (2009) at ng Republic Act 9262 o Anti-Violence Against Women and Their Children Act of 2004."
+              ] },
+            { heading: "Pagkamamamayan at pakikilahok",
+              body: [
+                "Ang pagkamamamayan (citizenship) ay ang pagiging kasapi ng isang estado, na may kaakibat na mga karapatan at tungkulin. Ayon sa Artikulo IV ng 1987 Konstitusyon, mamamayang Pilipino ang mga may ama o inang Pilipino. Sinusunod ng Pilipinas ang prinsipyong jus sanguinis (‘karapatan ng dugo’), kung saan nakabatay ang pagkamamamayan sa magulang. Iba ito sa jus soli (‘karapatan ng lupa’), na nakabatay sa lugar ng kapanganakan. Maaari ding maging Pilipino ang dayuhan sa pamamagitan ng naturalisasyon, isang prosesong legal.",
+                "Isa sa mahahalagang paraan ng pakikilahok ang pagboto. Ayon sa Artikulo V, maaaring bumoto ang mamamayang Pilipino na 18 taong gulang pataas, nanirahan sa Pilipinas nang hindi bababa sa isang taon, at sa lugar na pagbobotohan nang hindi bababa sa anim na buwan bago ang halalan. Bukod sa pagboto, maaari ding makilahok sa pamamagitan ng pagdalo sa pulong ng barangay, pagsali sa mga samahang sibiko at pagboboluntaryo."
+              ] }
+          ],
+          examples: [
+            { title: "Jus sanguinis",
+              problem: "Ipinanganak si Marco sa Canada. Parehong mamamayang Pilipino ang kaniyang mga magulang. Ayon sa 1987 Konstitusyon, mamamayang Pilipino ba si Marco?",
+              steps: [
+                "Sinusunod ng Pilipinas ang jus sanguinis: nakabatay sa pagkamamamayan ng magulang.",
+                "Pilipino ang ama at ina ni Marco.",
+                "Hindi mahalaga kung saang bansa siya ipinanganak."
+              ],
+              answer: "Oo, mamamayang Pilipino si Marco dahil Pilipino ang kaniyang mga magulang." },
+            { title: "Sex o gender?",
+              problem: "Sinabihan si Joy na hindi siya maaaring maging mekaniko dahil ‘trabaho iyon ng lalaki.’ Sex ba o gender ang batayan ng pahayag, at anong isyu ang ipinakikita nito?",
+              steps: [
+                "Walang biyolohikal na katangiang pumipigil sa babae na mag-ayos ng sasakyan.",
+                "Ang pahayag ay nakabatay sa inaasahan ng lipunan sa gampanin ng babae at lalaki—gender ito.",
+                "Kapag pinagkaitan ng oportunidad ang tao dahil dito, nagiging diskriminasyon ito."
+              ],
+              answer: "Gender ang batayan, at ipinakikita nito ang diskriminasyon batay sa kasarian." }
+          ],
+          terms: [
+            ["karapatang pantao", "mga karapatang taglay ng bawat tao dahil siya ay tao"],
+            ["Bill of Rights", "Artikulo III ng 1987 Konstitusyon na naglalaman ng mga pangunahing karapatan"],
+            ["gender", "mga gampanin at inaasahan ng lipunan sa lalaki at babae"],
+            ["diskriminasyon", "di-makatarungang pagtrato sa tao dahil sa kaniyang katangian"],
+            ["jus sanguinis", "pagkamamamayang nakabatay sa pagkamamamayan ng magulang"],
+            ["naturalisasyon", "prosesong legal upang maging mamamayan ang isang dayuhan"]
+          ],
+          points: [
+            "Pinagtibay ang UDHR noong Disyembre 10, 1948; nasa Artikulo III ng Konstitusyon ang Bill of Rights.",
+            "Biyolohikal ang sex; itinakda ng lipunan ang gender.",
+            "Jus sanguinis ang sinusunod sa Pilipinas: Pilipino ang anak ng Pilipino.",
+            "Maaaring bumoto ang Pilipinong 18 taong gulang pataas na nakatutugon sa itinakdang paninirahan."
+          ]
+        }
+      ],
+      questions: [
+        ["Aling batas ang kilala bilang Philippine Disaster Risk Reduction and Management Act of 2010?", "Republic Act 10121", "Republic Act 9003", "Republic Act 9262", "Republic Act 9710", 0, "Ang RA 10121 ang pangunahing batas sa DRRM at nagtatag sa NDRRMC."],
+        ["Ano ang pangunahing sanhi ng climate change sa kasalukuyan?", "Pagdami ng greenhouse gases sa atmospera", "Paglapit ng daigdig sa araw taon-taon", "Pagdalas ng lindol sa ilalim ng dagat", "Pagbabago sa direksiyon ng habagat", 0, "Kinukulong ng greenhouse gases gaya ng CO₂ at methane ang init, kaya umiinit ang mundo."],
+        ["Pagkatapos ng baha, tinulungan ng pamahalaang lokal ang mga residente sa muling pagtatayo ng mga nasirang bahay. Aling yugto ng DRRM ito?", "Rehabilitation and Recovery", "Prevention and Mitigation", "Preparedness", "Response", 0, "Ang muling pagtatayo at pagbangon matapos ang sakuna ay saklaw ng Rehabilitation and Recovery."],
+        ["Sa CBDRRM, ang mga residente mismo ng barangay ang tumutukoy sa mga mapanganib na lugar at gumagawa ng plano. Anong approach ito?", "Bottom-up approach", "Top-down approach", "Command approach", "Market approach", 0, "Sa bottom-up approach, nagmumula sa mga mamamayan ng pamayanan ang impormasyon at plano."],
+        ["Ano ang tawag sa mabilis at malawak na pagdaloy ng tao, produkto, salapi at impormasyon sa buong daigdig?", "Globalisasyon", "Migrasyon", "Urbanisasyon", "Naturalisasyon", 1, "Ang globalisasyon ang prosesong lalong nag-uugnay sa mga bansa."],
+        ["Nagtapos ng kursong pagtuturo si Ana ngunit ang nakuha niyang trabaho ay walang kaugnayan sa kaniyang pinag-aralan. Anong isyu sa paggawa ito?", "Job mismatch", "Unemployment", "Brain drain", "Kontraktuwalisasyon", 1, "Job mismatch ang hindi pagtutugma ng natapos na kurso o kasanayan sa trabahong nakuha."],
+        ["Alin sa mga sumusunod ang halimbawa ng pull factor ng migrasyon?", "Mas mataas na sahod sa lilipatang lugar", "Kawalan ng trabaho sa sariling bayan", "Kaguluhan sa pinanggalingang lugar", "Pagkasira ng tahanan dahil sa kalamidad", 1, "Ang pull factor ay dahilang humihila sa tao patungo sa bagong lugar, gaya ng mas mataas na sahod."],
+        ["Maraming nars na Pilipino ang nagtatrabaho sa ibang bansa kaya nagkukulang ang nars sa ilang ospital sa Pilipinas. Ano ang tawag dito?", "Brain drain", "Remittance", "Underemployment", "Panloob na migrasyon", 1, "Brain drain ang pag-alis ng mga propesyonal at bihasang manggagawa na kailangan din ng bansa."],
+        ["Saang bahagi ng 1987 Konstitusyon matatagpuan ang Katipunan ng mga Karapatan (Bill of Rights)?", "Artikulo III", "Artikulo IV", "Artikulo V", "Artikulo II", 2, "Nasa Artikulo III ang Bill of Rights; nasa Artikulo IV ang pagkamamamayan at nasa Artikulo V ang karapatan sa halal."],
+        ["Kailan pinagtibay ng United Nations ang Universal Declaration of Human Rights?", "Disyembre 10, 1948", "Oktubre 24, 1945", "Pebrero 2, 1987", "Hunyo 12, 1898", 2, "Pinagtibay ang UDHR noong Disyembre 10, 1948."],
+        ["Ipinanganak si Bea sa Japan. Pilipino ang kaniyang ina at Hapones ang kaniyang ama. Bakit siya itinuturing na mamamayang Pilipino ayon sa Konstitusyon?", "Dahil Pilipino ang isa sa kaniyang mga magulang", "Dahil ipinanganak siya sa labas ng Pilipinas", "Dahil dumaan siya sa naturalisasyon", "Dahil 18 taong gulang na siya", 2, "Sa ilalim ng jus sanguinis, mamamayang Pilipino ang may ama o inang Pilipino, saanman ipinanganak."],
+        ["Alin sa mga sumusunod na pahayag ang tumutukoy sa gender at hindi sa sex?", "Inaasahan ng lipunan na lalaki ang maghahanapbuhay", "May kakayahang magbuntis ang mga babae", "Magkaiba ang chromosomes ng lalaki at babae", "May pagkakaiba sa katawan ang lalaki at babae", 2, "Ang gender ay mga gampaning itinakda ng lipunan; ang ibang pagpipilian ay biyolohikal na katangian (sex)."]
+      ]
+    },
     //__NEXT__
   }
 });
