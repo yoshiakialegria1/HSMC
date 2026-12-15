@@ -59,6 +59,47 @@
       el("p", { class: "answer" }, el("strong", null, "Answer: "), example.answer));
   }
 
+  /* An activity: what to do, then tasks whose answers stay hidden until asked for. */
+  function renderActivity(activity) {
+    return el("div", { class: "activity" },
+      el("div", { class: "activity-head" },
+        el("span", { class: "activity-label" }, "Activity" + (activity.kind ? " · " + activity.kind : "")),
+        el("h4", null, activity.title)),
+      activity.goal ? el("p", { class: "activity-goal" }, activity.goal) : null,
+      activity.steps && activity.steps.length ? el("ol", { class: "activity-steps" }, activity.steps.map(step => el("li", null, step))) : null,
+      el("ol", { class: "activity-items" }, activity.items.map(item =>
+        el("li", null,
+          el("p", null, item[0]),
+          el("details", { class: "reveal" },
+            el("summary", null, "Check answer"),
+            el("p", null, item[1]))))),
+      activity.reflection ? el("p", { class: "activity-reflect" }, el("strong", null, "Think about it: "), activity.reflection) : null);
+  }
+
+  /* Tips for the subject: clues that tell which lesson a problem belongs to, and study tips. */
+  function renderTips(unit) {
+    const tips = TIPS[active] && TIPS[active][prefs.grade];
+    if (!tips) return null;
+    const box = el("details", { class: "tips", open: true },
+      el("summary", null, el("span", { class: "eyebrow" }, "Tips"), el("span", { class: "tips-title" }, "How to spot the lesson or the problem")),
+      el("div", { class: "tips-body" },
+        el("div", { class: "table-scroll" },
+          el("table", { class: "spot" },
+            el("thead", null, el("tr", null, ["If you see…", "It's about", "How to tell"].map(h => el("th", { scope: "col" }, h)))),
+            el("tbody", null, tips.spot.map(([clue, index, how]) => {
+              const link = el("a", { href: "#lesson-" + index }, "Lesson " + (index + 1) + ": " + unit.lessons[index].title);
+              link.addEventListener("click", event => {
+                event.preventDefault();
+                const card = document.getElementById("lesson-" + index);
+                card.open = true;
+                card.scrollIntoView({ behavior: "smooth" });
+              });
+              return el("tr", null, el("td", { class: "clue" }, clue), el("td", null, link), el("td", null, how));
+            })))),
+        tips.study && tips.study.length ? [el("h4", null, "Study tips"), el("ul", null, tips.study.map(tip => el("li", null, tip)))] : null));
+    return box;
+  }
+
   function renderLesson(lesson, i, openFirst) {
     const key = lessonKey(active, prefs.grade, i);
     const checkbox = el("input", { type: "checkbox", checked: Boolean(learned[key]) });
@@ -79,6 +120,7 @@
         el("div", { class: "takeaways" },
           el("h4", null, "Remember"),
           el("ul", null, lesson.points.map(point => el("li", null, point)))),
+        lesson.activity ? renderActivity(lesson.activity) : null,
         el("label", { class: "mark" }, checkbox, "I've learned this")));
 
     checkbox.addEventListener("change", () => {
@@ -100,6 +142,7 @@
     }
     lessonsBox.replaceChildren(
       el("h2", null, unit.course),
+      renderTips(unit),
       ...unit.lessons.map((lesson, i) => renderLesson(lesson, i, i === openIndex)));
   }
 
