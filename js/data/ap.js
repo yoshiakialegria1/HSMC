@@ -789,6 +789,417 @@ registerSubject({
         ["Alin sa mga sumusunod na pahayag ang tumutukoy sa gender at hindi sa sex?", "Inaasahan ng lipunan na lalaki ang maghahanapbuhay", "May kakayahang magbuntis ang mga babae", "Magkaiba ang chromosomes ng lalaki at babae", "May pagkakaiba sa katawan ang lalaki at babae", 2, "Ang gender ay mga gampaning itinakda ng lipunan; ang ibang pagpipilian ay biyolohikal na katangian (sex)."]
       ]
     },
-    //__NEXT__
+    11: {
+      course: "Understanding Culture, Society and Politics",
+      lessons: [
+        {
+          title: "Kultura, Lipunan at Politika: Mga Batayang Konsepto",
+          summary: "Ipakikilala rito ang tatlong agham panlipunang nag-aaral sa tao—antropolohiya, sosyolohiya at agham pampolitika—at ang kahulugan ng kultura. Matututuhan din kung paano titingnan nang may paggalang ang kulturang iba sa atin.",
+          sections: [
+            { heading: "Tatlong disiplina ng agham panlipunan",
+              body: ["Ang agham panlipunan ay mga larangang nag-aaral sa tao at sa kaniyang pakikipag-ugnayan sa kapuwa. Tatlo ang pokus ng asignaturang ito."],
+              list: [
+                "Antropolohiya – pag-aaral sa tao, sa kaniyang pinagmulan, at sa kultura ng iba't ibang pangkat sa iba't ibang panahon",
+                "Sosyolohiya – pag-aaral sa lipunan, sa mga pangkat at institusyon, at sa ugnayan ng mga tao sa loob nito",
+                "Agham pampolitika – pag-aaral sa kapangyarihan, pamahalaan, at kung paano ginagawa ang mga pasiyang nakaaapekto sa lahat"
+              ] },
+            { heading: "Lipunan at kultura",
+              body: [
+                "Ang lipunan ay pangkat ng mga taong naninirahan sa isang lugar, nag-uugnayan, at may pinagsasaluhang kultura. Ang kultura naman ay ang kabuuang paraan ng pamumuhay ng isang pangkat: ang kanilang paniniwala, kaugalian, wika, sining, kaalaman at mga kagamitan.",
+                "May dalawang bahagi ang kultura. Materyal na kultura ang mga bagay na nahahawakan, gaya ng bahay kubo, jeepney, barong at pagkain. Di-materyal na kultura ang hindi nahahawakan, gaya ng wika, paniniwala, pagpapahalaga (values) at mga norm. Ang norm ay tuntunin ng tamang asal sa lipunan. May tatlong uri ito: folkways, mga karaniwang kaugalian na magaan lamang ang puna kapag nilabag (hal. pagmamano); mores, mga pamantayang moral na mabigat ang tingin ng lipunan kapag nilabag (hal. katapatan sa asawa); at batas, mga tuntuning pormal na isinulat at ipinatutupad ng pamahalaan."
+              ] },
+            { heading: "Mga katangian ng kultura",
+              body: ["Magkakaiba man ang kultura ng bawat pangkat, may mga katangiang taglay ang lahat ng kultura."],
+              list: [
+                "Natututuhan – hindi ito minamana sa dugo; natututuhan mula sa pamilya at lipunan",
+                "Ibinabahagi – pinagsasaluhan ng mga kasapi ng pangkat",
+                "Nagbabago (dinamiko) – umaangkop sa bagong kalagayan at teknolohiya",
+                "Simboliko – gumagamit ng mga simbolo gaya ng wika, watawat at kilos na may kahulugan",
+                "Magkakaugnay – konektado ang mga bahagi nito; kapag nagbago ang isa, naaapektuhan ang iba"
+              ] },
+            { heading: "Ethnocentrism at cultural relativism",
+              body: [
+                "Ang ethnocentrism ay ang pananaw na ang sariling kultura ang pinakamahusay at ito ang pamantayan sa paghusga sa ibang kultura. Maaari itong mauwi sa pagmamaliit at diskriminasyon. Kabaligtaran nito ang xenocentrism, ang paniniwalang mas mahusay ang kultura o produkto ng ibang bansa kaysa sa sarili.",
+                "Ang cultural relativism naman ay ang pananaw na dapat unawain ang isang kultura batay sa sarili nitong konteksto at pamantayan, hindi batay sa pamantayan ng iba. Hindi nito sinasabing dapat sang-ayunan ang lahat ng gawi; ang hinihingi nito ay unawain muna bago humusga."
+              ] }
+          ],
+          examples: [
+            { title: "Pagkilala sa pananaw",
+              problem: "Nakita ni Paolo na nagkakamay kumain ang kaklase niyang mula sa lalawigan at sinabi niyang, ‘Ang baduy naman, kutsara’t tinidor ang tamang gamit.’ Anong pananaw ang ipinakikita niya?",
+              steps: [
+                "Hinusgahan ni Paolo ang gawi ng iba gamit ang sarili niyang kinasanayan.",
+                "Itinuring niyang ‘tama’ ang sariling paraan at mababa ang sa iba.",
+                "Ito ang kahulugan ng ethnocentrism."
+              ],
+              answer: "Ethnocentrism. Kung cultural relativism ang gagamitin, uunawain muna niya na ang pagkakamay ay matagal nang kaugalian sa maraming pamayanang Pilipino." },
+            { title: "Materyal o di-materyal?",
+              problem: "Uriin: (a) bahay kubo, (b) bayanihan, (c) wikang Hiligaynon, (d) bangkang paraw.",
+              steps: [
+                "Tanungin kung nahahawakan ang bagay.",
+                "Nahahawakan ang bahay kubo at bangkang paraw—materyal.",
+                "Ang bayanihan ay pagpapahalaga at ang Hiligaynon ay wika; hindi nahahawakan—di-materyal."
+              ],
+              answer: "Materyal: (a) at (d). Di-materyal: (b) at (c)." }
+          ],
+          terms: [
+            ["antropolohiya", "pag-aaral sa tao, sa kaniyang pinagmulan at kultura"],
+            ["sosyolohiya", "pag-aaral sa lipunan at ugnayan ng mga tao"],
+            ["kultura", "kabuuang paraan ng pamumuhay ng isang pangkat ng tao"],
+            ["norm", "tuntunin ng tamang asal sa lipunan"],
+            ["ethnocentrism", "paghusga sa ibang kultura gamit ang sariling kultura bilang pamantayan"],
+            ["cultural relativism", "pag-unawa sa isang kultura batay sa sarili nitong konteksto"]
+          ],
+          points: [
+            "Antropolohiya: tao at kultura; sosyolohiya: lipunan; agham pampolitika: kapangyarihan at pamahalaan.",
+            "May materyal at di-materyal na bahagi ang kultura.",
+            "Ang kultura ay natututuhan, ibinabahagi, nagbabago, simboliko at magkakaugnay.",
+            "Humuhusga ang ethnocentrism; umuunawa muna ang cultural relativism."
+          ]
+        },
+        {
+          title: "Sosyalisasyon, mga Institusyong Panlipunan at Stratipikasyon",
+          summary: "Ipaliliwanag dito kung paano natututo ang tao na maging kasapi ng lipunan, anong mga institusyon ang humuhubog sa kaniya, at bakit may pagkakaiba-iba sa katayuan ng mga tao sa lipunan.",
+          sections: [
+            { heading: "Sosyalisasyon",
+              body: [
+                "Ang sosyalisasyon ay ang panghabambuhay na proseso ng pagkatuto ng tao sa mga paniniwala, pagpapahalaga, norm at gampaning inaasahan ng kaniyang lipunan. Dito nahuhubog ang kaniyang pagkatao at pagkakakilanlan. Kaugnay nito ang enkulturasyon, ang pagkatuto ng tao sa sarili niyang kultura.",
+                "Ang mga ahente ng sosyalisasyon ay ang mga tao at pangkat na nagtuturo sa atin: ang pamilya (ang una at pinakamahalaga), paaralan, mga kaibigan o kabarkada (peer group), simbahan o relihiyon, at mass media kasama ang social media."
+              ] },
+            { heading: "Status at role",
+              body: [
+                "Ang status ay ang posisyon o katayuan ng tao sa lipunan. Ascribed status ang katayuang taglay mula pagkapanganak o hindi pinili, gaya ng pagiging anak, panganay o babae. Achieved status ang katayuang nakamit dahil sa sariling pagsisikap o pagpili, gaya ng pagiging guro, atleta o punong barangay.",
+                "Ang role o gampanin ay ang kilos na inaasahan sa isang taong may tiyak na status. Halimbawa, inaasahang magtuturo at gagabay ang isang guro. Kapag nagbanggaan ang mga gampanin ng dalawa o higit pang status ng iisang tao—gaya ng pagiging mag-aaral at pagiging working student na sabay ang iskedyul—tinatawag itong role conflict."
+              ] },
+            { heading: "Mga institusyong panlipunan",
+              body: ["Ang institusyong panlipunan ay organisadong sistema ng mga ugnayan at tuntunin na tumutugon sa pangunahing pangangailangan ng lipunan."],
+              list: [
+                "Pamilya – pag-aaruga, pagpapalaki at unang paghubog sa bata",
+                "Edukasyon – pagpapasa ng kaalaman, kasanayan at pagpapahalaga",
+                "Relihiyon – paniniwala, pagsamba at gabay-moral",
+                "Ekonomiya – produksiyon at pamamahagi ng produkto at serbisyo",
+                "Pamahalaan – paggawa at pagpapatupad ng batas at pagpapanatili ng kaayusan"
+              ] },
+            { heading: "Stratipikasyong panlipunan",
+              body: [
+                "Ang stratipikasyong panlipunan ay ang pagkakaayos ng mga tao sa lipunan sa magkakaibang antas batay sa yaman, kapangyarihan at prestihiyo. Sa saradong sistema, gaya ng caste, nakatakda sa kapanganakan ang antas ng tao at halos hindi ito mababago. Sa bukas na sistema, gaya ng class system, maaaring umangat o bumaba ang tao batay sa edukasyon, trabaho at pagsisikap.",
+                "Ang pagbabago ng katayuan ay tinatawag na social mobility. Vertical mobility ang pag-angat o pagbaba ng antas (hal. anak ng magsasaka na naging doktor). Horizontal mobility ang paglipat sa ibang posisyon na kapantay lamang ang antas (hal. gurong lumipat sa ibang paaralan bilang guro pa rin)."
+              ] }
+          ],
+          examples: [
+            { title: "Ascribed o achieved?",
+              problem: "Si Carla ay bunso sa magkakapatid, 17 taong gulang, pangulo ng student council at iskolar ng lungsod. Uriin ang kaniyang mga status.",
+              steps: [
+                "Bunso at 17 taong gulang: hindi niya pinili o pinaghirapan—ascribed.",
+                "Pangulo ng student council: nahalal dahil sa sariling pagkilos—achieved.",
+                "Iskolar: nakamit dahil sa pagsisikap sa pag-aaral—achieved."
+              ],
+              answer: "Ascribed: bunso, 17 taong gulang. Achieved: pangulo ng student council, iskolar." },
+            { title: "Uri ng social mobility",
+              problem: "Si Mang Dado ay dating tricycle driver. Nakapagtapos siya ng kursong teknikal, nagtayo ng talyer, at ngayon ay may sampung empleyado. Anong uri ng mobility ito?",
+              steps: [
+                "Ihambing ang dati at kasalukuyang katayuan: mula drayber tungo sa may-ari ng negosyo.",
+                "Tumaas ang kaniyang kita at katayuan sa lipunan.",
+                "Ang pagbabago ng antas pataas o pababa ay vertical mobility."
+              ],
+              answer: "Vertical mobility (pataas), na posible sa bukas na sistema ng stratipikasyon." }
+          ],
+          terms: [
+            ["sosyalisasyon", "panghabambuhay na pagkatuto ng tao sa mga norm at gampanin ng lipunan"],
+            ["ascribed status", "katayuang taglay mula pagkapanganak o hindi pinili"],
+            ["achieved status", "katayuang nakamit sa sariling pagsisikap o pagpili"],
+            ["role", "kilos na inaasahan sa taong may tiyak na status"],
+            ["institusyong panlipunan", "organisadong sistemang tumutugon sa pangunahing pangangailangan ng lipunan"],
+            ["social mobility", "pagbabago ng katayuan ng tao sa lipunan"]
+          ],
+          points: [
+            "Pamilya ang una at pinakamahalagang ahente ng sosyalisasyon.",
+            "Ang status ay posisyon; ang role ay ang inaasahang kilos ng may hawak ng posisyong iyon.",
+            "Limang pangunahing institusyon: pamilya, edukasyon, relihiyon, ekonomiya at pamahalaan.",
+            "Sa bukas na sistema ng stratipikasyon, posible ang social mobility; sa saradong sistema, halos hindi."
+          ]
+        },
+        {
+          title: "Pagbabagong Kultural, Panlipunan at Pampolitika",
+          summary: "Tatalakayin dito kung bakit at paano nagbabago ang kultura, lipunan at politika, at kung paano tumutugon ang mga tao sa pagbabago. Mahalaga ito sa panahong mabilis ang pagbabago dahil sa teknolohiya at globalisasyon.",
+          sections: [
+            { heading: "Mga pinagmumulan ng pagbabago",
+              body: ["Walang lipunang hindi nagbabago. Ang pagbabagong panlipunan ay ang pagbabago sa kultura, estruktura at ugnayan sa lipunan sa paglipas ng panahon. Tatlo ang pangunahing pinagmumulan nito."],
+              list: [
+                "Inobasyon – paglikha ng bagong bagay, ideya o paraan, o pagpapahusay sa dati na (hal. online banking, e-wallet)",
+                "Diffusion – paglaganap ng katangian ng isang kultura patungo sa iba sa pamamagitan ng kalakalan, migrasyon o media (hal. paglaganap ng milk tea at K-pop sa Pilipinas)",
+                "Pagbabago sa kapaligiran at populasyon – hal. kalamidad, climate change, paglaki ng populasyon at migrasyon"
+              ] },
+            { heading: "Kapag nagtagpo ang mga kultura",
+              body: [
+                "Kapag matagal na nag-ugnayan ang dalawang kultura, may ilang maaaring mangyari. Ang akulturasyon ay ang pagtanggap ng isang pangkat sa ilang katangian ng ibang kultura habang pinananatili ang sarili nitong pagkakakilanlan. Halimbawa, natutong mag-Ingles at kumain ng hamburger ang mga Pilipino ngunit nananatili ang sariling wika at pagkain.",
+                "Ang asimilasyon ay ang halos lubusang paglusaw ng isang pangkat sa mas dominanteng kultura hanggang sa mawala ang orihinal nitong pagkakakilanlan. Hindi rin sabay-sabay nagbabago ang lahat ng bahagi ng kultura. Tinatawag na cultural lag ang kalagayang mas mabilis magbago ang materyal na kultura (gaya ng teknolohiya) kaysa sa di-materyal (gaya ng batas at kaugalian). Halimbawa, lumaganap muna ang social media bago nakabuo ng mga tuntunin laban sa cyberbullying."
+              ] },
+            { heading: "Pagbabagong pampolitika at mga kilusang panlipunan",
+              body: [
+                "Nagbabago rin ang paraan ng pamamahala at pakikilahok ng mga tao. Ang reporma ay unti-unting pagbabago sa loob ng umiiral na sistema, gaya ng pagpasa ng bagong batas. Ang rebolusyon ay mabilis at malawakang pagbabago sa mismong sistema.",
+                "Ang kilusang panlipunan (social movement) ay organisado at sama-samang pagkilos ng maraming tao upang isulong o tutulan ang isang pagbabago, gaya ng mga kilusan para sa kalikasan, karapatan ng kababaihan o karapatan ng mga manggagawa. Sa kasalukuyan, nagagamit din ang internet at social media sa pakikilahok—tinatawag itong digital citizenship—sa pamamagitan ng online na petisyon, pagbabahagi ng impormasyon at talakayan. Kaakibat nito ang pananagutang suriin ang impormasyon upang hindi makapagpakalat ng maling balita."
+              ] },
+            { heading: "Pagtugon sa pagbabago",
+              body: [
+                "Iba-iba ang tugon ng mga tao sa pagbabago: may tumatanggap agad, may umaangkop nang dahan-dahan, at may tumututol dahil sa takot na mawala ang nakasanayan. Mahalaga ang mapanuring pag-iisip: timbangin kung ano ang mabuting tanggapin at kung ano ang dapat panatilihin sa sariling kultura."
+              ] }
+          ],
+          examples: [
+            { title: "Inobasyon o diffusion?",
+              problem: "Naging popular sa Pilipinas ang ramen at sushi dahil sa mga restawrang Hapones at mga palabas na anime. Anong pinagmumulan ng pagbabagong kultural ito?",
+              steps: [
+                "Nilikha ba ito ng mga Pilipino? Hindi; nagmula ito sa kulturang Hapones.",
+                "Paano ito nakarating? Sa pamamagitan ng negosyo at media.",
+                "Ang paglaganap ng katangian ng isang kultura patungo sa iba ay diffusion."
+              ],
+              answer: "Diffusion." },
+            { title: "Pagkilala sa cultural lag",
+              problem: "Mabilis na lumaganap ang paggamit ng e-wallet at online na pamimili, ngunit maraming mamimili ang hindi pa alam kung paano umiwas sa online scam at ngayon pa lamang binubuo ang ilang patakaran tungkol dito. Anong konsepto ang ipinakikita?",
+              steps: [
+                "Materyal na kultura: teknolohiya ng e-wallet—mabilis na nagbago.",
+                "Di-materyal na kultura: kaalaman, gawi at patakaran sa ligtas na paggamit—nahuhuli.",
+                "Ang pagkahuli ng di-materyal sa materyal na kultura ay cultural lag."
+              ],
+              answer: "Cultural lag." }
+          ],
+          terms: [
+            ["inobasyon", "paglikha ng bagong bagay, ideya o paraan, o pagpapahusay sa dati na"],
+            ["diffusion", "paglaganap ng katangian ng isang kultura patungo sa iba"],
+            ["akulturasyon", "pagtanggap sa ilang katangian ng ibang kultura habang pinananatili ang sariling pagkakakilanlan"],
+            ["asimilasyon", "halos lubusang paglusaw ng isang pangkat sa dominanteng kultura"],
+            ["cultural lag", "pagkahuli ng di-materyal na kultura sa pagbabago ng materyal na kultura"],
+            ["kilusang panlipunan", "organisadong sama-samang pagkilos upang isulong o tutulan ang pagbabago"]
+          ],
+          points: [
+            "Inobasyon, diffusion at pagbabago sa kapaligiran ang pangunahing pinagmumulan ng pagbabago.",
+            "Sa akulturasyon, nananatili ang sariling pagkakakilanlan; sa asimilasyon, halos nawawala ito.",
+            "Cultural lag: nauuna ang teknolohiya, nahuhuli ang kaugalian at batas.",
+            "Unti-unti ang reporma; mabilis at malawakan ang rebolusyon."
+          ]
+        }
+      ],
+      questions: [
+        ["Aling disiplina ang nakatuon sa pag-aaral ng kapangyarihan, pamahalaan at paggawa ng mga pasiyang pampubliko?", "Agham pampolitika", "Antropolohiya", "Sosyolohiya", "Ekonomiks", 0, "Ang agham pampolitika ang nag-aaral sa kapangyarihan at pamahalaan."],
+        ["Alin sa mga sumusunod ang halimbawa ng di-materyal na kultura?", "Paggalang sa nakatatanda", "Jeepney na pampasahero", "Barong na yari sa pinya", "Bahay kubo sa bukid", 0, "Ang paggalang ay pagpapahalaga na hindi nahahawakan; ang iba ay mga bagay na materyal."],
+        ["Sinabi ni Dina na kakaiba at mali ang pananamit ng isang pangkat-etniko dahil iba ito sa nakasanayan niya. Anong pananaw ito?", "Ethnocentrism", "Cultural relativism", "Xenocentrism", "Enkulturasyon", 0, "Ang ethnocentrism ay paghusga sa ibang kultura gamit ang sariling kultura bilang pamantayan."],
+        ["Aling katangian ng kultura ang ipinakikita kapag natutuhan ng bata ang pagmamano mula sa kaniyang mga magulang?", "Ang kultura ay natututuhan", "Ang kultura ay simboliko", "Ang kultura ay nagbabago", "Ang kultura ay magkakaugnay", 0, "Hindi minamana sa dugo ang kultura; natututuhan ito mula sa pamilya at lipunan."],
+        ["Alin ang itinuturing na una at pinakamahalagang ahente ng sosyalisasyon?", "Pamilya", "Paaralan", "Mass media", "Kabarkada", 1, "Sa pamilya unang natututo ang bata ng wika, asal at pagpapahalaga."],
+        ["Alin sa mga sumusunod ang halimbawa ng achieved status?", "Pagiging lisensiyadong nars", "Pagiging panganay na anak", "Pagiging labing-anim na taong gulang", "Pagiging apo ng isang magsasaka", 1, "Ang achieved status ay nakakamit sa sariling pagsisikap, gaya ng pagiging lisensiyadong propesyonal."],
+        ["Anak ng mangingisda si Leo. Nakapagtapos siya ng abogasya at naging hukom. Anong uri ng social mobility ito?", "Vertical mobility", "Horizontal mobility", "Role conflict", "Asimilasyon", 1, "Vertical mobility ang pag-angat o pagbaba ng antas ng tao sa lipunan."],
+        ["Sa aling sistema ng stratipikasyon nakatakda sa kapanganakan ang antas ng tao at halos hindi ito mababago?", "Caste system", "Class system", "Bukas na sistema", "Market system", 1, "Ang caste ay saradong sistema kung saan nakabatay sa kapanganakan ang antas ng tao."],
+        ["Ano ang tawag sa paglaganap ng katangian ng isang kultura patungo sa ibang kultura?", "Diffusion", "Inobasyon", "Asimilasyon", "Sosyalisasyon", 2, "Diffusion ang paglaganap ng kultura sa pamamagitan ng kalakalan, migrasyon o media."],
+        ["Natutong gumamit ng wikang Ingles ang mga Pilipino ngunit nananatili ang sarili nilang mga wika at kaugalian. Ano ang tawag dito?", "Akulturasyon", "Asimilasyon", "Cultural lag", "Rebolusyon", 2, "Sa akulturasyon, tinatanggap ang ilang katangian ng ibang kultura nang hindi nawawala ang sariling pagkakakilanlan."],
+        ["Mabilis na lumaganap ang bagong teknolohiya ngunit wala pang batas o kaugaliang gumagabay sa tamang paggamit nito. Anong konsepto ito?", "Cultural lag", "Diffusion", "Ethnocentrism", "Horizontal mobility", 2, "Cultural lag ang pagkahuli ng di-materyal na kultura (batas, kaugalian) sa materyal na kultura (teknolohiya)."],
+        ["Paano naiiba ang reporma sa rebolusyon?", "Unti-unti ang reporma at nasa loob ng umiiral na sistema", "Mas mabilis at mas marahas ang reporma kaysa rebolusyon", "Ang reporma ay laging nagmumula sa ibang bansa", "Ang reporma ay pagbabago lamang sa materyal na kultura", 2, "Ang reporma ay unti-unting pagbabago sa loob ng sistema; ang rebolusyon ay mabilis at malawakang pagbabago ng sistema mismo."]
+      ]
+    },
+    12: {
+      course: "Philippine Politics and Governance",
+      lessons: [
+        {
+          title: "Politika, Pamamahala, Kapangyarihan at mga Ideolohiya",
+          summary: "Ipakikilala rito ang mga pangunahing konsepto ng agham pampolitika: politika, pamamahala, estado, kapangyarihan at ideolohiya. Ito ang pundasyon sa pag-unawa kung paano pinatatakbo ang pamahalaan ng Pilipinas.",
+          sections: [
+            { heading: "Politika at pamamahala",
+              body: [
+                "Ang politika ay ang proseso ng paggawa, pagpapanatili at pagbabago ng mga tuntuning sinusunod ng isang lipunan. Kaugnay ito ng tanong na ‘sino ang makakukuha ng ano, kailan at paano.’ Hindi ito limitado sa halalan; may politika tuwing nagpapasiya ang isang pangkat kung paano hahatiin ang limitadong yaman, gaya ng badyet ng barangay.",
+                "Ang pamahalaan (government) ay ang institusyong may awtoridad na gumawa at magpatupad ng batas. Mas malawak ang pamamahala (governance): ito ang proseso ng pagpapasiya at pagpapatupad ng mga pasiya, kung saan kasali hindi lamang ang pamahalaan kundi pati ang pribadong sektor at civil society. Itinuturing na mabuting pamamahala (good governance) ang may pananagutan (accountability), bukas sa publiko (transparency), may pakikilahok ng mamamayan, at sumusunod sa batas (rule of law)."
+              ] },
+            { heading: "Ang estado at ang mga elemento nito",
+              body: ["Ang estado ay pamayanan ng mga taong naninirahan sa isang tiyak na teritoryo, may sariling pamahalaan, at may soberanya. Apat ang elemento nito."],
+              list: [
+                "Mamamayan – ang mga taong bumubuo sa estado",
+                "Teritoryo – ang lupa, katubigan at himpapawid na sakop nito",
+                "Pamahalaan – ang institusyong nagpapatupad ng kalooban ng estado",
+                "Soberanya – ang pinakamataas na kapangyarihang mamahala sa sarili nang walang kumokontrol na ibang estado"
+              ] },
+            { heading: "Kapangyarihan at awtoridad",
+              body: [
+                "Ang kapangyarihan (power) ay ang kakayahang maimpluwensiyahan ang kilos o pasiya ng iba. Ang awtoridad ay kapangyarihang itinuturing na lehitimo o makatuwiran ng mga nasasakupan. Ayon sa sosyologong si Max Weber, tatlo ang uri ng lehitimong awtoridad: tradisyonal, na nakabatay sa kaugalian at minanang posisyon (hal. datu o hari); karismatiko, na nakabatay sa pambihirang katangian ng pinuno na hinahangaan ng mga tagasunod; at legal-rasyonal, na nakabatay sa batas at sa posisyong hinahawakan (hal. halal na alkalde)."
+              ] },
+            { heading: "Mga ideolohiyang pampolitika",
+              body: ["Ang ideolohiya ay magkakaugnay na kalipunan ng mga paniniwala tungkol sa kung paano dapat isaayos ang lipunan at pamahalaan. Ilan sa mga pangunahing ideolohiya:"],
+              list: [
+                "Liberalismo – binibigyang-diin ang kalayaan at karapatan ng indibidwal at ang limitadong kapangyarihan ng pamahalaan",
+                "Konserbatismo – pinahahalagahan ang tradisyon, kaayusan at dahan-dahang pagbabago",
+                "Sosyalismo – isinusulong ang pagkakapantay-pantay at ang sama-sama o pampublikong pagmamay-ari ng mga pangunahing kagamitan sa produksiyon",
+                "Komunismo – naglalayon ng lipunang walang uri at walang pribadong pagmamay-ari ng kagamitan sa produksiyon",
+                "Pasismo – inuuna ang estado at ang makapangyarihang pinuno kaysa sa kalayaan ng indibidwal"
+              ] }
+          ],
+          examples: [
+            { title: "Uri ng awtoridad",
+              problem: "Sinusunod ng mga residente ang mga ordinansang ipinatutupad ni Kapitana Reyes dahil siya ang nahalal na punong barangay. Anong uri ng awtoridad ito ayon kay Weber?",
+              steps: [
+                "Hindi minana ang kaniyang posisyon, kaya hindi tradisyonal.",
+                "Hindi dahil sa pambihirang personal na katangian ang pagsunod, kaya hindi karismatiko.",
+                "Nagmumula ang awtoridad sa batas at sa posisyong nakuha niya sa halalan."
+              ],
+              answer: "Legal-rasyonal na awtoridad." },
+            { title: "Pamahalaan o pamamahala?",
+              problem: "Nagtulungan ang munisipyo, isang kooperatiba at isang samahan ng kabataan sa pagbuo at pagpapatupad ng programa sa paglilinis ng ilog. Bakit ito halimbawa ng pamamahala (governance) at hindi lamang ng pamahalaan?",
+              steps: [
+                "Ang pamahalaan ay ang munisipyo lamang.",
+                "Kasali rin sa pagpapasiya at pagpapatupad ang kooperatiba (pribadong sektor) at ang samahan ng kabataan (civil society).",
+                "Ang governance ay proseso ng pagpapasiya na may iba't ibang kalahok."
+              ],
+              answer: "Pamamahala ito dahil kalahok sa pagpapasiya ang pamahalaan, pribadong sektor at civil society." }
+          ],
+          terms: [
+            ["politika", "proseso ng paggawa, pagpapanatili at pagbabago ng mga tuntunin ng lipunan"],
+            ["pamamahala", "proseso ng pagpapasiya at pagpapatupad nito na may iba't ibang kalahok (governance)"],
+            ["estado", "pamayanang may mamamayan, teritoryo, pamahalaan at soberanya"],
+            ["soberanya", "pinakamataas na kapangyarihan ng estado na mamahala sa sarili"],
+            ["awtoridad", "kapangyarihang itinuturing na lehitimo ng mga nasasakupan"],
+            ["ideolohiya", "kalipunan ng mga paniniwala kung paano dapat isaayos ang lipunan at pamahalaan"]
+          ],
+          points: [
+            "Mas malawak ang pamamahala kaysa pamahalaan; kasali rito ang pribadong sektor at civil society.",
+            "Apat ang elemento ng estado: mamamayan, teritoryo, pamahalaan at soberanya.",
+            "Tatlong uri ng awtoridad ayon kay Weber: tradisyonal, karismatiko at legal-rasyonal.",
+            "Ang ideolohiya ang gumagabay sa pananaw ng tao at pangkat tungkol sa pamahalaan at lipunan."
+          ]
+        },
+        {
+          title: "Ang 1987 Konstitusyon at ang Tatlong Sangay ng Pamahalaan",
+          summary: "Pag-aaralan dito ang Saligang Batas ng 1987 at ang tatlong sangay ng pamahalaan—ehekutibo, lehislatibo at hudikatura—pati ang kanilang komposisyon, termino at kapangyarihan. Dapat itong alam ng bawat botante at mamamayan.",
+          sections: [
+            { heading: "Ang Saligang Batas",
+              body: [
+                "Ang konstitusyon o saligang batas ang pinakamataas na batas ng bansa; lahat ng iba pang batas ay dapat umayon dito. Pinagtibay ng mga mamamayan ang kasalukuyang Konstitusyon sa isang plebisito noong Pebrero 2, 1987. Ayon dito, ang Pilipinas ay isang estadong demokratiko at republikano, at ang ganap na kapangyarihan (soberanya) ay nasa sambayanan.",
+                "Sinusunod nito ang prinsipyo ng paghihiwalay ng kapangyarihan (separation of powers): hinati ang kapangyarihan ng pamahalaan sa tatlong magkakapantay na sangay upang walang iisang tao o pangkat ang humawak ng lahat."
+              ] },
+            { heading: "Ehekutibo: tagapagpatupad ng batas",
+              body: [
+                "Pinamumunuan ng Pangulo ang sangay ehekutibo (Artikulo VII). Siya ang pinuno ng estado at ng pamahalaan at ang commander-in-chief ng Sandatahang Lakas. Inihahalal siya ng taumbayan para sa iisang terminong anim na taon at hindi na maaaring muling mahalal bilang Pangulo. Anim na taon din ang termino ng Pangalawang Pangulo, na maaaring maglingkod nang hanggang dalawang magkasunod na termino.",
+                "Upang maging Pangulo, kailangang katutubong-inanak na mamamayan (natural-born citizen) ng Pilipinas, rehistradong botante, marunong bumasa at sumulat, hindi bababa sa 40 taong gulang sa araw ng halalan, at naninirahan sa Pilipinas nang hindi bababa sa sampung taon bago ang halalan. Katulong ng Pangulo ang Gabinete, na binubuo ng mga kalihim ng mga kagawaran."
+              ] },
+            { heading: "Lehislatibo: tagagawa ng batas",
+              body: ["Ang kapangyarihang gumawa ng batas ay nasa Kongreso (Artikulo VI), na may dalawang kapulungan (bicameral)."],
+              list: [
+                "Senado – 24 na senador na inihahalal ng buong bansa; anim na taon ang termino at hanggang dalawang magkasunod na termino; hindi bababa sa 35 taong gulang",
+                "Kapulungan ng mga Kinatawan – mga kinatawan ng distrito at ng party-list; tatlong taon ang termino at hanggang tatlong magkasunod na termino; hindi bababa sa 25 taong gulang",
+                "Ang mga kinatawan ng party-list ay bumubuo ng 20 porsiyento ng kabuuang bilang ng mga kasapi ng Kapulungan",
+                "Dumaraan ang panukalang batas sa tatlong pagbasa sa bawat kapulungan bago ipadala sa Pangulo"
+              ] },
+            { heading: "Hudikatura at ang checks and balances",
+              body: [
+                "Ang kapangyarihang panghukuman (Artikulo VIII) ay nasa Korte Suprema at sa mga nakabababang hukuman. Binubuo ang Korte Suprema ng isang Punong Mahistrado at 14 na Kasamang Mahistrado, kaya 15 lahat. Hinihirang sila ng Pangulo mula sa listahang inihanda ng Judicial and Bar Council, at naglilingkod hanggang edad 70. May kapangyarihan itong judicial review: ang pagpapasiya kung ang isang batas o kilos ng pamahalaan ay labag sa Konstitusyon.",
+                "Binabantayan ng bawat sangay ang isa't isa sa pamamagitan ng checks and balances. Maaaring i-veto ng Pangulo ang panukalang batas, ngunit mapawawalang-bisa ng Kongreso ang veto sa botong dalawang-katlo (⅔) ng lahat ng kasapi ng bawat kapulungan. Maaari ding alisin sa puwesto ang matataas na opisyal sa pamamagitan ng impeachment: ang Kapulungan ng mga Kinatawan ang nagsasampa sa botong hindi bababa sa isang-katlo (⅓) ng lahat ng kasapi nito, at ang Senado ang lumilitis; kailangan ang dalawang-katlo ng lahat ng senador upang mahatulan."
+              ] }
+          ],
+          examples: [
+            { title: "Pagsusuri ng kuwalipikasyon",
+              problem: "Si G. Santos ay 38 taong gulang, katutubong-inanak na Pilipino, rehistradong botante, at naninirahan sa Pilipinas mula pagkabata. Maaari ba siyang kumandidato bilang (a) Pangulo at (b) senador?",
+              steps: [
+                "Pangulo: kailangang hindi bababa sa 40 taong gulang. 38 pa lamang siya, kaya hindi pa maaari.",
+                "Senador: kailangang hindi bababa sa 35 taong gulang. 38 siya, kaya pasado sa edad.",
+                "Natutugunan din niya ang pagiging katutubong-inanak na mamamayan at rehistradong botante."
+              ],
+              answer: "(a) Hindi pa maaari bilang Pangulo dahil kulang sa edad; (b) maaari bilang senador." },
+            { title: "Pagbilang ng boto sa veto override",
+              problem: "Ibinalik ng Pangulo ang isang panukalang batas nang may veto. Ilang boto sa Senado ang kailangan upang mapawalang-bisa ang veto?",
+              steps: [
+                "Kailangan ang dalawang-katlo ng lahat ng kasapi ng bawat kapulungan.",
+                "May 24 na senador: ⅔ × 24 = 16.",
+                "Kailangan din ang ⅔ na boto sa Kapulungan ng mga Kinatawan."
+              ],
+              answer: "Hindi bababa sa 16 na senador, at ⅔ din ng mga kasapi ng Kapulungan ng mga Kinatawan." }
+          ],
+          terms: [
+            ["konstitusyon", "pinakamataas na batas ng bansa na batayan ng lahat ng iba pang batas"],
+            ["separation of powers", "paghahati ng kapangyarihan ng pamahalaan sa tatlong sangay"],
+            ["checks and balances", "kakayahan ng bawat sangay na bantayan at limitahan ang iba"],
+            ["bicameral", "lehislaturang may dalawang kapulungan"],
+            ["veto", "pagtanggi ng Pangulo na lagdaan ang panukalang batas"],
+            ["judicial review", "kapangyarihan ng hukuman na ipasiya kung labag sa Konstitusyon ang isang batas o kilos"]
+          ],
+          points: [
+            "Pinagtibay ang 1987 Konstitusyon sa plebisito noong Pebrero 2, 1987.",
+            "Pangulo: iisang termino na anim na taon, walang muling paghalal; hindi bababa sa 40 taong gulang.",
+            "Senado: 24 na senador, anim na taong termino. Mga kinatawan: tatlong taong termino.",
+            "Korte Suprema: 15 mahistrado, naglilingkod hanggang edad 70, may kapangyarihang judicial review."
+          ]
+        },
+        {
+          title: "Lokal na Pamahalaan, Halalan, Partido at Civil Society",
+          summary: "Tatalakayin dito kung paano pinamamahalaan ang mga lalawigan, lungsod, bayan at barangay, paano isinasagawa ang halalan, at paano nakikilahok ang mga partido, samahan at karaniwang mamamayan sa pamamahala.",
+          sections: [
+            { heading: "Lokal na pamahalaan at desentralisasyon",
+              body: [
+                "Ang desentralisasyon ay ang paglilipat ng kapangyarihan at pananagutan mula sa pambansang pamahalaan patungo sa mga lokal na pamahalaan upang mas mabilis na matugunan ang pangangailangan ng mga tao. Itinatakda ito ng Artikulo X ng Konstitusyon at ng Republic Act 7160 o Local Government Code of 1991.",
+                "Ang mga yunit ng lokal na pamahalaan (LGU) ay ang lalawigan, lungsod, bayan (munisipalidad) at barangay. May itinatadhana rin ang Konstitusyon na mga rehiyong awtonomo, gaya ng Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)."
+              ],
+              list: [
+                "Lalawigan – gobernador; Sangguniang Panlalawigan",
+                "Lungsod – alkalde (mayor); Sangguniang Panlungsod",
+                "Bayan – alkalde (mayor); Sangguniang Bayan",
+                "Barangay – punong barangay; Sangguniang Barangay; may Sangguniang Kabataan (SK) para sa kabataan"
+              ] },
+            { heading: "Halalan at ang COMELEC",
+              body: [
+                "Ang halalan ay ang pormal na proseso ng pagpili ng mga mamamayan sa kanilang mga pinuno sa pamamagitan ng pagboto. Ang karapatang bumoto ay tinatawag na suffrage. Ang Commission on Elections (COMELEC), isang malayang komisyong konstitusyonal, ang nangangasiwa at nagpapatupad ng mga batas sa halalan.",
+                "Ginaganap ang regular na pambansa at lokal na halalan tuwing ikalawang Lunes ng Mayo. Ang gobernador, alkalde at iba pang halal na lokal na opisyal, maliban sa mga opisyal ng barangay na ang termino ay itinatakda ng batas, ay may terminong tatlong taon at maaaring maglingkod nang hanggang tatlong magkasunod na termino."
+              ] },
+            { heading: "Mga partido pampolitika at ang party-list",
+              body: [
+                "Ang partido pampolitika ay organisadong pangkat ng mga taong may magkakatulad na plataporma na naglalayong makakuha ng puwesto sa pamahalaan sa pamamagitan ng halalan. May multi-party system ang Pilipinas, ibig sabihin maraming partido ang maaaring lumahok.",
+                "Ang sistemang party-list, na itinakda ng Konstitusyon at ng Republic Act 7941, ay paraan ng proporsiyonal na representasyon sa Kapulungan ng mga Kinatawan. Sa halip na kandidato, partido o organisasyon ang ibinoboto, at nakakukuha ito ng puwesto ayon sa dami ng botong natanggap."
+              ] },
+            { heading: "Civil society at aktibong pagkamamamayan",
+              body: [
+                "Ang civil society ay ang mga samahan at pangkat ng mamamayan na hiwalay sa pamahalaan at sa negosyo, at kusang-loob na kumikilos para sa kapakanan ng publiko. Kabilang dito ang mga non-governmental organization (NGO), people's organization (PO) gaya ng samahan ng magsasaka o mangingisda, mga samahang panrelihiyon at mga samahang sibiko. Nagbibigay sila ng serbisyo, nagbabantay sa pamahalaan at nagsusulong ng mga adbokasiya.",
+                "Hindi nagtatapos sa pagboto ang pagkamamamayan. Maaaring makilahok sa barangay assembly, sa mga pampublikong konsultasyon, sa pagbabantay sa paggamit ng pondo, at sa pagboboluntaryo. Tungkulin din ng mamamayan ang sumunod sa batas at magbayad ng tamang buwis."
+              ] }
+          ],
+          examples: [
+            { title: "Sino ang lalapitan?",
+              problem: "Sira ang ilaw sa kalye at barado ang kanal sa isang eskinita sa Barangay Malinis. Aling antas ng pamahalaan ang unang dapat lapitan ng mga residente, at bakit?",
+              steps: [
+                "Lokal at maliit ang saklaw ng suliranin—isang eskinita sa loob ng barangay.",
+                "Ang barangay ang pinakamalapit na yunit ng pamahalaan sa mga mamamayan.",
+                "Dahil sa desentralisasyon, may kapangyarihan at pondo ang barangay para sa ganitong batayang serbisyo; kung hindi kaya, iaakyat ito sa lungsod o bayan."
+              ],
+              answer: "Ang pamahalaang barangay, sa pamamagitan ng punong barangay at Sangguniang Barangay." },
+            { title: "Pagbilang ng termino",
+              problem: "Nahalal si Mayor Cruz at natapos niya ang tatlong magkakasunod na buong termino. Maaari ba siyang kumandidato muli bilang alkalde sa kasunod na halalan, at ilang taon na siyang naglingkod?",
+              steps: [
+                "Tatlong taon ang bawat termino ng alkalde: 3 × 3 = 9 na taon.",
+                "Hanggang tatlong magkasunod na termino lamang ang pinahihintulutan.",
+                "Naabot na niya ang hangganan, kaya hindi siya maaaring kumandidato para sa ikaapat na magkasunod na termino sa parehong posisyon."
+              ],
+              answer: "Siyam na taon na siyang naglingkod at hindi na maaaring tumakbo agad para sa ikaapat na magkasunod na termino bilang alkalde." }
+          ],
+          terms: [
+            ["desentralisasyon", "paglilipat ng kapangyarihan mula sa pambansa patungo sa lokal na pamahalaan"],
+            ["LGU", "local government unit: lalawigan, lungsod, bayan o barangay"],
+            ["suffrage", "karapatang bumoto"],
+            ["COMELEC", "komisyong konstitusyonal na nangangasiwa sa halalan"],
+            ["party-list", "sistema ng proporsiyonal na representasyon sa Kapulungan ng mga Kinatawan"],
+            ["civil society", "mga samahan ng mamamayan na hiwalay sa pamahalaan at negosyo at kumikilos para sa publiko"]
+          ],
+          points: [
+            "RA 7160 (Local Government Code of 1991) ang batayang batas ng lokal na pamahalaan.",
+            "Apat ang LGU: lalawigan, lungsod, bayan at barangay.",
+            "COMELEC ang nangangasiwa sa halalan; tatlong taon ang termino ng gobernador at alkalde, hanggang tatlong magkasunod.",
+            "Kasali ang civil society at karaniwang mamamayan sa pamamahala, hindi lamang ang mga halal na opisyal."
+          ]
+        }
+      ],
+      questions: [
+        ["Alin sa mga sumusunod ang HINDI kabilang sa apat na elemento ng estado?", "Ideolohiya", "Soberanya", "Teritoryo", "Pamahalaan", 0, "Ang apat na elemento ng estado ay mamamayan, teritoryo, pamahalaan at soberanya."],
+        ["Ayon kay Max Weber, anong uri ng awtoridad ang nakabatay sa batas at sa posisyong hinahawakan ng pinuno?", "Legal-rasyonal", "Tradisyonal", "Karismatiko", "Soberano", 0, "Ang legal-rasyonal na awtoridad ay nagmumula sa batas at posisyon, gaya ng sa halal na opisyal."],
+        ["Aling ideolohiya ang nagbibigay-diin sa kalayaan at karapatan ng indibidwal at sa limitadong kapangyarihan ng pamahalaan?", "Liberalismo", "Pasismo", "Komunismo", "Konserbatismo", 0, "Ang liberalismo ay nakatuon sa kalayaan ng indibidwal at limitadong pamahalaan."],
+        ["Inilalathala ng isang munisipyo sa website nito ang lahat ng gastos at kontrata upang makita ng publiko. Aling katangian ng mabuting pamamahala ang ipinakikita nito?", "Transparency", "Soberanya", "Karismatikong awtoridad", "Separation of powers", 0, "Ang transparency ay ang pagiging bukas ng pamahalaan sa publiko tungkol sa mga pasiya at gastos nito."],
+        ["Ilan ang senador ng Pilipinas at gaano katagal ang isang termino nila?", "24 na senador; anim na taon", "24 na senador; tatlong taon", "12 senador; anim na taon", "15 senador; anim na taon", 1, "Ayon sa Konstitusyon, 24 ang senador na may terminong anim na taon."],
+        ["Ano ang termino ng Pangulo ng Pilipinas ayon sa 1987 Konstitusyon?", "Iisang termino na anim na taon, walang muling paghalal", "Anim na taon, maaaring mahalal muli nang isang beses", "Apat na taon, maaaring mahalal muli nang isang beses", "Tatlong taon, hanggang tatlong magkasunod na termino", 1, "Anim na taon ang termino ng Pangulo at hindi na siya maaaring muling mahalal bilang Pangulo."],
+        ["Ipinasiya ng Korte Suprema na labag sa Konstitusyon ang isang batas na ipinasa ng Kongreso. Anong kapangyarihan ang ginamit nito?", "Judicial review", "Veto", "Impeachment", "Plebisito", 1, "Ang judicial review ay kapangyarihan ng hukuman na ipasiya kung labag sa Konstitusyon ang isang batas o kilos."],
+        ["Ilang boto ng mga senador ang kailangan upang mahatulan ang isang opisyal sa paglilitis ng impeachment?", "16, na dalawang-katlo ng 24", "12, na kalahati ng 24", "8, na isang-katlo ng 24", "13, na mayorya ng 24", 1, "Kailangan ang dalawang-katlo ng lahat ng senador: ⅔ × 24 = 16."],
+        ["Aling batas ang kilala bilang Local Government Code of 1991?", "Republic Act 7160", "Republic Act 7941", "Republic Act 10121", "Republic Act 9710", 2, "Ang RA 7160 ang Local Government Code; ang RA 7941 ay ang Party-List System Act."],
+        ["Aling ahensiya ang nangangasiwa at nagpapatupad ng mga batas sa halalan sa Pilipinas?", "Commission on Elections", "Commission on Human Rights", "Judicial and Bar Council", "Sangguniang Panlalawigan", 2, "Ang COMELEC ang malayang komisyong konstitusyonal na nangangasiwa sa halalan."],
+        ["Isang samahan ng mga mangingisda ang kusang-loob na nagbabantay sa kanilang karagatan at nakikipag-usap sa munisipyo tungkol sa mga patakaran. Bahagi sila ng alin?", "Civil society", "Sangay ehekutibo", "Partido pampolitika", "Sangay lehislatibo", 2, "Ang people's organization gaya ng samahan ng mangingisda ay bahagi ng civil society."],
+        ["Si Gob. Ramos ay nasa ikalawa niyang magkasunod na termino. Ilang magkasunod na termino pa ang maaari niyang paglingkuran bilang gobernador pagkatapos nito?", "Isa pa", "Dalawa pa", "Tatlo pa", "Wala na", 2, "Hanggang tatlong magkasunod na termino ang pinahihintulutan, kaya isa pa pagkatapos ng ikalawa."]
+      ]
+    }
   }
 });
