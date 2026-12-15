@@ -38,7 +38,8 @@
     gradeLabel(prefs.grade, prefs.strand) + ". Multiple-choice questions, no time limit. " +
     "You'll get a score for each subject, an explanation for every answer and a list of lessons to review.";
   document.getElementById("mine-label").textContent =
-    "My subjects (" + scopes.mine.subjects.length + ") — " + scopes.mine.subjects.map(subjectName).join(", ");
+    "My subjects (" + scopes.mine.subjects.length + ")" +
+    (scopes.mine.subjects.length <= 4 ? " — " + scopes.mine.subjects.map(subjectName).join(", ") : "");
   document.getElementById("all-label").textContent =
     "All subjects for " + gradeLabel(prefs.grade, prefs.strand) + " (" + scopes.all.subjects.length + ")";
   intro.addEventListener("change", updateIntro);
