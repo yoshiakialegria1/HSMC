@@ -50,7 +50,7 @@ a { color: var(--accent-strong); text-underline-offset: 3px; }
 .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
 
 /* Small spaced capital label, used for eyebrows, legends and stat captions */
-.eyebrow, .group-label, .unit, .progress-label, th, .example-label, .tag, .count {
+.eyebrow, .group-label, .unit, .progress-label, th, .example-label, .tag, .count, .compare-scores .label {
   font: var(--label);
   text-transform: uppercase;
   letter-spacing: .18em;
@@ -264,6 +264,20 @@ details.lesson > summary:focus-visible { outline: 2px solid var(--accent); outli
 .right-text { color: var(--good); font-weight: 500; }
 .wrong-text { color: var(--bad); font-weight: 500; }
 
+/* Comparison with earlier exams */
+.change {
+  display: inline-block; padding: .15rem .6rem; border-radius: 999px; white-space: nowrap;
+  font-size: .8rem; font-weight: 500; background: var(--well); color: var(--muted);
+}
+.change.up { background: var(--good-soft); color: var(--good); }
+.change.down { background: var(--bad-soft); color: var(--bad); }
+.compare-scores { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: .5rem 0 1rem; }
+.compare-scores > div:not(.compare-arrow) { display: flex; flex-direction: column; gap: .15rem; }
+.compare-scores strong { font-size: 2.4rem; font-weight: 300; line-height: 1.1; }
+.compare-scores .hint { font-size: .8rem; }
+.compare-arrow { font-size: 1.6rem; color: var(--muted); font-weight: 200; }
+.compare .table-scroll { margin-top: .5rem; }
+
 table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(--line); }
 .table-scroll { overflow-x: auto; }
@@ -271,6 +285,7 @@ th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(-
 /* Landing: grouped choices */
 .group-label { margin: 1.4rem 0 .7rem; }
 .group-label:first-of-type { margin-top: .25rem; }
+#last-result { margin-top: 2.5rem; }
 #last-result p { color: var(--muted); }
 #last-result strong { color: var(--text); font-weight: 500; }
 
