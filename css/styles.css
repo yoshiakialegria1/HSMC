@@ -186,3 +186,39 @@ th { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-sp
   .hero h1 { font-size: 1.7rem; }
   .step, .panel, .lesson, .questions > li { padding: 1rem; }
 }
+
+/* Detailed lessons (collapsible) */
+details.lesson { padding: 0; }
+details.lesson > summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem;
+  padding: 1rem 1.25rem; cursor: pointer; list-style: none;
+}
+details.lesson > summary::-webkit-details-marker { display: none; }
+details.lesson > summary::after { content: "+"; margin-left: auto; font-weight: 700; color: var(--muted); }
+details.lesson[open] > summary::after { content: "−"; }
+details.lesson > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+.lesson-title { font-weight: 700; font-size: 1.1rem; }
+.status { color: var(--good); font-weight: 700; font-size: .85rem; }
+.lesson-body { padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--border); max-width: 70ch; }
+.lesson-body h4 { font-size: 1rem; margin: 1.4rem 0 .4rem; }
+.lesson-body .lead { margin-top: 1rem; font-size: 1.05rem; color: var(--muted); }
+.example {
+  background: var(--accent-soft); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: .8rem 1rem; margin-bottom: .8rem;
+}
+.example-label { font-weight: 700; font-size: .85rem; color: var(--accent); margin-bottom: .3rem; }
+.example .problem { font-weight: 600; margin-bottom: .4rem; }
+.example ol { margin: 0 0 .5rem; padding-left: 1.3rem; }
+.example li { margin-bottom: .25rem; }
+.example .answer { margin: 0; }
+.terms { margin: 0; }
+.terms dt { font-weight: 700; }
+.terms dd { margin: 0 0 .5rem; color: var(--muted); }
+.takeaways { background: var(--good-soft); border-radius: 8px; padding: .1rem 1rem .4rem; margin: 1.2rem 0; }
+.takeaways h4 { margin-top: .8rem; }
+.tabs .count { font-weight: 400; opacity: .8; font-size: .85em; }
+
+/* Exam extras */
+.length-choice { border: 0; padding: 0; margin: 0 0 1rem; }
+.length-choice legend { font-weight: 700; padding: 0; margin-bottom: .5rem; }
+.explain { color: var(--muted); font-size: .93rem; }

@@ -13,22 +13,46 @@
   const historyBox = document.getElementById("history");
   let exam = [];
 
-  const subjectNames = prefs.subjects.map(id => subjectById(id).name).join(", ");
-  const questionCount = prefs.subjects.reduce((n, id) => n + CURRICULUM[id][prefs.grade].questions.length, 0);
+  const QUICK_PER_SUBJECT = 6;
+  const subjectNames = prefs.subjects.map(subjectName).join(", ");
+  const fullCount = prefs.subjects.reduce((n, id) => n + CURRICULUM[id][prefs.grade].questions.length, 0);
+  const quickCount = prefs.subjects.reduce((n, id) =>
+    n + Math.min(QUICK_PER_SUBJECT, CURRICULUM[id][prefs.grade].questions.length), 0);
   document.getElementById("intro-text").textContent =
-    "Grade " + prefs.grade + " · " + subjectNames + ". " + questionCount +
-    " multiple-choice questions, no time limit. You'll get a score for each subject and a list of what to review.";
+    "Grade " + prefs.grade + " · " + subjectNames + ". Multiple-choice questions, no time limit. " +
+    "You'll get a score for each subject, an explanation for every answer and a list of lessons to review.";
+  document.getElementById("quick-label").textContent =
+    "Quick check — " + quickCount + " questions, a different mix each time";
+  document.getElementById("full-label").textContent =
+    "Full exam — all " + fullCount + " questions";
+
+  /* Pick up to `limit` questions, taking turns between lessons so every lesson is covered. */
+  function pickQuestions(questions, limit) {
+    const byLesson = {};
+    shuffle(questions).forEach(q => { (byLesson[q[5]] = byLesson[q[5]] || []).push(q); });
+    const groups = shuffle(Object.values(byLesson));
+    const picked = [];
+    while (picked.length < limit && groups.some(group => group.length)) {
+      groups.forEach(group => {
+        if (group.length && picked.length < limit) picked.push(group.pop());
+      });
+    }
+    return picked;
+  }
 
   function buildExam() {
+    const quick = intro.querySelector("input[name=length]:checked").value === "quick";
     const all = [];
     prefs.subjects.forEach(subjectId => {
-      CURRICULUM[subjectId][prefs.grade].questions.forEach(q => {
+      const pool = CURRICULUM[subjectId][prefs.grade].questions;
+      pickQuestions(pool, quick ? QUICK_PER_SUBJECT : pool.length).forEach(q => {
         all.push({
           subjectId,
           text: q[0],
           correct: q[1],
           options: shuffle(q.slice(1, 5)),
-          lessonIndex: q[5]
+          lessonIndex: q[5],
+          explanation: q[6]
         });
       });
     });
@@ -119,8 +143,12 @@
           : "Same score as your previous attempt.");
     }
 
-    const retake = el("button", { type: "button", class: "btn primary" }, "Retake exam");
-    retake.addEventListener("click", startExam);
+    const retake = el("button", { type: "button", class: "btn primary" }, "Take another exam");
+    retake.addEventListener("click", () => {
+      resultsBox.hidden = true;
+      intro.hidden = false;
+      window.scrollTo(0, 0);
+    });
 
     const summary = el("section", { class: "panel score-card" },
       el("h1", null, "Your results"),
@@ -138,7 +166,7 @@
       breakdown.append(
         el("div", { class: "breakdown-row" },
           el("div", { class: "progress-label" },
-            el("span", null, subjectById(id).name + " · " + levelFor(partPct).label),
+            el("span", null, subjectName(id) + " · " + levelFor(partPct).label),
             el("span", null, part.score + "/" + part.total + " (" + partPct + "%)")),
           scoreBar(partPct)));
     });
@@ -151,8 +179,13 @@
         el("p", { class: question.isRight ? "right-text" : "wrong-text" },
           (question.isRight ? "✓ Correct: " : "✗ Your answer: ") + (question.answer || "No answer")));
       if (!question.isRight) {
+        item.append(el("p", null, "Correct answer: ", el("strong", null, question.correct)));
+      }
+      if (question.explanation) {
+        item.append(el("p", { class: "explain" }, question.explanation));
+      }
+      if (!question.isRight) {
         item.append(
-          el("p", null, "Correct answer: ", el("strong", null, question.correct)),
           el("p", null, "Review: ",
             el("a", { href: "learn.html?subject=" + question.subjectId + "#lesson-" + question.lessonIndex },
               subjectById(question.subjectId).name + " — " + lesson.title)));
@@ -173,7 +206,7 @@
       return el("tr", null,
         el("td", null, new Date(r.date).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })),
         el("td", null, "Grade " + r.grade),
-        el("td", null, r.subjects.map(id => subjectById(id).name).join(", ")),
+        el("td", null, r.subjects.map(subjectName).join(", ")),
         el("td", null, r.score + "/" + r.total + " (" + pct + "%)"),
         el("td", null, levelFor(pct).label));
     });

@@ -61,7 +61,7 @@
     panel.append(
       el("h2", null, "Your last test exam"),
       el("p", null,
-        "Grade " + last.grade + " · " + last.subjects.map(id => subjectById(id).name).join(", ") + " — ",
+        "Grade " + last.grade + " · " + last.subjects.map(subjectName).join(", ") + " — ",
         el("strong", null, last.score + "/" + last.total + " (" + pct + "%) · " + levelFor(pct).label)),
       el("a", { class: "btn", href: "exam.html" }, "See your results history")
     );
