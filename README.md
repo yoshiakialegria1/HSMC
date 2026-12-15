@@ -5,17 +5,23 @@ High School Master Curriculum - A structured learning system covering all major 
 
 **Junior High School (Grades 7–10)** – Filipino, English, Mathematics, Science, Araling Panlipunan, Edukasyon sa Pagpapakatao and MAPEH.
 
-**Senior High School (Grades 11–12)** – the Grade 7–10 subjects are hidden. Learners see two applied subjects (Practical Research; Empowerment Technologies and Entrepreneurship) plus the subjects of their strand:
+**Senior High School (Grades 11–12)** – the Grade 7–10 subjects are hidden. Learners see three groups:
+
+- **Core (minor) subjects**, taken by every strand.
+  - Grade 11: Oral Communication; Reading and Writing Skills; Komunikasyon at Pananaliksik; Pagbasa at Pagsusuri; General Mathematics; Statistics and Probability; Earth and Life Science; Personal Development; Understanding Culture, Society and Politics; Physical Education and Health.
+  - Grade 12: Physical Science; Introduction to the Philosophy of the Human Person; 21st Century Literature; Media and Information Literacy; Contemporary Philippine Arts from the Regions; Physical Education and Health.
+- **Applied subjects**, also taken by every strand: Practical Research; Empowerment Technologies and Entrepreneurship; and in Grade 12, English for Academic and Professional Purposes and Filipino sa Piling Larang.
+- **Strand subjects:**
 
 | Strand | Strand subjects |
 | --- | --- |
 | STEM | Pre-Calculus and Basic Calculus, General Biology, General Chemistry, General Physics, Disaster Readiness and Risk Reduction |
 | ABM | Accounting (FABM), Business Math and Finance, Management and Marketing, Applied Economics |
-| HUMSS | Social Sciences (DISS and DIASS), Creative Writing and Nonfiction, World Religions and Trends |
+| HUMSS | Social Sciences (DISS and DIASS), Creative Writing and Nonfiction, World Religions and Trends, Philippine Politics and Governance |
 | GAS | Disaster Readiness and Risk Reduction, Applied Economics, Management and Marketing, Social Sciences, Creative Writing and Nonfiction |
 | TVL | Computer Systems Servicing, Computer Programming, Cookery and Bread & Pastry |
 
-In total: 24 subjects, 330 lessons and 1,320 exam questions. The Grade 7–10 subject files also contain Grade 11–12 lessons; these are kept in the data but not shown. Filipino, Araling Panlipunan and Edukasyon sa Pagpapakatao are written in Filipino; the others are in English.
+In total: 42 subjects and 411 lessons, each with 4 exam questions. The Senior High core subjects reuse the Grade 11–12 lessons stored in the Grade 7–10 subject files (see `js/data/shs-core.js`). Filipino, Araling Panlipunan and Edukasyon sa Pagpapakatao are written in Filipino; the others are in English.
 
 ## How it works
 
@@ -34,6 +40,7 @@ No build step or server is needed: open `index.html` in a browser. Progress and 
 | `js/data/core.js` | Subject registry, strands and the documented data format |
 | `js/data/<subject>.js` | Lessons and exam questions for one subject, Grades 7–12 |
 | `js/data/<subject>-more.js` | Additional lessons for that subject |
+| `js/data/shs-core.js`, `shs-core-*.js` | Senior High core (minor) subjects, EAPP, Filipino sa Piling Larang and their extra lessons |
 | `js/data/shs-<strand>.js` | Senior High strand and applied subjects |
 | `js/app.js` | Shared helpers (saved state, scoring levels) |
 | `js/landing.js`, `js/learn.js`, `js/exam.js` | Behaviour for each page |
