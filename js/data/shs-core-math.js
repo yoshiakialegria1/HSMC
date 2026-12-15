@@ -15,7 +15,7 @@ extendSubject("genmath", {
             heading: "Propositions",
             body: [
               "A proposition is a declarative sentence that is either true or false, but not both. “Manila is the capital of the Philippines” is a proposition (it is true). “7 + 5 = 13” is also a proposition (it is false). Questions, commands and exclamations, such as “Is it raining?” or “Close the door,” are not propositions because they are neither true nor false.",
-              "We name propositions with small letters such as p, q and r. The truth value of a proposition is T (true) or F (false). A simple proposition states one idea. A compound proposition joins simple propositions using logical operators."
+              "We name propositions with small letters such as p, q and r; a truth value is T (true) or F (false). A simple proposition states one idea; a compound proposition joins simple ones using logical operators."
             ]
           },
           {
@@ -74,7 +74,7 @@ extendSubject("genmath", {
               "Let p: “It rains.” and q: “The jeepney is crowded.” The form is p → q; q; therefore p.",
               "Look for a row where both premises are true but the conclusion is false.",
               "Take p = F and q = T. Then p → q = T (premise 1 true) and q = T (premise 2 true), but the conclusion p = F.",
-              "So [(p → q) ∧ q] → p is F in that row, and it is not a tautology. In real life the jeepney can be crowded for other reasons, such as rush hour."
+              "So [(p → q) ∧ q] → p is F in that row and is not a tautology. The jeepney can be crowded for other reasons, such as rush hour."
             ],
             answer: "The argument is invalid. It is the fallacy of affirming the consequent."
           }
