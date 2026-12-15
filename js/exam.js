@@ -39,7 +39,7 @@
     "You'll get a score for each subject, an explanation for every answer and a list of lessons to review.";
   document.getElementById("mine-label").textContent =
     "My subjects (" + scopes.mine.subjects.length + ")" +
-    (scopes.mine.subjects.length <= 4 ? " — " + scopes.mine.subjects.map(subjectName).join(", ") : "");
+    (scopes.mine.subjects.length <= 4 ? " — " + scopes.mine.subjects.map(id => subjectName(id, prefs.grade)).join(", ") : "");
   document.getElementById("all-label").textContent =
     "All subjects for " + gradeLabel(prefs.grade, prefs.strand) + " (" + scopes.all.subjects.length + ")";
   intro.addEventListener("change", updateIntro);
@@ -92,7 +92,7 @@
     exam.forEach((question, i) => {
       questionList.append(
         el("li", { id: "q" + i },
-          el("span", { class: "tag" }, subjectById(question.subjectId).name),
+          el("span", { class: "tag" }, subjectName(question.subjectId, prefs.grade)),
           el("fieldset", null,
             el("legend", null, question.text),
             question.options.map(option =>
@@ -187,7 +187,7 @@
       breakdown.append(
         el("div", { class: "breakdown-row" },
           el("div", { class: "progress-label" },
-            el("span", null, subjectName(id) + " · " + levelFor(partPct).label),
+            el("span", null, subjectName(id, result.grade) + " · " + levelFor(partPct).label),
             el("span", null, part.score + "/" + part.total + " (" + partPct + "%)")),
           scoreBar(partPct)));
     });
@@ -209,7 +209,7 @@
         item.append(
           el("p", null, "Review: ",
             el("a", { href: "learn.html?subject=" + question.subjectId + "#lesson-" + question.lessonIndex },
-              subjectById(question.subjectId).name + " — " + lesson.title)));
+              subjectName(question.subjectId, result.grade) + " — " + lesson.title)));
       }
       review.append(item);
     });
@@ -227,7 +227,7 @@
       return el("tr", null,
         el("td", null, new Date(r.date).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })),
         el("td", null, gradeLabel(r.grade, r.strand)),
-        el("td", null, r.subjects.length > 4 ? r.subjects.length + " subjects" : r.subjects.map(subjectName).join(", ")),
+        el("td", null, r.subjects.length > 4 ? r.subjects.length + " subjects" : r.subjects.map(id => subjectName(id, r.grade)).join(", ")),
         el("td", null, r.score + "/" + r.total + " (" + pct + "%)"),
         el("td", null, levelFor(pct).label));
     });

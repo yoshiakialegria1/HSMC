@@ -57,6 +57,26 @@ function extendSubject(id, grades) {
   });
 }
 
+/*
+ * In Senior High the Junior High subjects are not offered. Their Grade 11–12 content is
+ * the Senior High core curriculum, so it is shown under the Senior High subject names.
+ */
+const SENIOR_CORE_NAMES = {
+  filipino: { 11: "Komunikasyon at Pagbasa", 12: "Pagsulat sa Piling Larang" },
+  english: { 11: "Oral Communication and Reading and Writing", 12: "English for Academic and Professional Purposes" },
+  math: { 11: "General Mathematics and Statistics", 12: "Introduction to Calculus" },
+  science: { 11: "Earth and Life Science", 12: "Physical Science" },
+  ap: { 11: "Understanding Culture, Society and Politics", 12: "Philippine Politics and Governance" },
+  esp: { 11: "Personal Development", 12: "Philosophy of the Human Person" },
+  mapeh: { 11: "PE and Health; Music and Arts", 12: "Contemporary Philippine Arts; PE and Health" }
+};
+
+/* The subject's name as learners of this grade know it. */
+function subjectLabel(subject, grade) {
+  const senior = SENIOR_CORE_NAMES[subject.id];
+  return senior && senior[grade] ? senior[grade] : subject.name;
+}
+
 function isSenior(grade) {
   return SENIOR_GRADES.includes(grade);
 }
