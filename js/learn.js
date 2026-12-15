@@ -59,26 +59,6 @@
       el("p", { class: "answer" }, el("strong", null, "Answer: "), example.answer));
   }
 
-  /* An activity: what to do, then tasks whose answers stay hidden until asked for. */
-  function renderActivity(activity) {
-    return el("div", { class: "activity" },
-      el("div", { class: "activity-head" },
-        el("span", { class: "activity-label" }, "Activity" + (activity.kind ? " · " + activity.kind : "")),
-        el("h4", null, activity.title)),
-      activity.goal ? el("p", { class: "activity-goal" }, activity.goal) : null,
-      activity.steps && activity.steps.length ? [
-        el("p", { class: "activity-sub" }, "What to do"),
-        el("ol", { class: "activity-steps" }, activity.steps.map(step => el("li", null, step)))] : null,
-      el("p", { class: "activity-sub" }, "Your tasks"),
-      el("ol", { class: "activity-items" }, activity.items.map(item =>
-        el("li", null,
-          el("p", null, item[0]),
-          el("details", { class: "reveal" },
-            el("summary", null, "Check answer"),
-            el("p", null, item[1]))))),
-      activity.reflection ? el("p", { class: "activity-reflect" }, el("strong", null, "Think about it: "), activity.reflection) : null);
-  }
-
   /* Tips for the subject: clues that tell which lesson a problem belongs to, and study tips. */
   function renderTips(unit) {
     const tips = TIPS[active] && TIPS[active][prefs.grade];
@@ -103,6 +83,16 @@
     return box;
   }
 
+  /* The tips that point to one lesson: how to recognise a problem or text from it. */
+  function renderLessonTips(index) {
+    const tips = TIPS[active] && TIPS[active][prefs.grade];
+    const rows = tips ? tips.spot.filter(row => row[1] === index) : [];
+    if (!rows.length) return null;
+    return el("div", { class: "lesson-tips" },
+      el("h4", null, "Tips: how to spot this lesson"),
+      el("ul", null, rows.map(([clue, , how]) => el("li", null, el("strong", null, clue), " — ", how))));
+  }
+
   function renderLesson(lesson, i, openFirst) {
     const key = lessonKey(active, prefs.grade, i);
     const checkbox = el("input", { type: "checkbox", checked: Boolean(learned[key]) });
@@ -123,7 +113,7 @@
         el("div", { class: "takeaways" },
           el("h4", null, "Remember"),
           el("ul", null, lesson.points.map(point => el("li", null, point)))),
-        lesson.activity ? renderActivity(lesson.activity) : null,
+        renderLessonTips(i),
         el("label", { class: "mark" }, checkbox, "I've learned this")));
 
     checkbox.addEventListener("change", () => {

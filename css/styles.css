@@ -234,22 +234,12 @@ table.spot td { vertical-align: top; }
 table.spot .clue { font-weight: 500; }
 table.spot a { color: var(--accent-strong); }
 
-/* Lesson activity */
-.activity { border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem 1rem; margin: 1.5rem 0; }
-.activity-head h4 { margin: .2rem 0 .4rem; font-size: 1.05rem; }
-.activity-label { font: var(--label); text-transform: uppercase; letter-spacing: .18em; color: var(--accent-strong); }
-.activity-goal { color: var(--muted); }
-.activity-sub { font: var(--label); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); margin: 0 0 .4rem; }
-.activity-steps { padding-left: 1.3rem; margin: 0 0 1rem; }
-.activity-items { padding-left: 1.3rem; margin: 0; }
-.activity-items > li { margin-bottom: .8rem; }
-.activity-items p { margin: 0 0 .3rem; }
-details.reveal > summary { display: inline-block; cursor: pointer; font-size: .82rem; font-weight: 500; color: var(--accent-strong); list-style: none; }
-details.reveal > summary::-webkit-details-marker { display: none; }
-details.reveal > summary::before { content: "+ "; }
-details.reveal[open] > summary::before { content: "− "; }
-details.reveal > p { background: var(--well); border-radius: 6px; padding: .55rem .8rem; margin: .35rem 0 0; }
-.activity-reflect { margin: .4rem 0 0; padding-top: .8rem; border-top: 1px solid var(--line); }
+/* Tips inside a lesson */
+.lesson-tips { border-left: 3px solid var(--accent); background: var(--well); border-radius: 0 8px 8px 0; padding: .2rem 1.25rem .7rem; margin: 1.5rem 0; }
+.lesson-tips h4 { margin-top: .9rem; }
+.lesson-tips ul { margin: 0; padding-left: 1.2rem; }
+.lesson-tips li { margin-bottom: .4rem; }
+.lesson-tips strong { font-weight: 500; }
 
 /* Exam */
 .length-choice { border: 0; padding: 0; margin: 0 0 1.4rem; }
