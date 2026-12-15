@@ -140,10 +140,11 @@
       /* open the first lesson that is not yet learned */
       openIndex = unit.lessons.findIndex((lesson, i) => !learned[lessonKey(active, prefs.grade, i)]);
     }
-    lessonsBox.replaceChildren(
+    lessonsBox.replaceChildren(...[
       el("h2", null, unit.course),
       renderTips(unit),
-      ...unit.lessons.map((lesson, i) => renderLesson(lesson, i, i === openIndex)));
+      ...unit.lessons.map((lesson, i) => renderLesson(lesson, i, i === openIndex))
+    ].filter(Boolean));
   }
 
   /* Links from the exam review point at a specific lesson, e.g. learn.html?subject=math#lesson-1 */
