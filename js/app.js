@@ -49,9 +49,9 @@ function subjectById(id) {
 }
 
 /* Display name for a subject id; falls back to the id for subjects that no longer exist. */
-function subjectName(id, grade) {
+function subjectName(id) {
   const subject = subjectById(id);
-  return subject ? subjectLabel(subject, grade) : id;
+  return subject ? subject.name : id;
 }
 
 function lessonKey(subjectId, grade, index) {

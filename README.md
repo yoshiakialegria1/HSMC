@@ -5,7 +5,7 @@ High School Master Curriculum - A structured learning system covering all major 
 
 **Junior High School (Grades 7–10)** – Filipino, English, Mathematics, Science, Araling Panlipunan, Edukasyon sa Pagpapakatao and MAPEH.
 
-**Senior High School (Grades 11–12)** – the same seven as core subjects, two applied subjects (Practical Research; Empowerment Technologies and Entrepreneurship), plus the subjects of the learner's strand:
+**Senior High School (Grades 11–12)** – the Grade 7–10 subjects are hidden. Learners see two applied subjects (Practical Research; Empowerment Technologies and Entrepreneurship) plus the subjects of their strand:
 
 | Strand | Strand subjects |
 | --- | --- |
@@ -15,7 +15,7 @@ High School Master Curriculum - A structured learning system covering all major 
 | GAS | Disaster Readiness and Risk Reduction, Applied Economics, Management and Marketing, Social Sciences, Creative Writing and Nonfiction |
 | TVL | Computer Systems Servicing, Computer Programming, Cookery and Bread & Pastry |
 
-In total: 24 subjects, 330 lessons and 1,320 exam questions. Filipino, Araling Panlipunan and Edukasyon sa Pagpapakatao are written in Filipino; the others are in English.
+In total: 24 subjects, 330 lessons and 1,320 exam questions. The Grade 7–10 subject files also contain Grade 11–12 lessons; these are kept in the data but not shown. Filipino, Araling Panlipunan and Edukasyon sa Pagpapakatao are written in Filipino; the others are in English.
 
 ## How it works
 

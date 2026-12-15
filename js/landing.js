@@ -33,8 +33,8 @@
       el("input", { type: "checkbox", name: "subject", value: subject.id, checked: chosen.has(subject.id) }),
       el("span", { class: "face" },
         el("span", { class: "icon", "aria-hidden": "true" }, subject.icon),
-        subjectLabel(subject, grade),
-        el("span", { class: "desc" }, isSenior(grade) && SENIOR_CORE_NAMES[subject.id] ? "Senior High core subject" : subject.desc)));
+        subject.name,
+        el("span", { class: "desc" }, subject.desc)));
   }
 
   function subjectGroup(title, subjects) {
@@ -68,11 +68,9 @@
 
     if (senior) {
       const strandName = STRANDS.find(s => s.id === strand).name;
-      const core = offered.filter(s => CURRICULUM[s.id][7]);
-      const applied = offered.filter(s => !CURRICULUM[s.id][7] && !s.strands);
+      const applied = offered.filter(s => !s.strands);
       const specialized = offered.filter(s => s.strands);
       subjectBox.append(...[
-        subjectGroup("Core subjects", core),
         subjectGroup("Applied subjects", applied),
         subjectGroup(strandName + " strand subjects", specialized)
       ].flat().filter(Boolean));
@@ -130,7 +128,7 @@
   if (results.length) {
     const last = results[results.length - 1];
     const pct = percent(last.score, last.total);
-    const subjects = last.subjects.length > 4 ? last.subjects.length + " subjects" : last.subjects.map(id => subjectName(id, last.grade)).join(", ");
+    const subjects = last.subjects.length > 4 ? last.subjects.length + " subjects" : last.subjects.map(subjectName).join(", ");
     const panel = document.getElementById("last-result");
     panel.hidden = false;
     panel.append(

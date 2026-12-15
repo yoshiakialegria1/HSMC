@@ -37,7 +37,7 @@
       const subject = subjectById(id);
       const progress = subjectProgress(id);
       const button = el("button", { type: "button", role: "tab", "aria-selected": String(id === active) },
-        subject.icon + " " + subjectLabel(subject, prefs.grade) + " ",
+        subject.icon + " " + subject.name + " ",
         el("span", { class: "count" }, progress.done + "/" + progress.total));
       button.addEventListener("click", () => { active = id; renderTabs(); renderLessons(); });
       tabs.append(button);
