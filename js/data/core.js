@@ -1,9 +1,15 @@
 /*
- * HSMC curriculum registry. Load this first, then one file per subject
- * (js/data/<subject>.js). Each subject file calls registerSubject().
+ * HSMC curriculum registry. Load this first, then the subject files in js/data/.
  *
- * Shape of a subject:
- *   { id, name, icon, desc, grades: { 7: unit, 8: unit, ... 12: unit } }
+ * registerSubject({ id, name, icon, desc, strands, grades })
+ *   grades:  { 7: unit, 8: unit, ... } — only the grades the subject is taught in.
+ *   strands: optional list of Senior High strand ids (e.g. ["stem"]). A subject with
+ *            strands is offered only to Grade 11–12 learners in one of those strands.
+ *            Leave it out for subjects every learner of that grade takes.
+ *
+ * extendSubject(id, { 7: { lessons, questions }, ... })
+ *   Adds more lessons and questions to a subject that is already registered.
+ *   lessonIndex in these questions counts from the first lesson in the same block.
  *
  * Shape of a unit (one grade of one subject):
  *   {
@@ -21,10 +27,42 @@
  */
 
 const GRADES = [7, 8, 9, 10, 11, 12];
+const SENIOR_GRADES = [11, 12];
+const STRANDS = [
+  { id: "stem", name: "STEM", desc: "Science, Technology, Engineering and Mathematics" },
+  { id: "abm", name: "ABM", desc: "Accountancy, Business and Management" },
+  { id: "humss", name: "HUMSS", desc: "Humanities and Social Sciences" },
+  { id: "gas", name: "GAS", desc: "General Academic Strand" },
+  { id: "tvl", name: "TVL", desc: "Technical-Vocational-Livelihood (ICT and Home Economics)" }
+];
 const SUBJECTS = [];
 const CURRICULUM = {};
 
 function registerSubject(subject) {
-  SUBJECTS.push({ id: subject.id, name: subject.name, icon: subject.icon, desc: subject.desc });
+  SUBJECTS.push({
+    id: subject.id, name: subject.name, icon: subject.icon, desc: subject.desc,
+    strands: subject.strands || null
+  });
   CURRICULUM[subject.id] = subject.grades;
+}
+
+function extendSubject(id, grades) {
+  Object.keys(grades).forEach(grade => {
+    const unit = CURRICULUM[id][grade];
+    const offset = unit.lessons.length;
+    unit.lessons.push(...grades[grade].lessons);
+    grades[grade].questions.forEach(q => {
+      unit.questions.push([q[0], q[1], q[2], q[3], q[4], q[5] + offset, q[6]]);
+    });
+  });
+}
+
+function isSenior(grade) {
+  return SENIOR_GRADES.includes(grade);
+}
+
+/* Subjects offered to a learner in this grade (and, for Senior High, this strand). */
+function subjectsFor(grade, strand) {
+  return SUBJECTS.filter(subject =>
+    CURRICULUM[subject.id][grade] && (!subject.strands || subject.strands.includes(strand)));
 }

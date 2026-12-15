@@ -13,18 +13,37 @@
   const historyBox = document.getElementById("history");
   let exam = [];
 
-  const QUICK_PER_SUBJECT = 6;
-  const subjectNames = prefs.subjects.map(subjectName).join(", ");
-  const fullCount = prefs.subjects.reduce((n, id) => n + CURRICULUM[id][prefs.grade].questions.length, 0);
-  const quickCount = prefs.subjects.reduce((n, id) =>
-    n + Math.min(QUICK_PER_SUBJECT, CURRICULUM[id][prefs.grade].questions.length), 0);
+  /* Which subjects the exam covers: the learner's own, or every subject of their grade. */
+  const scopes = {
+    mine: { subjects: prefs.subjects, quickPerSubject: 6 },
+    all: { subjects: subjectsFor(prefs.grade, prefs.strand).map(s => s.id), quickPerSubject: 4 }
+  };
+  let scope = scopes.mine;
+  let examSubjects = scope.subjects;
+
+  function poolFor(subjectId) {
+    return CURRICULUM[subjectId][prefs.grade].questions;
+  }
+
+  function updateIntro() {
+    scope = scopes[intro.querySelector("input[name=scope]:checked").value];
+    const full = scope.subjects.reduce((n, id) => n + poolFor(id).length, 0);
+    const quick = scope.subjects.reduce((n, id) => n + Math.min(scope.quickPerSubject, poolFor(id).length), 0);
+    document.getElementById("quick-label").textContent =
+      "Quick check — " + quick + " questions, a different mix each time";
+    document.getElementById("full-label").textContent = "Full exam — all " + full + " questions";
+  }
+
   document.getElementById("intro-text").textContent =
-    "Grade " + prefs.grade + " · " + subjectNames + ". Multiple-choice questions, no time limit. " +
+    gradeLabel(prefs.grade, prefs.strand) + ". Multiple-choice questions, no time limit. " +
     "You'll get a score for each subject, an explanation for every answer and a list of lessons to review.";
-  document.getElementById("quick-label").textContent =
-    "Quick check — " + quickCount + " questions, a different mix each time";
-  document.getElementById("full-label").textContent =
-    "Full exam — all " + fullCount + " questions";
+  document.getElementById("mine-label").textContent =
+    "My subjects (" + scopes.mine.subjects.length + ")" +
+    (scopes.mine.subjects.length <= 4 ? " — " + scopes.mine.subjects.map(subjectName).join(", ") : "");
+  document.getElementById("all-label").textContent =
+    "All subjects for " + gradeLabel(prefs.grade, prefs.strand) + " (" + scopes.all.subjects.length + ")";
+  intro.addEventListener("change", updateIntro);
+  updateIntro();
 
   /* Pick up to `limit` questions, taking turns between lessons so every lesson is covered. */
   function pickQuestions(questions, limit) {
@@ -43,9 +62,10 @@
   function buildExam() {
     const quick = intro.querySelector("input[name=length]:checked").value === "quick";
     const all = [];
-    prefs.subjects.forEach(subjectId => {
-      const pool = CURRICULUM[subjectId][prefs.grade].questions;
-      pickQuestions(pool, quick ? QUICK_PER_SUBJECT : pool.length).forEach(q => {
+    examSubjects = scope.subjects;
+    examSubjects.forEach(subjectId => {
+      const pool = poolFor(subjectId);
+      pickQuestions(pool, quick ? scope.quickPerSubject : pool.length).forEach(q => {
         all.push({
           subjectId,
           text: q[0],
@@ -92,7 +112,7 @@
 
   function gradeExam() {
     const bySubject = {};
-    prefs.subjects.forEach(id => { bySubject[id] = { score: 0, total: 0 }; });
+    examSubjects.forEach(id => { bySubject[id] = { score: 0, total: 0 }; });
     let score = 0;
 
     exam.forEach((question, i) => {
@@ -109,14 +129,15 @@
     const result = {
       date: new Date().toISOString(),
       grade: prefs.grade,
-      subjects: prefs.subjects,
+      strand: prefs.strand,
+      subjects: examSubjects,
       score,
       total: exam.length,
       bySubject
     };
     const results = Store.read("results", []);
     const previous = [...results].reverse().find(r =>
-      r.grade === result.grade && r.subjects.join() === result.subjects.join());
+      r.grade === result.grade && r.strand == result.strand && r.subjects.join() === result.subjects.join());
     results.push(result);
     Store.write("results", results);
 
@@ -205,8 +226,8 @@
       const pct = percent(r.score, r.total);
       return el("tr", null,
         el("td", null, new Date(r.date).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })),
-        el("td", null, "Grade " + r.grade),
-        el("td", null, r.subjects.map(subjectName).join(", ")),
+        el("td", null, gradeLabel(r.grade, r.strand)),
+        el("td", null, r.subjects.length > 4 ? r.subjects.length + " subjects" : r.subjects.map(subjectName).join(", ")),
         el("td", null, r.score + "/" + r.total + " (" + pct + "%)"),
         el("td", null, levelFor(pct).label));
     });

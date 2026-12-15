@@ -1,48 +1,120 @@
-/* Landing page: choose a grade level and subjects. */
+/* Landing page: choose a grade level, a strand (Senior High only) and subjects. */
 
 (function () {
   const form = document.getElementById("setup-form");
   const message = document.getElementById("form-message");
+  const strandStep = document.getElementById("strand-step");
+  const subjectBox = document.getElementById("subject-options");
+  const subjectHint = document.getElementById("subject-hint");
   const saved = getPrefs();
 
-  const gradeBox = document.getElementById("grade-options");
-  GRADES.forEach(grade => {
-    gradeBox.append(
+  let grade = saved ? saved.grade : null;
+  let strand = saved ? saved.strand : null;
+  const chosen = new Set(saved ? saved.subjects : []);
+
+  /* Step 1: grade chips, grouped into Junior and Senior High */
+  GRADES.forEach(g => {
+    document.getElementById(isSenior(g) ? "senior-grades" : "junior-grades").append(
       el("label", { class: "choice" },
-        el("input", { type: "radio", name: "grade", value: grade, checked: saved && saved.grade === grade }),
-        el("span", { class: "face" }, "Grade " + grade))
-    );
+        el("input", { type: "radio", name: "grade", value: g, checked: g === grade }),
+        el("span", { class: "face" }, "Grade " + g)));
   });
 
-  const subjectBox = document.getElementById("subject-options");
-  SUBJECTS.forEach(subject => {
-    subjectBox.append(
+  /* Step 2 (Senior High only): strand cards */
+  STRANDS.forEach(s => {
+    document.getElementById("strand-options").append(
       el("label", { class: "choice card" },
-        el("input", { type: "checkbox", name: "subject", value: subject.id, checked: saved && saved.subjects.includes(subject.id) }),
-        el("span", { class: "face" },
-          el("span", { class: "icon", "aria-hidden": "true" }, subject.icon),
-          subject.name,
-          el("span", { class: "desc" }, subject.desc)))
-    );
+        el("input", { type: "radio", name: "strand", value: s.id, checked: s.id === strand }),
+        el("span", { class: "face" }, s.name, el("span", { class: "desc" }, s.desc))));
+  });
+
+  function subjectCard(subject) {
+    return el("label", { class: "choice card" },
+      el("input", { type: "checkbox", name: "subject", value: subject.id, checked: chosen.has(subject.id) }),
+      el("span", { class: "face" },
+        el("span", { class: "icon", "aria-hidden": "true" }, subject.icon),
+        subject.name,
+        el("span", { class: "desc" }, subject.desc)));
+  }
+
+  function subjectGroup(title, subjects) {
+    if (!subjects.length) return null;
+    return [el("h3", { class: "group-label" }, title), el("div", { class: "card-grid" }, subjects.map(subjectCard))];
+  }
+
+  /* Step 3: subjects offered for the chosen grade and strand */
+  function renderSubjects() {
+    const senior = grade !== null && isSenior(grade);
+    strandStep.hidden = !senior;
+    document.getElementById("subject-step-num").textContent = senior ? "3" : "2";
+    subjectBox.replaceChildren();
+
+    if (grade === null) {
+      subjectHint.textContent = "Choose a grade level first.";
+      return;
+    }
+    if (senior && !strand) {
+      subjectHint.textContent = "Choose a strand to see its subjects.";
+      return;
+    }
+
+    const offered = subjectsFor(grade, senior ? strand : null);
+    const selectAll = el("button", { type: "button", class: "link-btn" }, "Select all");
+    selectAll.addEventListener("click", () => {
+      offered.forEach(s => chosen.add(s.id));
+      renderSubjects();
+    });
+    subjectHint.replaceChildren("Select one or more. ", selectAll);
+
+    if (senior) {
+      const strandName = STRANDS.find(s => s.id === strand).name;
+      const core = offered.filter(s => CURRICULUM[s.id][7]);
+      const applied = offered.filter(s => !CURRICULUM[s.id][7] && !s.strands);
+      const specialized = offered.filter(s => s.strands);
+      subjectBox.append(...[
+        subjectGroup("Core subjects", core),
+        subjectGroup("Applied subjects", applied),
+        subjectGroup(strandName + " strand subjects", specialized)
+      ].flat().filter(Boolean));
+    } else {
+      subjectBox.append(el("div", { class: "card-grid" }, offered.map(subjectCard)));
+    }
+  }
+
+  form.addEventListener("change", event => {
+    message.textContent = "";
+    const input = event.target;
+    if (input.name === "grade") {
+      grade = Number(input.value);
+      renderSubjects();
+    } else if (input.name === "strand") {
+      strand = input.value;
+      renderSubjects();
+    } else if (input.name === "subject") {
+      if (input.checked) chosen.add(input.value); else chosen.delete(input.value);
+    }
   });
 
   /* Save the choice and report whether it was complete. */
   function saveChoice() {
-    const gradeInput = form.querySelector("input[name=grade]:checked");
-    const subjects = [...form.querySelectorAll("input[name=subject]:checked")].map(i => i.value);
-    if (!gradeInput) {
+    if (grade === null) {
       message.textContent = "Please choose a grade level.";
       return false;
     }
+    const senior = isSenior(grade);
+    if (senior && !strand) {
+      message.textContent = "Please choose a strand.";
+      return false;
+    }
+    const subjects = subjectsFor(grade, senior ? strand : null).map(s => s.id).filter(id => chosen.has(id));
     if (!subjects.length) {
       message.textContent = "Please choose at least one subject.";
       return false;
     }
-    Store.write("prefs", { grade: Number(gradeInput.value), subjects });
+    Store.write("prefs", { grade, strand: senior ? strand : null, subjects });
     return true;
   }
 
-  form.addEventListener("change", () => { message.textContent = ""; });
   form.addEventListener("submit", event => {
     event.preventDefault();
     if (saveChoice()) window.location.href = "learn.html";
@@ -51,19 +123,21 @@
     if (saveChoice()) window.location.href = "exam.html";
   });
 
+  renderSubjects();
+
   /* Show the most recent exam result, if there is one. */
   const results = Store.read("results", []);
   if (results.length) {
     const last = results[results.length - 1];
     const pct = percent(last.score, last.total);
+    const subjects = last.subjects.length > 4 ? last.subjects.length + " subjects" : last.subjects.map(subjectName).join(", ");
     const panel = document.getElementById("last-result");
     panel.hidden = false;
     panel.append(
       el("h2", null, "Your last test exam"),
       el("p", null,
-        "Grade " + last.grade + " · " + last.subjects.map(subjectName).join(", ") + " — ",
+        gradeLabel(last.grade, last.strand) + " · " + subjects + " — ",
         el("strong", null, last.score + "/" + last.total + " (" + pct + "%) · " + levelFor(pct).label)),
-      el("a", { class: "btn", href: "exam.html" }, "See your results history")
-    );
+      el("a", { class: "btn", href: "exam.html" }, "See your results history"));
   }
 })();
