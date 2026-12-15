@@ -33,8 +33,8 @@
       el("input", { type: "checkbox", name: "subject", value: subject.id, checked: chosen.has(subject.id) }),
       el("span", { class: "face" },
         el("span", { class: "icon", "aria-hidden": "true" }, subject.icon),
-        subject.name,
-        el("span", { class: "desc" }, subject.desc)));
+        subjectLabel(subject, grade),
+        el("span", { class: "desc" }, isSenior(grade) && SENIOR_CORE_NAMES[subject.id] ? "Senior High core subject" : subject.desc)));
   }
 
   function subjectGroup(title, subjects) {
@@ -130,7 +130,7 @@
   if (results.length) {
     const last = results[results.length - 1];
     const pct = percent(last.score, last.total);
-    const subjects = last.subjects.length > 4 ? last.subjects.length + " subjects" : last.subjects.map(subjectName).join(", ");
+    const subjects = last.subjects.length > 4 ? last.subjects.length + " subjects" : last.subjects.map(id => subjectName(id, last.grade)).join(", ");
     const panel = document.getElementById("last-result");
     panel.hidden = false;
     panel.append(
