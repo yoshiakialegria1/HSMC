@@ -29,6 +29,8 @@ In total: 42 subjects and 411 lessons, each with 4 exam questions. The Senior Hi
 2. **Lessons** (`learn.html`) – each lesson has a step-by-step explanation, worked examples, words to know and key points to remember. Each subject opens with **tips** — a table of clues that tell you which lesson a problem or text belongs to, plus study tips — and every lesson shows its own tips on how to spot it. Tick off what you've learned.
 3. **Test exam** (`exam.html`) – test your own subjects or all subjects of your grade, as a quick check or the full exam. Then see your overall score, a score per subject, an explanation for every answer, which lessons to review, and how you compare with past attempts.
 
+**Dark mode:** use the Dark mode / Light mode button in the header. Until you choose, the site follows your device's setting, and your choice is remembered on every page.
+
 No build step or server is needed: open `index.html` in a browser. Progress and results are saved in the browser's local storage.
 
 ## Files
@@ -44,6 +46,7 @@ No build step or server is needed: open `index.html` in a browser. Progress and 
 | `js/data/shs-<strand>.js` | Senior High strand and applied subjects |
 | `js/data/extras-*.js` | Subject and lesson tips (`addExtras`, loaded by `learn.html`) |
 | `js/app.js` | Shared helpers (saved state, scoring levels) |
+| `js/theme.js` | Light and dark mode switch (loaded in `<head>` so the page never flashes the wrong theme) |
 | `js/landing.js`, `js/learn.js`, `js/exam.js` | Behaviour for each page |
 
 To edit content, change the file in `js/data/`. To add a subject, add a file there and a matching `<script>` tag in the three HTML pages.
