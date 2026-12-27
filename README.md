@@ -26,8 +26,11 @@ In total: 42 subjects and 411 lessons, each with 4 exam questions. The Senior Hi
 ## How it works
 
 1. **Landing page** (`index.html`) – choose a grade level, a strand (Senior High only) and one or more subjects.
-2. **Lessons** (`learn.html`) – each lesson has a step-by-step explanation, worked examples, words to know and key points to remember. Each subject opens with **tips** — a table of clues that tell you which lesson a problem or text belongs to, plus study tips — and every lesson shows its own tips on how to spot it. Tick off what you've learned.
-3. **Test exam** (`exam.html`) – test your own subjects or all subjects of your grade, as a quick check or the full exam. Then see your overall score, a score per subject, an explanation for every answer, which lessons to review, and how you compare with past attempts.
+2. **Lessons** (`learn.html`) – each lesson has a step-by-step explanation, worked examples, words to know and key points to remember. Each subject opens with **tips** — a table of clues that tell you which lesson a problem or text belongs to, plus study tips — and every lesson shows its own tips on how to spot it. Each lesson ends with **Check yourself**, a practice quiz of the lesson's own questions with instant feedback and explanations. A **search box** finds any lesson of your grade by word. Tick off what you've learned.
+3. **Flashcards** (`cards.html`) – the “Words to know” of every lesson as flip cards. Mark each one “I know this” or “Still learning”, shuffle, or show the meaning first. Keys: Space flips, ← → move.
+4. **Test exam** (`exam.html`) – test your own subjects or all subjects of your grade, as a quick check or the full exam. Then see your overall score, a score per subject, an explanation for every answer, which lessons to review, and how you compare with past attempts.
+
+**Your progress** on the home page shows your study streak (days in a row), lessons learned, lessons practised and exams taken, with a button to continue the last lesson you opened.
 
 **Dark mode:** use the Dark mode / Light mode button in the header. Until you choose, the site follows your device's setting, and your choice is remembered on every page.
 
@@ -37,7 +40,7 @@ No build step or server is needed: open `index.html` in a browser. Progress and 
 
 | Path | Purpose |
 | --- | --- |
-| `index.html`, `learn.html`, `exam.html` | Page structure (HTML) |
+| `index.html`, `learn.html`, `cards.html`, `exam.html` | Page structure (HTML) |
 | `css/styles.css` | All styling |
 | `js/data/core.js` | Subject registry, strands and the documented data format |
 | `js/data/<subject>.js` | Lessons and exam questions for one subject, Grades 7–12 |
@@ -47,9 +50,9 @@ No build step or server is needed: open `index.html` in a browser. Progress and 
 | `js/data/extras-*.js` | Subject and lesson tips (`addExtras`, loaded by `learn.html`) |
 | `js/app.js` | Shared helpers (saved state, scoring levels) |
 | `js/theme.js` | Light and dark mode switch (loaded in `<head>` so the page never flashes the wrong theme) |
-| `js/landing.js`, `js/learn.js`, `js/exam.js` | Behaviour for each page |
+| `js/landing.js`, `js/learn.js`, `js/cards.js`, `js/exam.js` | Behaviour for each page |
 
-To edit content, change the file in `js/data/`. To add a subject, add a file there and a matching `<script>` tag in the three HTML pages.
+To edit content, change the file in `js/data/`. To add a subject, add a file there and a matching `<script>` tag in the four HTML pages.
 
 ## Content note
 

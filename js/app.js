@@ -58,6 +58,39 @@ function lessonKey(subjectId, grade, index) {
   return subjectId + "-" + grade + "-" + index;
 }
 
+/* Study days: a count of study actions per local date, for the streak on the landing page. */
+function todayKey(date) {
+  const d = date || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function logActivity() {
+  const days = Store.read("activity", {});
+  const key = todayKey();
+  days[key] = (days[key] || 0) + 1;
+  Store.write("activity", days);
+}
+
+/* Days in a row with study, counting back from today (or from yesterday if today has none yet). */
+function studyStreak() {
+  const days = Store.read("activity", {});
+  const day = new Date();
+  if (!days[todayKey(day)]) day.setDate(day.getDate() - 1);
+  let streak = 0;
+  while (days[todayKey(day)]) {
+    streak++;
+    day.setDate(day.getDate() - 1);
+  }
+  return streak;
+}
+
+/* Questions of one lesson, as exam-style objects with shuffled options. */
+function lessonQuestions(subjectId, grade, index) {
+  return CURRICULUM[subjectId][grade].questions
+    .filter(q => q[5] === index)
+    .map(q => ({ text: q[0], correct: q[1], options: shuffle(q.slice(1, 5)), explanation: q[6] }));
+}
+
 /* Create an element: el("p", { class: "hint" }, "text", childNode, ...) */
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);

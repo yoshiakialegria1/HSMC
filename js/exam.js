@@ -138,6 +138,7 @@
     const results = Store.read("results", []);
     results.push(result);
     Store.write("results", results);
+    logActivity();
 
     showResults(result, results);
     showHistory(results);

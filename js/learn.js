@@ -93,6 +93,65 @@
       el("ul", null, rows.map(([clue, , how]) => el("li", null, el("strong", null, clue), " — ", how))));
   }
 
+  /* "Check yourself": the lesson's own exam questions, answered one by one with instant feedback. */
+  function renderPractice(i) {
+    const key = lessonKey(active, prefs.grade, i);
+    const practice = Store.read("practice", {});
+    const box = el("div", { class: "practice" });
+    const best = practice[key];
+    const start = el("button", { type: "button", class: "btn" }, best == null ? "Start practice" : "Practice again");
+    box.append(
+      el("h4", null, "Check yourself"),
+      el("p", { class: "hint" }, "Answer this lesson's practice questions. You'll see right away whether you're right, and why." +
+        (best == null ? "" : " Your best so far: " + best.score + " of " + best.total + ".")),
+      start);
+
+    start.addEventListener("click", () => {
+      const questions = shuffle(lessonQuestions(active, prefs.grade, i));
+      let answered = 0, score = 0;
+      const list = el("ol", { class: "practice-list" });
+      const result = el("div", { class: "practice-result", "aria-live": "polite" });
+      questions.forEach(question => {
+        const feedback = el("p", { class: "practice-feedback" });
+        const buttons = question.options.map(option => {
+          const button = el("button", { type: "button", class: "practice-option" }, option);
+          button.addEventListener("click", () => {
+            const right = option === question.correct;
+            buttons.forEach(b => {
+              b.disabled = true;
+              if (b.textContent === question.correct) b.classList.add("right");
+            });
+            if (!right) button.classList.add("wrong");
+            feedback.replaceChildren(
+              el("strong", { class: right ? "right-text" : "wrong-text" }, right ? "✓ Correct. " : "✗ Not quite. The answer is: " + question.correct + ". "),
+              question.explanation || "");
+            answered++;
+            if (right) score++;
+            if (answered === questions.length) finish();
+          });
+          return button;
+        });
+        list.append(el("li", null, el("p", { class: "q" }, question.text), el("div", { class: "practice-options" }, buttons), feedback));
+      });
+
+      function finish() {
+        const all = Store.read("practice", {});
+        if (!all[key] || score >= all[key].score) all[key] = { score, total: questions.length };
+        Store.write("practice", all);
+        logActivity();
+        const again = el("button", { type: "button", class: "btn" }, "Try again");
+        again.addEventListener("click", () => start.click());
+        result.replaceChildren(
+          el("p", null, el("strong", null, "You got " + score + " of " + questions.length + ". "),
+            score === questions.length ? "Great — you can tick this lesson as learned." : "Re-read the parts you missed, then try again."),
+          again);
+      }
+
+      box.replaceChildren(el("h4", null, "Check yourself"), list, result);
+    });
+    return box;
+  }
+
   function renderLesson(lesson, i, openFirst) {
     const key = lessonKey(active, prefs.grade, i);
     const checkbox = el("input", { type: "checkbox", checked: Boolean(learned[key]) });
@@ -114,10 +173,16 @@
           el("h4", null, "Remember"),
           el("ul", null, lesson.points.map(point => el("li", null, point)))),
         renderLessonTips(i),
+        renderPractice(i),
         el("label", { class: "mark" }, checkbox, "I've learned this")));
 
+    const subject = active;
+    card.addEventListener("toggle", () => {
+      if (card.open) Store.write("last", { subject, grade: prefs.grade, index: i, title: lesson.title });
+    });
+
     checkbox.addEventListener("change", () => {
-      if (checkbox.checked) learned[key] = true; else delete learned[key];
+      if (checkbox.checked) { learned[key] = true; logActivity(); } else delete learned[key];
       Store.write("learned", learned);
       card.classList.toggle("done", checkbox.checked);
       status.textContent = checkbox.checked ? "✓ Learned" : "";
@@ -139,6 +204,60 @@
       ...unit.lessons.map((lesson, i) => renderLesson(lesson, i, i === openIndex))
     ].filter(Boolean));
   }
+
+  /* Search every lesson of the learner's subjects for this grade. */
+  const searchInput = document.getElementById("lesson-search");
+  const searchResults = document.getElementById("search-results");
+  const index = [];
+  prefs.subjects.forEach(id => {
+    CURRICULUM[id][prefs.grade].lessons.forEach((lesson, i) => {
+      const text = [lesson.title, lesson.summary,
+        ...lesson.sections.flatMap(sec => [sec.heading, ...(sec.body || []), ...(sec.list || [])]),
+        ...lesson.terms.flat(), ...lesson.points].join(" ");
+      index.push({ id, i, title: lesson.title, text, lower: text.toLowerCase() });
+    });
+  });
+
+  function openLesson(id, i) {
+    active = id;
+    renderTabs();
+    renderLessons(i);
+    const card = document.getElementById("lesson-" + i);
+    if (card) card.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function snippet(entry, words) {
+    const at = Math.min(...words.map(w => entry.lower.indexOf(w)).filter(n => n >= 0));
+    const from = Math.max(0, at - 50);
+    return (from > 0 ? "…" : "") + entry.text.slice(from, from + 150).trim() + "…";
+  }
+
+  function runSearch() {
+    const words = searchInput.value.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+    if (!words.length) { searchResults.hidden = true; searchResults.replaceChildren(); return; }
+    const hits = index
+      .filter(entry => words.every(w => entry.lower.includes(w)))
+      .map(entry => ({ entry, score: words.filter(w => entry.title.toLowerCase().includes(w)).length }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12);
+    searchResults.hidden = false;
+    if (!hits.length) {
+      searchResults.replaceChildren(el("p", { class: "hint" }, "No lessons match “" + searchInput.value.trim() + "”. Try another word."));
+      return;
+    }
+    searchResults.replaceChildren(
+      el("p", { class: "hint" }, hits.length + (hits.length === 12 ? "+" : "") + " lesson" + (hits.length === 1 ? "" : "s") + " found"),
+      el("ul", null, hits.map(({ entry }) => {
+        const link = el("a", { href: "learn.html?subject=" + entry.id + "#lesson-" + entry.i },
+          el("span", { class: "result-subject" }, subjectName(entry.id) + " · Lesson " + (entry.i + 1)),
+          el("span", { class: "result-title" }, entry.title),
+          el("span", { class: "result-snippet" }, snippet(entry, words)));
+        link.addEventListener("click", event => { event.preventDefault(); openLesson(entry.id, entry.i); });
+        return el("li", null, link);
+      })));
+  }
+  searchInput.addEventListener("input", runSearch);
+  searchInput.placeholder = "Search lessons in " + gradeLabel(prefs.grade, prefs.strand) + " — e.g. photosynthesis, alamat, interest";
 
   /* Links from the exam review point at a specific lesson, e.g. learn.html?subject=math#lesson-1 */
   const match = /^#lesson-(\d+)$/.exec(window.location.hash);

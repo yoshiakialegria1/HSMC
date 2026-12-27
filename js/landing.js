@@ -125,6 +125,37 @@
 
   renderSubjects();
 
+  /* Progress so far: study streak, lessons learned, practice done, and where to pick up. */
+  (function showProgress() {
+    const learnedCount = Object.keys(Store.read("learned", {})).length;
+    const practiceCount = Object.keys(Store.read("practice", {})).length;
+    const examCount = Store.read("results", []).length;
+    const streak = studyStreak();
+    const last = Store.read("last", null);
+    if (!learnedCount && !practiceCount && !examCount && !last) return;
+
+    const stat = (value, label) => el("div", { class: "stat" }, el("strong", null, String(value)), el("span", null, label));
+    const panel = document.getElementById("progress-panel");
+    panel.hidden = false;
+    panel.append(
+      el("h2", null, "Your progress"),
+      el("div", { class: "stats" },
+        stat(streak, streak === 1 ? "day streak" : "days in a row"),
+        stat(learnedCount, learnedCount === 1 ? "lesson learned" : "lessons learned"),
+        stat(practiceCount, practiceCount === 1 ? "lesson practised" : "lessons practised"),
+        stat(examCount, examCount === 1 ? "test exam taken" : "test exams taken")),
+      el("p", { class: "hint" }, streak
+        ? "Study a little every day to keep your streak going."
+        : "Open a lesson or practise today to start a streak."));
+
+    const prefs = getPrefs();
+    if (last && prefs && prefs.grade === last.grade && prefs.subjects.includes(last.subject) &&
+        CURRICULUM[last.subject][last.grade].lessons[last.index]) {
+      panel.append(el("a", { class: "btn primary", href: "learn.html?subject=" + last.subject + "#lesson-" + last.index },
+        "Continue: " + subjectName(last.subject) + " — " + last.title));
+    }
+  })();
+
   /* Show the most recent exam result, if there is one. */
   const results = Store.read("results", []);
   if (results.length) {
