@@ -1,5 +1,6 @@
-/* Test exam: multiple-choice questions for the chosen grade and subjects,
-   scored overall and per subject, with a review and a history of attempts. */
+/* Test exam: multiple-choice questions for the chosen grade and subjects, with an optional time
+   limit, scored overall and per subject, with a review and a history of attempts.
+   Also "Review my mistakes": questions missed in any exam or practice, until answered correctly. */
 
 (function () {
   const prefs = requirePrefs();
@@ -9,9 +10,14 @@
   const form = document.getElementById("exam-form");
   const questionList = document.getElementById("questions");
   const message = document.getElementById("exam-message");
+  const reviewBox = document.getElementById("review");
   const resultsBox = document.getElementById("exam-results");
   const historyBox = document.getElementById("history");
+  const timeLeft = document.getElementById("time-left");
+  const SECONDS_PER_QUESTION = 60;
+  const REVIEW_BATCH = 10;
   let exam = [];
+  let timer = null;  /* { interval, start, limit } while a timed exam is running, in milliseconds */
 
   /* Which subjects the exam covers: the learner's own, or every subject of their grade. */
   const scopes = {
@@ -32,10 +38,37 @@
     document.getElementById("quick-label").textContent =
       "Quick check — " + quick + " questions, a different mix each time";
     document.getElementById("full-label").textContent = "Full exam — all " + full + " questions";
+    const count = intro.querySelector("input[name=length]:checked").value === "quick" ? quick : full;
+    document.getElementById("timed-label").textContent =
+      "Timed — " + duration(count * SECONDS_PER_QUESTION) + ", 1 minute per question. The exam ends when time runs out.";
+  }
+
+  /* 750 → "12 min 30 s" */
+  function duration(seconds) {
+    const h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = seconds % 60;
+    return [h && h + " h", m && m + " min", !h && s && s + " s"].filter(Boolean).join(" ") || "0 s";
+  }
+
+  /* 750 → "12:30" */
+  function clock(seconds) {
+    const h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = seconds % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
+  }
+
+  /* Show only these parts of the page. */
+  function show(...parts) {
+    [intro, reviewBox, form, resultsBox, historyBox].forEach(part => { part.hidden = !parts.includes(part); });
+    window.scrollTo(0, 0);
+  }
+
+  function showStart() {
+    show(intro);
+    offerReview();
+    showHistory(Store.read("results", []));
   }
 
   document.getElementById("intro-text").textContent =
-    gradeLabel(prefs.grade, prefs.strand) + ". Multiple-choice questions, no time limit. " +
+    gradeLabel(prefs.grade, prefs.strand) + ". Multiple-choice questions. " +
     "You'll get a score for each subject, an explanation for every answer and a list of lessons to review.";
   document.getElementById("mine-label").textContent =
     "My subjects (" + scopes.mine.subjects.length + ")" +
@@ -65,16 +98,8 @@
     examSubjects = scope.subjects;
     examSubjects.forEach(subjectId => {
       const pool = poolFor(subjectId);
-      pickQuestions(pool, quick ? scope.quickPerSubject : pool.length).forEach(q => {
-        all.push({
-          subjectId,
-          text: q[0],
-          correct: q[1],
-          options: shuffle(q.slice(1, 5)),
-          lessonIndex: q[5],
-          explanation: q[6]
-        });
-      });
+      pickQuestions(pool, quick ? scope.quickPerSubject : pool.length)
+        .forEach(row => all.push(toQuestion(subjectId, row)));
     });
     return shuffle(all);
   }
@@ -102,12 +127,30 @@
       );
     });
     message.textContent = "";
-    intro.hidden = true;
-    resultsBox.hidden = true;
-    historyBox.hidden = true;
-    form.hidden = false;
     updateAnswered();
-    window.scrollTo(0, 0);
+    show(form);
+    startTimer(intro.querySelector("input[name=timing]:checked").value === "timed");
+  }
+
+  /* The clock counts from the start time, so it stays right even if the tab sleeps. */
+  function startTimer(timed) {
+    clearInterval(timer && timer.interval);
+    timeLeft.hidden = !timed;
+    timeLeft.classList.remove("low");
+    timer = timed ? { start: Date.now(), limit: exam.length * SECONDS_PER_QUESTION * 1000 } : null;
+    if (!timed) return;
+    timer.interval = setInterval(tick, 500);
+    tick();
+  }
+
+  function tick() {
+    const left = Math.max(0, Math.ceil((timer.start + timer.limit - Date.now()) / 1000));
+    timeLeft.textContent = clock(left) + " left";
+    if (left <= 60 && !timeLeft.classList.contains("low")) {
+      timeLeft.classList.add("low");
+      message.textContent = "One minute left.";
+    }
+    if (left === 0) gradeExam();
   }
 
   function gradeExam() {
@@ -135,9 +178,16 @@
       total: exam.length,
       bySubject
     };
+    if (timer) {
+      clearInterval(timer.interval);
+      result.seconds = Math.round(Math.min(Date.now() - timer.start, timer.limit) / 1000);
+      result.limit = timer.limit / 1000;
+      timer = null;
+    }
     const results = Store.read("results", []);
     results.push(result);
     Store.write("results", results);
+    recordAnswers(prefs.grade, exam.map(q => ({ subjectId: q.subjectId, text: q.text, right: q.isRight })));
     logActivity();
 
     showResults(result, results);
@@ -206,16 +256,18 @@
     const level = levelFor(pct);
 
     const retake = el("button", { type: "button", class: "btn primary" }, "Take another exam");
-    retake.addEventListener("click", () => {
-      resultsBox.hidden = true;
-      intro.hidden = false;
-      window.scrollTo(0, 0);
-    });
+    retake.addEventListener("click", showStart);
+
+    const blank = exam.filter(q => q.answer === null).length;
+    const time = !result.limit ? null : el("p", { class: "hint" }, blank
+      ? "Time ran out with " + blank + (blank === 1 ? " question" : " questions") + " unanswered. Blank answers count as wrong."
+      : "Time used: " + duration(result.seconds) + " of " + duration(result.limit) + ".");
 
     const summary = el("section", { class: "panel score-card" },
       el("h1", null, "Your results"),
       el("div", { class: "score-big" }, pct + "%"),
       el("p", null, result.score + " of " + result.total + " correct"),
+      time,
       el("div", { class: "level " + level.tone }, level.label),
       el("p", null, level.advice),
       el("div", { class: "actions" }, retake, el("a", { class: "btn", href: "learn.html" }, "Back to lessons")));
@@ -248,16 +300,76 @@
       if (!question.isRight) {
         item.append(
           el("p", null, "Review: ",
-            el("a", { href: "learn.html?subject=" + question.subjectId + "#lesson-" + question.lessonIndex },
-              subjectById(question.subjectId).name + " — " + lesson.title)));
+            el("a", { href: lessonUrl(question.subjectId, question.lessonIndex) },
+              subjectName(question.subjectId) + " — " + lesson.title)));
       }
       review.append(item);
     });
 
-    resultsBox.replaceChildren(summary, comparePanel(result, results), breakdown, review);
-    form.hidden = true;
-    resultsBox.hidden = false;
-    window.scrollTo(0, 0);
+    resultsBox.replaceChildren(...[
+      summary, comparePanel(result, results), breakdown, studyNext(), review
+    ].filter(Boolean));
+    show(resultsBox);
+  }
+
+  /* After an exam: the lessons with the most missed questions, and a way to retry those questions. */
+  function studyNext() {
+    const lessons = lessonsToReview(exam.filter(q => !q.isRight), prefs.grade);
+    if (!lessons.length) return null;
+    const start = el("button", { type: "button", class: "btn" }, "Review my mistakes");
+    start.addEventListener("click", startReview);
+    return el("section", { class: "panel study-next" },
+      el("h2", null, "Study next"),
+      el("p", { class: "hint" }, "Read these lessons again first, then try the questions you missed."),
+      lessonLinks(lessons.slice(0, 5)),
+      start);
+  }
+
+  function missed() {
+    return missedQuestions(scopes.all.subjects, prefs.grade);
+  }
+
+  /* The panel under the exam options, shown while there are questions to review. */
+  function offerReview() {
+    const count = missed().length;
+    reviewBox.hidden = !count;
+    const start = el("button", { type: "button", class: "btn" }, "Review my mistakes");
+    start.addEventListener("click", startReview);
+    reviewBox.replaceChildren(
+      el("h2", null, "Review my mistakes"),
+      el("p", null, (count === 1 ? "1 question" : count + " questions") +
+        " from your exams and practice still need a correct answer. Try them again: each one leaves this list once you get it right."),
+      start);
+  }
+
+  function startReview() {
+    const batch = missed().slice(0, REVIEW_BATCH);
+    if (!batch.length) { showStart(); return; }
+
+    const back = el("button", { type: "button", class: "btn" }, "Back to the test exam");
+    back.addEventListener("click", showStart);
+    const actions = el("div", { class: "actions" }, back);
+    const summary = el("div", { class: "practice-result", "aria-live": "polite" });
+    const finish = (score, total) => {
+      logActivity();
+      const left = missed().length;
+      summary.replaceChildren(
+        el("p", null, el("strong", null, "You got " + score + " of " + total + " right. "),
+          left ? (left === 1 ? "1 question is" : left + " questions are") + " left to review."
+            : "That was the last one: no mistakes left to review."));
+      if (left) {
+        const more = el("button", { type: "button", class: "btn primary" }, "Review " + Math.min(left, REVIEW_BATCH) + " more");
+        more.addEventListener("click", startReview);
+        actions.prepend(more);
+      }
+    };
+    reviewBox.replaceChildren(
+      el("h1", null, "Review my mistakes"),
+      el("p", { class: "hint" }, "Pick an answer to see right away whether it's correct, and why. The questions you missed most often come first."),
+      quizList(batch, prefs.grade, finish, true),
+      summary,
+      actions);
+    show(reviewBox);
   }
 
   function showHistory(results) {
@@ -297,5 +409,7 @@
     gradeExam();
   });
 
-  showHistory(Store.read("results", []));
+  /* "Review my mistakes" on the home page links to exam.html#review */
+  if (window.location.hash === "#review" && missed().length) startReview();
+  else showStart();
 })();

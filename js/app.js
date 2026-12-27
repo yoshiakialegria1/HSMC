@@ -9,11 +9,20 @@ const Store = {
       return fallback;
     }
   },
+  /* Returns false if the browser refuses (e.g. private mode): the site still works for this visit. */
   write(key, value) {
     try {
       localStorage.setItem("hsmc." + key, JSON.stringify(value));
+      return true;
     } catch (e) {
-      /* storage unavailable (e.g. private mode): the site still works for this visit */
+      return false;
+    }
+  },
+  remove(key) {
+    try {
+      localStorage.removeItem("hsmc." + key);
+    } catch (e) {
+      /* nothing stored, nothing to remove */
     }
   }
 };
@@ -84,11 +93,128 @@ function studyStreak() {
   return streak;
 }
 
-/* Questions of one lesson, as exam-style objects with shuffled options. */
+/* A question row from js/data/ as an object, with its options shuffled. */
+function toQuestion(subjectId, row) {
+  return {
+    subjectId,
+    text: row[0],
+    correct: row[1],
+    options: shuffle(row.slice(1, 5)),
+    lessonIndex: row[5],
+    explanation: row[6]
+  };
+}
+
 function lessonQuestions(subjectId, grade, index) {
   return CURRICULUM[subjectId][grade].questions
-    .filter(q => q[5] === index)
-    .map(q => ({ text: q[0], correct: q[1], options: shuffle(q.slice(1, 5)), explanation: q[6] }));
+    .filter(row => row[5] === index)
+    .map(row => toQuestion(subjectId, row));
+}
+
+/*
+ * Missed questions: everything answered wrong (or left blank) in an exam or a practice quiz,
+ * kept until the learner answers it correctly.
+ * Stored as { "math-9": { "question text": times missed } }.
+ */
+function recordAnswers(grade, answers) {
+  const missed = Store.read("missed", {});
+  answers.forEach(({ subjectId, text, right }) => {
+    const unit = subjectId + "-" + grade;
+    const list = missed[unit] || {};
+    if (right) delete list[text]; else list[text] = (list[text] || 0) + 1;
+    if (Object.keys(list).length) missed[unit] = list; else delete missed[unit];
+  });
+  Store.write("missed", missed);
+}
+
+/* The missed questions of these subjects, most often missed first. */
+function missedQuestions(subjectIds, grade) {
+  const missed = Store.read("missed", {});
+  return subjectIds
+    .flatMap(id => {
+      const list = missed[id + "-" + grade];
+      if (!list) return [];
+      return CURRICULUM[id][grade].questions
+        .filter(row => list[row[0]])
+        .map(row => ({ ...toQuestion(id, row), times: list[row[0]] }));
+    })
+    .sort((a, b) => b.times - a.times);
+}
+
+/*
+ * Questions answered one at a time with instant feedback, for the lesson practice and the
+ * review of missed questions. Every answer updates the missed questions;
+ * onFinish(score, total) runs after the last one. With `showLesson`, each question names its
+ * subject and a wrong answer links to the lesson.
+ */
+function quizList(questions, grade, onFinish, showLesson) {
+  let answered = 0, score = 0;
+  return el("ol", { class: "practice-list" }, questions.map(question => {
+    const feedback = el("p", { class: "practice-feedback", "aria-live": "polite" });
+    const buttons = question.options.map(option => {
+      const button = el("button", { type: "button", class: "practice-option" }, option);
+      button.addEventListener("click", () => {
+        const right = option === question.correct;
+        buttons.forEach(b => {
+          b.disabled = true;
+          if (b.textContent === question.correct) b.classList.add("right");
+        });
+        if (!right) button.classList.add("wrong");
+        feedback.replaceChildren(
+          el("strong", { class: right ? "right-text" : "wrong-text" },
+            right ? "✓ Correct. " : "✗ Not quite. The answer is: " + question.correct.replace(/\.$/, "") + ". "),
+          question.explanation || "",
+          showLesson && !right
+            ? el("a", { class: "reread", href: lessonUrl(question.subjectId, question.lessonIndex) }, "Read the lesson again")
+            : "");
+        recordAnswers(grade, [{ subjectId: question.subjectId, text: question.text, right }]);
+        answered++;
+        if (right) score++;
+        if (answered === questions.length) onFinish(score, questions.length);
+      });
+      return button;
+    });
+    return el("li", null,
+      showLesson ? el("span", { class: "tag" }, subjectName(question.subjectId)) : null,
+      el("p", { class: "q" }, question.text),
+      el("div", { class: "practice-options" }, buttons),
+      feedback);
+  }));
+}
+
+/* Address of a lesson, e.g. learn.html?subject=math#lesson-1 */
+function lessonUrl(subjectId, index) {
+  return "learn.html?subject=" + subjectId + "#lesson-" + index;
+}
+
+/*
+ * A list of links to lessons: [{ id, i, title, mark, detail }]. With onOpen(id, i) the lesson
+ * opens on the same page instead of loading it again.
+ */
+function lessonLinks(entries, onOpen) {
+  return el("ul", { class: "lesson-links" }, entries.map(({ id, i, title, mark, detail }) => {
+    const link = el("a", { href: lessonUrl(id, i) },
+      el("span", { class: "result-subject" }, subjectName(id) + " · Lesson " + (i + 1) + (mark || "")),
+      el("span", { class: "result-title" }, title),
+      detail ? el("span", { class: "result-snippet" }, detail) : null);
+    if (onOpen) link.addEventListener("click", event => { event.preventDefault(); onOpen(id, i); });
+    return el("li", null, link);
+  }));
+}
+
+/* The lessons these missed questions come from, most questions first, as entries for lessonLinks. */
+function lessonsToReview(questions, grade) {
+  const lessons = new Map();
+  questions.forEach(({ subjectId, lessonIndex }) => {
+    const key = lessonKey(subjectId, grade, lessonIndex);
+    if (!lessons.has(key)) {
+      lessons.set(key, { id: subjectId, i: lessonIndex, title: CURRICULUM[subjectId][grade].lessons[lessonIndex].title, count: 0 });
+    }
+    lessons.get(key).count++;
+  });
+  return [...lessons.values()]
+    .sort((a, b) => b.count - a.count)
+    .map(entry => ({ ...entry, detail: entry.count + (entry.count === 1 ? " question" : " questions") + " to review" }));
 }
 
 /* Create an element: el("p", { class: "hint" }, "text", childNode, ...) */

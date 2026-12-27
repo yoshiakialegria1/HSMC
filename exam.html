@@ -35,15 +35,22 @@
         <label class="option"><input type="radio" name="length" value="quick" checked><span id="quick-label"></span></label>
         <label class="option"><input type="radio" name="length" value="full"><span id="full-label"></span></label>
       </fieldset>
+      <fieldset class="length-choice">
+        <legend>Do you want a time limit?</legend>
+        <label class="option"><input type="radio" name="timing" value="none" checked><span>No time limit</span></label>
+        <label class="option"><input type="radio" name="timing" value="timed"><span id="timed-label"></span></label>
+      </fieldset>
       <div class="actions">
         <button id="start-exam" class="btn primary">Start exam</button>
         <a class="btn" href="learn.html">Review lessons first</a>
       </div>
     </section>
 
+    <section id="review" class="panel" hidden></section>
+
     <form id="exam-form" hidden>
       <div class="progress-wrap sticky">
-        <div class="progress-label"><span>Answered</span><span id="answered-text"></span></div>
+        <div class="progress-label"><span>Answered</span><span id="time-left" role="timer" hidden></span><span id="answered-text"></span></div>
         <div class="bar"><div id="answered-bar" class="bar-fill"></div></div>
       </div>
       <ol id="questions" class="questions"></ol>

@@ -114,9 +114,7 @@
     }
   }
 
-  cardButton.addEventListener("click", event => { if (event.detail !== 0) flip(); });  /* mouse or touch */
-  cardButton.addEventListener("keyup", event => { if (event.key === "Enter") flip(); });
-  cardButton.addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });
+  cardButton.addEventListener("click", flip);
   document.getElementById("next").addEventListener("click", () => move(1));
   document.getElementById("prev").addEventListener("click", () => move(-1));
   document.getElementById("known").addEventListener("click", () => mark(true));
@@ -133,6 +131,10 @@
       event.preventDefault();
       if (!event.repeat) flip();
     }
+  });
+  /* ...and never also presses that button when the key is released */
+  document.addEventListener("keyup", event => {
+    if (event.key === " " && !event.target.closest("input, textarea, select")) event.preventDefault();
   });
 
   renderTabs();
