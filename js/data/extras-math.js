@@ -87,7 +87,7 @@ addExtras("math", 10, {
     study: [
       "For sequences, always write a₁, d or r, and n before using any formula.",
       "Ask ‘Does order matter? Would swapping two people give a different result?’ before every counting problem.",
-      "Practise synthetic division with missing terms; write 0 for every missing power.",
+      "Practice synthetic division with missing terms; write 0 for every missing power.",
       "For percentiles, write the ordered data with position numbers above each value; it makes interpolation easy.",
       "Make a formula sheet of 10 formulas for the quarter and rewrite it from memory each weekend."
     ]
@@ -130,7 +130,7 @@ addExtras("statprob", 11, {
     ],
     study: [
       "Make a one-page formula map: z for one value, z for a sample mean, confidence interval, test statistic, and when to use t instead of z.",
-      "Practise reading the z-table every day for a week with three random z-values.",
+      "Practice reading the z-table every day for a week with three random z-values.",
       "Always draw a small bell curve and shade the area you want before computing a probability.",
       "Write your hypothesis-test conclusion in a full sentence about the real situation, not just ‘reject H₀’.",
       "Check σ known or unknown and n ≥ 30 or small before choosing z or t."
@@ -152,7 +152,7 @@ addExtras("precalc", 11, {
     ],
     study: [
       "Make a conic comparison table (equation, shape, a/b/c relation, vertices, foci) and fill it in from memory once a week.",
-      "Practise completing the square on five circle equations until you can do it without looking at an example.",
+      "Practice completing the square on five circle equations until you can do it without looking at an example.",
       "Write out Pascal’s triangle to row 7 at the top of every binomial-theorem quiz.",
       "Draw the unit circle with the 30°, 45° and 60° points in all four quadrants; redraw it from memory until it takes under three minutes.",
       "In induction proofs, write the k + 1 target statement first so you know what you are aiming for."
@@ -195,7 +195,7 @@ addExtras("bizmath", 11, {
       ["‘Which graph best shows…’, ‘trend’, ‘share of the total’", 2, "Presenting data: trend over time → line graph; compare categories → bar graph; parts of one whole → pie chart; exact figures → table."]
     ],
     study: [
-      "Practise switching between fraction, decimal and percent until 1/8 = 0.125 = 12.5% and similar values are automatic.",
+      "Practice switching between fraction, decimal and percent until 1/8 = 0.125 = 12.5% and similar values are automatic.",
       "In every markup problem, write ‘C = ?, M = ?, SP = ?’ and the base of the percent before computing.",
       "Get a real receipt or payslip from home and identify gross pay, deductions and net pay on it.",
       "Round money only at the final step, to the nearest centavo.",

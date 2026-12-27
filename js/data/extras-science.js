@@ -28,7 +28,7 @@ addExtras("science", 8, {
   tips: {
     spot: [
       ["Newtons (N), F = ma, ‘lurch forward’, ‘equal and opposite’", 0, "It is Newton's laws (Lesson 1). Name the law first: resisting change = 1st (inertia), force-mass-acceleration = 2nd, action-reaction pair = 3rd."],
-      ["Joules, watts, height in metres, ‘lifts a sack’, ½mv² or mgh", 0, "Still Lesson 1. If something is lifted or moved, find work (W = Fd); if time is given too, find power (P = W ÷ t). Moving = KE, height = PE."],
+      ["Joules, watts, height in meters, ‘lifts a sack’, ½mv² or mgh", 0, "Still Lesson 1. If something is lifted or moved, find work (W = Fd); if time is given too, find power (P = W ÷ t). Moving = KE, height = PE."],
       ["Atomic number, mass number, protons, neutrons, electrons, ion, Na⁺", 1, "It is the atom (Lesson 2). Protons = atomic number; neutrons = mass number − atomic number; for an ion, add gained electrons or subtract lost ones."],
       ["Melting, freezing, sublimation, ‘mothballs shrink’, period, group, valence electrons", 1, "Also Lesson 2. Changes of state belong to the particle model; questions on rows and columns belong to the periodic table."],
       ["Epicenter, focus, PEIS, Roman numerals, PHIVOLCS, Drop, Cover and Hold", 2, "It is earthquakes (Lesson 3). Ordinary numbers like 6.5 are magnitude (one per quake); Roman numerals like VII are intensity (differ by place)."],
@@ -55,7 +55,7 @@ addExtras("science", 9, {
       ["Octet, ionic, covalent, ‘transfers’ or ‘shares’ electrons", 1, "It is bonding (Lesson 2). Metal + nonmetal = ionic (transfer); nonmetal + nonmetal = covalent (share); metal only = metallic."],
       ["Grams, g/mol, 6.022 × 10²³, ‘how many moles’ or ‘how many molecules’", 1, "It is the mole (Lesson 2). First get the molar mass from the formula, then moles = mass ÷ molar mass, then multiply by Avogadro's number if molecules are asked."],
       ["Mayon, Taal, viscosity, silica, lahar, pyroclastic flow", 2, "It is volcanoes (Lesson 3). Thick, silica-rich magma = explosive; runny magma = quiet lava flows."],
-      ["Baguio is cooler, El Niño, windward and leeward, altitude in metres", 2, "It is climate (Lesson 3). For altitude, subtract 6.5°C for every 1,000 m. Do not confuse climate (many years) with weather (today)."],
+      ["Baguio is cooler, El Niño, windward and leeward, altitude in meters", 2, "It is climate (Lesson 3). For altitude, subtract 6.5°C for every 1,000 m. Do not confuse climate (many years) with weather (today)."],
       ["Thrown ball, launch angle, range, ‘rolls off a table’, 45°", 3, "It is projectile motion (Lesson 4). Split the motion: horizontal = constant speed; vertical = h = ½gt²."],
       ["kg·m/s, collision, seat belt, airbag, ‘stopping time’", 3, "It is momentum and impulse (Lesson 4). p = mv; F × t = change in momentum, so a longer time means a smaller force."],
       ["Star color, light-year, Polaris, Orion, ‘rises 4 minutes earlier’", 4, "It is stars (Lesson 5). Motion within one night = Earth's rotation (15° per hour); changes over months = Earth's revolution."]

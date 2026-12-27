@@ -393,7 +393,7 @@ registerSubject({
               ],
               answer: "Yes, △ABC ≅ △DEF by SAS, and AC ≅ DF." },
             { title: "A ladder against a wall",
-              problem: "A 13-metre ladder leans against a wall. Its foot is 5 metres from the base of the wall. How high up the wall does the ladder reach?",
+              problem: "A 13-meter ladder leans against a wall. Its foot is 5 meters from the base of the wall. How high up the wall does the ladder reach?",
               steps: [
                 "The wall, the ground and the ladder form a right triangle. The ladder is the hypotenuse, so c = 13.",
                 "One leg is the distance on the ground: a = 5. The other leg b is the height we want.",
@@ -402,7 +402,7 @@ registerSubject({
                 "Subtract 25: b² = 144.",
                 "Take the positive square root: b = 12."
               ],
-              answer: "The ladder reaches 12 metres up the wall." }
+              answer: "The ladder reaches 12 meters up the wall." }
           ],
           terms: [
             ["congruent", "having exactly the same size and shape"],
@@ -1175,7 +1175,7 @@ registerSubject({
                 "Check by expanding first: y = 3x³ + x², and its derivative is 9x² + 2x. The answers agree. Notice that the derivative of a product is not simply the product of the derivatives."
               ] },
             { heading: "Rates of change",
-              body: ["The derivative is an instantaneous rate of change. If s(t) gives the position of an object at time t, then s′(t) is its velocity at that instant. For s(t) = 5t² metres, the velocity is s′(t) = 10t, so at t = 2 seconds the velocity is 20 metres per second. When the derivative is 0, the tangent line is horizontal; this often marks a highest or lowest point."] }
+              body: ["The derivative is an instantaneous rate of change. If s(t) gives the position of an object at time t, then s′(t) is its velocity at that instant. For s(t) = 5t² meters, the velocity is s′(t) = 10t, so at t = 2 seconds the velocity is 20 meters per second. When the derivative is 0, the tangent line is horizontal; this often marks a highest or lowest point."] }
           ],
           examples: [
             { title: "Slope of a tangent line",
@@ -1190,13 +1190,13 @@ registerSubject({
               ],
               answer: "f′(x) = 12x² − 10x + 7; the slope at x = 1 is 9." },
             { title: "A ball thrown upward",
-              problem: "A ball is thrown straight up. Its height after t seconds is s(t) = 20t − 5t² metres. Find its velocity at t = 1 second, and its maximum height.",
+              problem: "A ball is thrown straight up. Its height after t seconds is s(t) = 20t − 5t² meters. Find its velocity at t = 1 second, and its maximum height.",
               steps: [
                 "Velocity is the derivative of position: v(t) = s′(t) = 20 − 10t.",
-                "At t = 1: v(1) = 20 − 10(1) = 10 metres per second (positive, so the ball is still rising).",
+                "At t = 1: v(1) = 20 − 10(1) = 10 meters per second (positive, so the ball is still rising).",
                 "At the highest point the ball stops for an instant, so the velocity is 0: 20 − 10t = 0.",
                 "Solve: 10t = 20, so t = 2 seconds.",
-                "Find the height at t = 2: s(2) = 20(2) − 5(2)² = 40 − 20 = 20 metres."
+                "Find the height at t = 2: s(2) = 20(2) − 5(2)² = 40 − 20 = 20 meters."
               ],
               answer: "The velocity at 1 second is 10 m/s, and the maximum height is 20 m (reached at 2 seconds)." }
           ],
@@ -1289,7 +1289,7 @@ registerSubject({
         ["What is the derivative of x⁵?", "5x⁴", "5x⁵", "x⁴", "4x⁵", 1, "By the power rule, bring down the exponent and subtract 1 from it: 5x⁴."],
         ["What is the derivative of 3x² + 4x − 7?", "6x + 4", "6x − 7", "3x + 4", "6x² + 4", 1, "Differentiate term by term: 3x² gives 6x, 4x gives 4, and the constant −7 gives 0."],
         ["What is the slope of the tangent line to y = x² at x = 3?", "6", "9", "3", "2", 1, "The derivative is 2x. At x = 3, the slope is 2(3) = 6."],
-        ["The position of an object is s(t) = 5t² metres. What is its velocity at t = 2 seconds?", "20 m/s", "10 m/s", "5 m/s", "40 m/s", 1, "Velocity is the derivative: s′(t) = 10t, so s′(2) = 20 m/s."],
+        ["The position of an object is s(t) = 5t² meters. What is its velocity at t = 2 seconds?", "20 m/s", "10 m/s", "5 m/s", "40 m/s", 1, "Velocity is the derivative: s′(t) = 10t, so s′(2) = 20 m/s."],
         ["What is ∫ x³ dx?", "x⁴/4 + C", "3x² + C", "x⁴ + C", "x³/3 + C", 2, "Add 1 to the exponent and divide by the new exponent: x⁴/4 + C."],
         ["What is ∫ (4x + 3) dx?", "2x² + 3x + C", "4x² + 3x + C", "2x² + 3 + C", "4x + 3x + C", 2, "∫ 4x dx = 2x² and ∫ 3 dx = 3x, so the answer is 2x² + 3x + C."],
         ["What is the value of the definite integral of 3x² from x = 0 to x = 2?", "8", "12", "6", "4", 2, "An antiderivative of 3x² is x³. Then 2³ − 0³ = 8."],

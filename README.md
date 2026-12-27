@@ -21,7 +21,7 @@ High School Master Curriculum - A structured learning system covering all major 
 | GAS | Disaster Readiness and Risk Reduction, Applied Economics, Management and Marketing, Social Sciences, Creative Writing and Nonfiction |
 | TVL | Computer Systems Servicing, Computer Programming, Cookery and Bread & Pastry |
 
-In total: 42 subjects and 411 lessons, each with 4 exam questions. The Senior High core subjects reuse the Grade 11–12 lessons stored in the Grade 7–10 subject files (see `js/data/shs-core.js`). Filipino, Araling Panlipunan and Edukasyon sa Pagpapakatao are written in Filipino; the others are in English.
+In total: 42 subjects and 542 lessons, each with 4 exam questions. The Senior High core subjects reuse the Grade 11–12 lessons stored in the Grade 7–10 subject files (see `js/data/shs-core.js`). Filipino, Araling Panlipunan and Edukasyon sa Pagpapakatao are written in Filipino; the others are in English.
 
 ## How it works
 
@@ -45,6 +45,7 @@ No build step or server is needed: open `index.html` in a browser. Progress and 
 | `js/data/core.js` | Subject registry, strands and the documented data format |
 | `js/data/<subject>.js` | Lessons and exam questions for one subject, Grades 7–12 |
 | `js/data/<subject>-more.js` | Additional lessons for that subject |
+| `js/data/more3-*.js` | The newest lessons, grouped by subject area, with their tips |
 | `js/data/shs-core.js`, `shs-core-*.js` | Senior High core (minor) subjects, EAPP, Filipino sa Piling Larang and their extra lessons |
 | `js/data/shs-<strand>.js` | Senior High strand and applied subjects |
 | `js/data/extras-*.js` | Subject and lesson tips (`addExtras`, loaded by `learn.html`) |
