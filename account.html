@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your account – HSMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">HSMC</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="cards.html">Flashcards</a>
+      <a href="exam.html">Test exam</a>
+    </nav>
+  </header>
+
+  <main class="container account">
+    <section id="accounts-off" class="panel" hidden>
+      <h1>Accounts are off</h1>
+      <p>Student accounts aren't set up on this copy of HSMC yet. You can still study and take test exams: your progress is saved in this browser.</p>
+      <p class="hint">Do you run this site? Follow “Student accounts and scores” in README.md to turn accounts on.</p>
+      <a class="btn" href="index.html">Back to the home page</a>
+    </section>
+
+    <form id="sign-in" class="panel" hidden>
+      <h1>Sign in</h1>
+      <p class="hint">With an account, your test exam scores are saved online, so you can see them on any computer.</p>
+      <label class="field">Email <input type="email" name="email" autocomplete="username" required></label>
+      <label class="field">Password <input type="password" name="password" autocomplete="current-password" required></label>
+      <label class="mark"><input type="checkbox" class="show-password"> Show password</label>
+      <p class="form-message" role="alert"></p>
+      <button type="submit" class="btn primary">Sign in</button>
+      <p class="form-links"><a href="#create">Create an account</a> <a href="#reset">Forgot your password?</a></p>
+    </form>
+
+    <form id="create" class="panel" hidden>
+      <h1>Create an account</h1>
+      <label class="field">Full name <input type="text" name="name" autocomplete="name" maxlength="60" required>
+        <span class="hint">Use your real name so your teacher can find your scores.</span></label>
+      <label class="field">Email <input type="email" name="email" autocomplete="username" required>
+        <span class="hint">Use an email you can open. It's the only way to get back in if you forget your password.</span></label>
+      <label class="field">Password <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+        <span class="hint">At least 8 characters.</span></label>
+      <label class="mark"><input type="checkbox" class="show-password"> Show password</label>
+      <p class="privacy">Your teacher will be able to see your name, email and test exam scores. If you're under 18, ask a parent or guardian before you create an account.</p>
+      <p class="form-message" role="alert"></p>
+      <button type="submit" class="btn primary">Create account</button>
+      <p class="form-links"><a href="#sign-in">I already have an account</a></p>
+    </form>
+
+    <form id="reset" class="panel" hidden>
+      <h1>Forgot your password?</h1>
+      <p class="hint">Type the email of your account and we'll send you a link to choose a new password.</p>
+      <label class="field">Email <input type="email" name="email" autocomplete="username" required></label>
+      <p class="form-message" role="alert"></p>
+      <button type="submit" class="btn primary">Send the link</button>
+      <p class="form-links"><a href="#sign-in">Back to sign in</a></p>
+    </form>
+
+    <div id="signed-in" hidden>
+      <section class="panel">
+        <p class="eyebrow">Your account</p>
+        <h1 id="account-name"></h1>
+        <p id="account-email" class="hint"></p>
+        <p id="score-status" role="status"></p>
+        <div class="actions">
+          <a id="see-scores" class="btn primary" href="scores.html" hidden>See student scores</a>
+          <a id="take-exam" class="btn" href="exam.html">Take a test exam</a>
+          <button type="button" id="sign-out" class="btn">Sign out</button>
+        </div>
+      </section>
+
+      <section id="guest-progress" class="panel" hidden>
+        <h2>Is this progress yours?</h2>
+        <p>Someone used HSMC in this browser without signing in: <strong id="guest-counts"></strong>.</p>
+        <p class="hint">If it was you, add it to your account. If it wasn't, leave it.</p>
+        <button type="button" id="move-progress" class="btn">Add it to my account</button>
+      </section>
+
+      <form id="rename" class="panel">
+        <h2>Your name</h2>
+        <label class="field">Full name <input type="text" name="name" autocomplete="name" maxlength="60" required>
+          <span class="hint">Your teacher sees this name next to your scores.</span></label>
+        <p class="form-message" role="alert"></p>
+        <button type="submit" class="btn">Save name</button>
+      </form>
+
+      <section class="panel">
+        <h2>What is saved where</h2>
+        <ul class="plain-list">
+          <li><strong>In your account:</strong> your name, email and test exam scores. Your teacher can see them. Other students can't.</li>
+          <li><strong>In this browser only:</strong> the lessons you've learned, your practice, flashcards and notes. On a shared computer, sign out when you finish.</li>
+        </ul>
+        <details id="teacher-help">
+          <summary>Are you the teacher?</summary>
+          <p>Add this account ID to the <strong>teachers</strong> collection in Firebase, then open this page again. README.md shows how, in step 6 of “Student accounts and scores”.</p>
+          <p>Your account ID: <code id="account-id"></code></p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">HSMC · Your progress is saved in this browser.</footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

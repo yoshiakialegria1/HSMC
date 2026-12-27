@@ -181,7 +181,7 @@ addExtras("research", 12, {
       "Make a one-page decision chart: question type → kind of research → sampling → statistical test. Most exam items follow this chain.",
       "Practice Slovin’s formula with real numbers from your school (e.g. N = 600 Grade 12 students, e = 0.05 gives 600 ÷ 2.5 = 240) and always round up.",
       "For every title you read, underline the IV once and the DV twice, then state the null hypothesis in one sentence.",
-      "Build a small Likert survey of five items, answer it with ten family members or neighbours, and compute the weighted mean by hand.",
+      "Build a small Likert survey of five items, answer it with ten family members or neighbors, and compute the weighted mean by hand.",
       "Write the p-value rule on a card and test yourself with made-up values such as 0.03, 0.05 and 0.12."
     ]
   }

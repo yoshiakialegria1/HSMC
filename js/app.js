@@ -1,22 +1,79 @@
 /* Shared helpers used by every page: saved state and small DOM utilities. */
 
-const Store = {
-  read(key, fallback) {
-    try {
-      const raw = localStorage.getItem("hsmc." + key);
-      return raw === null ? fallback : JSON.parse(raw);
-    } catch (e) {
-      return fallback;
+/* Saved state in this browser. Every key starts with the prefix. */
+function createStore(prefix) {
+  return {
+    read(key, fallback) {
+      try {
+        const raw = localStorage.getItem(prefix + key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    },
+    /* Returns false if the browser refuses (e.g. private mode): the site still works for this visit. */
+    write(key, value) {
+      try {
+        localStorage.setItem(prefix + key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    remove(key) {
+      try {
+        localStorage.removeItem(prefix + key);
+      } catch (e) {
+        /* nothing stored, nothing to remove */
+      }
     }
-  },
-  write(key, value) {
-    try {
-      localStorage.setItem("hsmc." + key, JSON.stringify(value));
-    } catch (e) {
-      /* storage unavailable (e.g. private mode): the site still works for this visit */
-    }
-  }
+  };
+}
+
+/* What this learner saved. After signing in, js/firebase.js switches to a store of that account's own. */
+let Store = createStore("hsmc.");
+
+/*
+ * Everything a learner can have saved (the light or dark theme belongs to the device instead).
+ * Each item has a check, so a damaged or unrelated progress file can't break the site.
+ */
+const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const SAVED_ITEMS = {
+  prefs: isObject, learned: isObject, practice: isObject, missed: isObject, cards: isObject,
+  activity: isObject, saved: isObject, last: isObject,
+  notes: value => isObject(value) && Object.values(value).every(note => typeof note === "string"),
+  results: value => Array.isArray(value) && value.every(r => isObject(r) && Array.isArray(r.subjects))
 };
+
+function savedData(store) {
+  const data = {};
+  Object.keys(SAVED_ITEMS).forEach(key => {
+    const value = store.read(key, null);
+    if (value !== null) data[key] = value;
+  });
+  return data;
+}
+
+function progressCounts(data) {
+  const size = key => Object.keys(data[key] || {}).length;
+  return {
+    learned: size("learned"), practice: size("practice"), exams: size("results"),
+    cards: size("cards"), saved: size("saved"), notes: size("notes")
+  };
+}
+
+/* "3 lessons learned, 1 test exam", leaving out whatever there is none of. */
+function describeProgress(data) {
+  const counts = progressCounts(data);
+  return [
+    [counts.learned, "lesson learned", "lessons learned"],
+    [counts.practice, "lesson practiced", "lessons practiced"],
+    [counts.exams, "test exam", "test exams"],
+    [counts.cards, "flashcard known", "flashcards known"],
+    [counts.saved, "saved lesson", "saved lessons"],
+    [counts.notes, "note", "notes"]
+  ].filter(([n]) => n).map(([n, one, many]) => n + " " + (n === 1 ? one : many)).join(", ") || "no progress yet";
+}
 
 /* The learner's choice from the landing page, or null if it is missing or invalid. */
 function getPrefs() {
@@ -56,6 +113,156 @@ function subjectName(id) {
 
 function lessonKey(subjectId, grade, index) {
   return subjectId + "-" + grade + "-" + index;
+}
+
+/* Study days: a count of study actions per local date, for the streak on the landing page. */
+function todayKey(date) {
+  const d = date || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function logActivity() {
+  const days = Store.read("activity", {});
+  const key = todayKey();
+  days[key] = (days[key] || 0) + 1;
+  Store.write("activity", days);
+}
+
+/* Days in a row with study, counting back from today (or from yesterday if today has none yet). */
+function studyStreak() {
+  const days = Store.read("activity", {});
+  const day = new Date();
+  if (!days[todayKey(day)]) day.setDate(day.getDate() - 1);
+  let streak = 0;
+  while (days[todayKey(day)]) {
+    streak++;
+    day.setDate(day.getDate() - 1);
+  }
+  return streak;
+}
+
+/* A question row from js/data/ as an object, with its options shuffled. */
+function toQuestion(subjectId, row) {
+  return {
+    subjectId,
+    text: row[0],
+    correct: row[1],
+    options: shuffle(row.slice(1, 5)),
+    lessonIndex: row[5],
+    explanation: row[6]
+  };
+}
+
+function lessonQuestions(subjectId, grade, index) {
+  return CURRICULUM[subjectId][grade].questions
+    .filter(row => row[5] === index)
+    .map(row => toQuestion(subjectId, row));
+}
+
+/*
+ * Missed questions: everything answered wrong (or left blank) in an exam or a practice quiz,
+ * kept until the learner answers it correctly.
+ * Stored as { "math-9": { "question text": times missed } }.
+ */
+function recordAnswers(grade, answers) {
+  const missed = Store.read("missed", {});
+  answers.forEach(({ subjectId, text, right }) => {
+    const unit = subjectId + "-" + grade;
+    const list = missed[unit] || {};
+    if (right) delete list[text]; else list[text] = (list[text] || 0) + 1;
+    if (Object.keys(list).length) missed[unit] = list; else delete missed[unit];
+  });
+  Store.write("missed", missed);
+}
+
+/* The missed questions of these subjects, most often missed first. */
+function missedQuestions(subjectIds, grade) {
+  const missed = Store.read("missed", {});
+  return subjectIds
+    .flatMap(id => {
+      const list = missed[id + "-" + grade];
+      if (!list) return [];
+      return CURRICULUM[id][grade].questions
+        .filter(row => list[row[0]])
+        .map(row => ({ ...toQuestion(id, row), times: list[row[0]] }));
+    })
+    .sort((a, b) => b.times - a.times);
+}
+
+/*
+ * Questions answered one at a time with instant feedback, for the lesson practice and the
+ * review of missed questions. Every answer updates the missed questions;
+ * onFinish(score, total) runs after the last one. With `showLesson`, each question names its
+ * subject and a wrong answer links to the lesson.
+ */
+function quizList(questions, grade, onFinish, showLesson) {
+  let answered = 0, score = 0;
+  return el("ol", { class: "practice-list" }, questions.map(question => {
+    const feedback = el("p", { class: "practice-feedback", "aria-live": "polite" });
+    const buttons = question.options.map(option => {
+      const button = el("button", { type: "button", class: "practice-option" }, option);
+      button.addEventListener("click", () => {
+        const right = option === question.correct;
+        buttons.forEach(b => {
+          b.disabled = true;
+          if (b.textContent === question.correct) b.classList.add("right");
+        });
+        if (!right) button.classList.add("wrong");
+        feedback.replaceChildren(
+          el("strong", { class: right ? "right-text" : "wrong-text" },
+            right ? "✓ Correct. " : "✗ Not quite. The answer is: " + question.correct.replace(/\.$/, "") + ". "),
+          question.explanation || "",
+          showLesson && !right
+            ? el("a", { class: "reread", href: lessonUrl(question.subjectId, question.lessonIndex) }, "Read the lesson again")
+            : "");
+        recordAnswers(grade, [{ subjectId: question.subjectId, text: question.text, right }]);
+        answered++;
+        if (right) score++;
+        if (answered === questions.length) onFinish(score, questions.length);
+      });
+      return button;
+    });
+    return el("li", null,
+      showLesson ? el("span", { class: "tag" }, subjectName(question.subjectId)) : null,
+      el("p", { class: "q" }, question.text),
+      el("div", { class: "practice-options" }, buttons),
+      feedback);
+  }));
+}
+
+/* Address of a lesson, e.g. learn.html?subject=math#lesson-1 */
+function lessonUrl(subjectId, index) {
+  return "learn.html?subject=" + subjectId + "#lesson-" + index;
+}
+
+/*
+ * A list of links to lessons: [{ id, i, title, mark, detail }]. With onOpen(id, i) the lesson
+ * opens on the same page instead of loading it again.
+ */
+function lessonLinks(entries, onOpen) {
+  return el("ul", { class: "lesson-links" }, entries.map(({ id, i, title, mark, detail }) => {
+    const link = el("a", { href: lessonUrl(id, i) },
+      el("span", { class: "result-subject" }, subjectName(id) + " · Lesson " + (i + 1) + (mark || "")),
+      el("span", { class: "result-title" }, title),
+      detail ? el("span", { class: "result-snippet" }, detail) : null);
+    if (onOpen) link.addEventListener("click", event => { event.preventDefault(); onOpen(id, i); });
+    return el("li", null, link);
+  }));
+}
+
+/* The lessons these missed questions come from, most questions first, as entries for lessonLinks. */
+function lessonsToReview(questions, grade) {
+  const lessons = new Map();
+  questions.forEach(({ subjectId, lessonIndex }) => {
+    const key = lessonKey(subjectId, grade, lessonIndex);
+    if (!lessons.has(key)) {
+      lessons.set(key, { id: subjectId, i: lessonIndex, title: CURRICULUM[subjectId][grade].lessons[lessonIndex].title, count: 0 });
+    }
+    lessons.get(key).count++;
+  });
+  return [...lessons.values()]
+    .sort((a, b) => b.count - a.count)
+    .map(entry => ({ ...entry, detail: entry.count + (entry.count === 1 ? " question" : " questions") + " to review" }));
 }
 
 /* Create an element: el("p", { class: "hint" }, "text", childNode, ...) */

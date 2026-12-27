@@ -1,0 +1,58 @@
+// Who may read and write the student database.
+// Copy this whole file into the Firebase console (Firestore > Rules) and publish it.
+// Anything not allowed here is refused.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isMe(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isTeacher() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.uid));
+    }
+
+    // Teachers are added by hand in the Firebase console, never from the website,
+    // so a student can't make their own account a teacher.
+    match /teachers/{uid} {
+      allow get: if isMe(uid);
+    }
+
+    // One document per student, holding only a name.
+    match /students/{uid} {
+      allow get: if isMe(uid) || isTeacher();
+      allow list: if isTeacher();
+      allow create, update: if isMe(uid) && isStudent(request.resource.data);
+    }
+
+    // One document per finished exam. Students add their own and see only their own.
+    // Nobody can change or delete a score from the website.
+    match /scores/{id} {
+      allow read: if isMe(resource.data.uid) || isTeacher();
+      allow create: if isMe(request.resource.data.uid) && isScore(id, request.resource.data);
+    }
+
+    function isStudent(d) {
+      return d.keys().hasOnly(['name'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 60;
+    }
+
+    function isScore(id, d) {
+      return d.keys().hasOnly(['uid', 'date', 'grade', 'strand', 'subjects', 'score', 'total', 'bySubject'])
+        && d.date is timestamp && d.date < request.time + duration.value(1, 'd')
+        && id == d.uid + '_' + string(d.date.toMillis())
+        && d.grade is int && d.grade >= 7 && d.grade <= 12
+        && (d.strand == null || (d.strand is string && d.strand.size() <= 10))
+        && d.subjects is list && d.subjects.size() >= 1 && d.subjects.size() <= 60
+        && d.subjects.join(',').size() <= 600
+        && d.score is int && d.total is int
+        && d.score >= 0 && d.score <= d.total && d.total >= 1 && d.total <= 5000
+        && d.bySubject is map && d.bySubject.keys().hasOnly(d.subjects)
+        && d.bySubject.values().join(' ').matches('[0-9]{1,4}/[0-9]{1,4}( [0-9]{1,4}/[0-9]{1,4})*');
+    }
+  }
+}

@@ -127,13 +127,13 @@ registerSubject({
           sections: [
             { heading: "Describing motion",
               body: [
-                "An object is in motion when its position changes compared with a reference point, such as a waiting shed or a lamp post. Distance is the total length of the path travelled. Displacement is the straight-line change in position from start to finish, including the direction.",
+                "An object is in motion when its position changes compared with a reference point, such as a waiting shed or a lamp post. Distance is the total length of the path traveled. Displacement is the straight-line change in position from start to finish, including the direction.",
                 "If you walk 300 m east and then 100 m back west, your distance is 400 m, but your displacement is only 200 m east."
               ] },
             { heading: "Speed, velocity and acceleration",
               body: [
-                "Speed tells how fast an object moves. Average speed = total distance ÷ total time. Common units are metres per second (m/s) and kilometres per hour (km/h). Velocity is speed with a direction, such as 60 km/h north.",
-                "Acceleration is how quickly velocity changes. Acceleration = (final velocity − initial velocity) ÷ time. Its unit is metres per second squared (m/s²). An object accelerates when it speeds up, slows down or changes direction."
+                "Speed tells how fast an object moves. Average speed = total distance ÷ total time. Common units are meters per second (m/s) and kilometers per hour (km/h). Velocity is speed with a direction, such as 60 km/h north.",
+                "Acceleration is how quickly velocity changes. Acceleration = (final velocity − initial velocity) ÷ time. Its unit is meters per second squared (m/s²). An object accelerates when it speeds up, slows down or changes direction."
               ] },
             { heading: "How heat travels",
               body: [
@@ -164,7 +164,7 @@ registerSubject({
           ],
           terms: [
             ["displacement", "The straight-line change in position from start to finish, with direction."],
-            ["speed", "The distance travelled per unit of time."],
+            ["speed", "The distance traveled per unit of time."],
             ["acceleration", "The rate at which velocity changes."],
             ["conduction", "Heat transfer through direct contact between particles."],
             ["convection", "Heat transfer by the movement of liquids or gases."],
@@ -216,7 +216,7 @@ registerSubject({
               ] },
             { heading: "Kinetic and potential energy",
               body: [
-                "Energy is the ability to do work. Kinetic energy is the energy of a moving object: KE = ½mv², where m is mass in kilograms and v is speed in m/s. Gravitational potential energy is energy stored because of height: PE = mgh, where g is the acceleration due to gravity, about 9.8 m/s², and h is height in metres.",
+                "Energy is the ability to do work. Kinetic energy is the energy of a moving object: KE = ½mv², where m is mass in kilograms and v is speed in m/s. Gravitational potential energy is energy stored because of height: PE = mgh, where g is the acceleration due to gravity, about 9.8 m/s², and h is height in meters.",
                 "Energy can change from one form to another but is not created or destroyed. A mango hanging on a tree has potential energy; as it falls, this changes into kinetic energy."
               ] }
           ],
@@ -537,7 +537,7 @@ registerSubject({
           examples: [
             { title: "Altitude and temperature", problem: "On a day when it is 32°C at sea level, estimate the temperature in a mountain city 1,500 m above sea level. Use a drop of 6.5°C per 1,000 m.",
               steps: [
-                "Convert the height to thousands of metres: 1,500 m ÷ 1,000 m = 1.5.",
+                "Convert the height to thousands of meters: 1,500 m ÷ 1,000 m = 1.5.",
                 "Find the temperature drop: 1.5 × 6.5°C = 9.75°C.",
                 "Subtract from the sea-level temperature: 32°C − 9.75°C = 22.25°C."
               ],
@@ -591,7 +591,7 @@ registerSubject({
           sections: [
             { heading: "Plates and what moves them",
               body: [
-                "The lithosphere is the rigid outer layer of the Earth, made of the crust and the uppermost mantle. It is broken into large pieces called tectonic plates. The plates rest on the asthenosphere, a hot, soft layer of the mantle that flows very slowly. Heat from deep inside the Earth causes slow convection currents in the mantle, and these help move the plates by a few centimetres each year.",
+                "The lithosphere is the rigid outer layer of the Earth, made of the crust and the uppermost mantle. It is broken into large pieces called tectonic plates. The plates rest on the asthenosphere, a hot, soft layer of the mantle that flows very slowly. Heat from deep inside the Earth causes slow convection currents in the mantle, and these help move the plates by a few centimeters each year.",
                 "There are two kinds of crust. Oceanic crust is thinner but denser. Continental crust is thicker but less dense. When the two collide, the denser oceanic plate sinks under the other. This sinking is called subduction."
               ] },
             { heading: "Three types of plate boundaries",
@@ -611,11 +611,11 @@ registerSubject({
               ] }
           ],
           examples: [
-            { title: "How far does a plate move?", problem: "A plate moves at an average rate of 5 cm per year. How far does it move in 1,000,000 years? Give the answer in kilometres.",
+            { title: "How far does a plate move?", problem: "A plate moves at an average rate of 5 cm per year. How far does it move in 1,000,000 years? Give the answer in kilometers.",
               steps: [
                 "Distance = rate × time = 5 cm/year × 1,000,000 years = 5,000,000 cm.",
-                "Convert to metres: 5,000,000 cm ÷ 100 = 50,000 m.",
-                "Convert to kilometres: 50,000 m ÷ 1,000 = 50 km."
+                "Convert to meters: 5,000,000 cm ÷ 100 = 50,000 m.",
+                "Convert to kilometers: 50,000 m ÷ 1,000 = 50 km."
               ],
               answer: "The plate moves 50 km in one million years. Slow motion adds up over geologic time." },
             { title: "Identifying a boundary", problem: "An oceanic plate meets a continental plate. Scientists find a deep trench offshore and a line of volcanoes on land. What type of boundary is this?",
@@ -636,7 +636,7 @@ registerSubject({
             ["triangulation", "Locating an epicenter using distances from at least three stations."]
           ],
           points: [
-            "The lithosphere is broken into plates that move a few centimetres per year.",
+            "The lithosphere is broken into plates that move a few centimeters per year.",
             "Plates move apart at divergent, together at convergent, and past each other at transform boundaries.",
             "Denser oceanic crust subducts, forming trenches and volcanoes.",
             "The Philippines is in the Pacific Ring of Fire, bounded by trenches on both sides.",

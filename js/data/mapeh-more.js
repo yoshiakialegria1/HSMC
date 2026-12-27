@@ -1798,7 +1798,7 @@ extendSubject("mapeh", {
           "The barangay health station is the first point of care; a referral system links it to health centers and hospitals.",
           "Primary prevention stops disease, secondary prevention finds it early, and tertiary prevention limits its harm.",
           "Plan projects in four steps: assess, plan, implement and evaluate, always with health workers and officials.",
-          "Health and fitness careers usually need a degree and often a PRC licence or certification."
+          "Health and fitness careers usually need a degree and often a PRC license or certification."
         ]
       }
     ],

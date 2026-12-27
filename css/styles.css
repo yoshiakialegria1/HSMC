@@ -108,9 +108,10 @@ a { color: var(--accent-strong); text-underline-offset: 3px; }
 .brand::before {
   content: ""; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--accent);
 }
-.site-header nav { display: flex; gap: 1.6rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
 .site-header nav a { text-decoration: none; color: var(--muted); font-size: .92rem; }
 .site-header nav a:hover { color: var(--text); }
+.site-header nav a[href="account.html"] { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-header nav a[aria-current="page"] { color: var(--text); font-weight: 500; }
 .header-tools { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
 .theme-toggle {
@@ -188,7 +189,7 @@ body, .panel, .choice .face, .btn, .option, .tabs button { transition: backgroun
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .btn {
   display: inline-block; padding: .8rem 1.6rem;
-  border: 0; border-radius: 999px;
+  border: 0; border-radius: 1.6rem;  /* a pill on one line, a rounded box when the text wraps */
   background: var(--line); color: var(--text);
   font: inherit; font-size: .95rem; font-weight: 500; text-decoration: none; cursor: pointer;
   transition: background .15s;
@@ -290,6 +291,88 @@ table.spot a { color: var(--accent-strong); }
 .lesson-tips li { margin-bottom: .4rem; }
 .lesson-tips strong { font-weight: 500; }
 
+/* Practice inside a lesson */
+.practice { border: 1px solid var(--line); border-radius: 8px; padding: .2rem 1.25rem 1.1rem; margin: 1.5rem 0; }
+.practice h4 { margin-top: 1rem; }
+.practice-list { padding-left: 1.3rem; margin: 0 0 .5rem; }
+.practice-list > li { margin-bottom: 1.1rem; }
+.practice-list .q { font-weight: 500; margin-bottom: .5rem; }
+.practice-options { display: grid; gap: .4rem; }
+.practice-option {
+  text-align: left; padding: .6rem .9rem; border: 0; border-radius: 8px;
+  background: var(--well); color: var(--text); font: inherit; cursor: pointer;
+  transition: background .15s;
+}
+.practice-option:hover:not(:disabled) { background: var(--well-hover); }
+.practice-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.practice-option:disabled { cursor: default; }
+.practice-option.right { background: var(--good-soft); color: var(--good); font-weight: 500; }
+.practice-option.wrong { background: var(--bad-soft); color: var(--bad); }
+.practice-feedback { margin: .45rem 0 0; font-size: .92rem; color: var(--muted); }
+.practice-feedback:empty { display: none; }
+.practice-result { border-top: 1px solid var(--line); padding-top: .9rem; }
+.practice-result:empty { border: 0; padding: 0; }
+.reread { display: block; margin-top: .3rem; }
+
+/* Notes and actions at the end of a lesson */
+.notes { margin: 1.5rem 0; }
+.notes label { font-size: .95rem; font-weight: 600; margin-right: .75rem; }
+.notes-status { font-size: .82rem; color: var(--good); }
+.notes textarea {
+  display: block; width: 100%; margin-top: .5rem; padding: .8rem 1rem;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: .95rem; resize: vertical;
+}
+.notes textarea::placeholder { color: var(--muted); }
+.notes textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
+.lesson-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.75rem; }
+
+/* Lesson search */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.search { margin-bottom: 1rem; }
+.search input {
+  width: 100%; padding: .8rem 1.1rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: .95rem;
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
+.search-results { background: var(--surface); border-radius: var(--radius); padding: .9rem 1.25rem; margin-top: .6rem; box-shadow: var(--shadow); }
+.saved-lessons { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: .8rem 1.25rem; margin-bottom: 1.25rem; }
+.saved-lessons summary { cursor: pointer; font-weight: 500; }
+.saved-lessons summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Lists of lessons: search results, saved lessons and "Study next" */
+.lesson-links { list-style: none; margin: 0; padding: 0; }
+.lesson-links li + li { border-top: 1px solid var(--line); }
+.lesson-links a { display: grid; gap: .1rem; padding: .65rem 0; text-decoration: none; color: var(--text); }
+.lesson-links a:hover .result-title { color: var(--accent-strong); }
+.lesson-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.study-next .btn { margin-top: 1rem; }
+.result-subject { font: var(--label); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.result-title { font-weight: 500; }
+.result-snippet { font-size: .88rem; color: var(--muted); }
+
+/* Flashcards */
+.deck-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; margin-bottom: 1rem; }
+.deck-options { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.mini-check { display: inline-flex; align-items: center; gap: .45rem; font-size: .88rem; color: var(--muted); cursor: pointer; }
+.mini-check input { accent-color: var(--accent); }
+.flashcard {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem;
+  width: 100%; min-height: 16rem; padding: 2rem 1.5rem;
+  border: 0; border-radius: var(--radius); background: var(--well); color: var(--text);
+  font: inherit; text-align: center; cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+.flashcard:hover { background: var(--well-hover); }
+.flashcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.flashcard.flipped { box-shadow: inset 0 0 0 2px var(--accent); }
+.card-lesson { font: var(--label); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.card-front { font-size: 1.7rem; font-weight: 300; line-height: 1.3; }
+.card-back { font-size: 1.05rem; max-width: 36rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.card-hint { font-size: .8rem; color: var(--muted); }
+.deck-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; justify-content: center; }
+#deck-done { text-align: center; margin: 1rem 0 0; }
+
 /* Exam */
 .length-choice { border: 0; padding: 0; margin: 0 0 1.4rem; }
 .length-choice legend { padding: 0; margin-bottom: .6rem; font: var(--label); text-transform: uppercase; letter-spacing: .18em; color: var(--muted); }
@@ -310,6 +393,9 @@ table.spot a { color: var(--accent-strong); }
 .option:has(input:checked) { background: var(--dark); color: var(--on-dark); }
 .option:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .explain { color: var(--muted); font-size: .92rem; }
+
+#time-left.low { color: var(--bad); }
+#review .actions { margin-top: 1rem; }
 
 /* Results */
 .score-card { text-align: left; }
@@ -354,18 +440,90 @@ th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid var(-
 /* Landing: grouped choices */
 .group-label { margin: 1.4rem 0 .7rem; }
 .group-label:first-of-type { margin-top: .25rem; }
-#last-result { margin-top: 2.5rem; }
+.notice { color: var(--good) !important; font-weight: 500; }
+#last-result, #backup { margin-top: 2.5rem; }
+#last-result:not([hidden]) + #backup { margin-top: 1.25rem; }
+#backup-message > * { margin: 1rem 0 0; }
+.confirm { background: var(--well); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 1rem 1.2rem; }
+.confirm ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; margin: .4rem 0 1rem; }
+.stat { background: var(--well); border-radius: 8px; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .15rem; }
+.stat strong { font-size: 2rem; font-weight: 300; line-height: 1.1; }
+.stat span { font: var(--label); text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
 #last-result p { color: var(--muted); }
 #last-result strong { color: var(--text); font-weight: 500; }
 
 @media (max-width: 560px) {
   h1 { font-size: 2rem; }
   .hero h1 { font-size: 2.4rem; }
-  .site-header nav { gap: 1.1rem; }
+  .site-header nav { gap: .4rem 1.1rem; }
   .step, .panel, .questions > li { padding: 1.2rem; }
   details.lesson > summary { padding: 1.1rem 1.2rem; }
   .lesson-body { padding: .25rem 1.2rem 1.25rem; }
   .terms { grid-template-columns: 1fr; gap: 0 0; }
   .terms dd { margin-bottom: .6rem; }
   .score-big { font-size: 3.8rem; }
+  #scores-table tr:not(.attempts) > :nth-child(5) { display: none; }  /* the date is with each exam */
+}
+
+/* Accounts and student scores */
+.account { max-width: 600px; }
+.field { display: block; margin-bottom: 1rem; font-size: .92rem; font-weight: 500; }
+.field .hint { display: block; margin-top: .3rem; font-size: .84rem; font-weight: 400; }
+.field input, .field select {
+  display: block; width: 100%; height: 3rem; margin-top: .35rem; padding: 0 .9rem;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; font-weight: 400;
+}
+.field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
+.account .form-message:empty { min-height: 0; margin: 0; }
+.account .mark { margin-bottom: 1rem; font-size: .92rem; font-weight: 400; }
+.account .privacy { border-left: 3px solid var(--accent); background: var(--well); border-radius: 0 8px 8px 0; padding: .7rem 1rem; font-size: .92rem; }
+.form-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.25rem 0 0; font-size: .92rem; }
+.plain-list { margin: 0 0 1rem; padding-left: 1.2rem; }
+.plain-list li { margin-bottom: .5rem; }
+.plain-list strong { font-weight: 500; }
+#teacher-help summary { cursor: pointer; color: var(--accent-strong); }
+#teacher-help p { margin: .75rem 0 0; }
+#account-id { background: var(--well); border-radius: 6px; padding: .2rem .5rem; overflow-wrap: anywhere; user-select: all; }
+.btn:disabled { opacity: .6; cursor: default; }
+.filters { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.filters .field { flex: 1 1 14rem; }
+#scores-table .link-btn { font-weight: 500; text-align: left; }
+#scores-table .link-btn:disabled { color: var(--text); text-decoration: none; cursor: default; }
+#scores-table .link-btn:not(:disabled)::after { content: " +"; }
+#scores-table .link-btn[aria-expanded="true"]::after { content: " −"; }
+.score { font-weight: 500; }
+.score.good { color: var(--good); }
+.score.bad { color: var(--bad); }
+.attempts > td { background: var(--well); }
+.attempts ul { list-style: none; margin: 0; padding: .35rem .5rem; display: grid; gap: .8rem; }
+.attempts p { margin: 0; }
+#older-scores { margin-top: 1.25rem; }
+
+/* Printing a lesson: a clean handout on white paper, whichever theme is on */
+.print-sheet { display: none; }
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #fff; --surface: #fff; --well: #f3f2ef; --line: #bbb; --text: #000; --muted: #444;
+    --dark: #f3f2ef; --on-dark: #000; --accent-strong: #a9440a; --shadow: none;
+    color-scheme: light;
+  }
+  html { font-size: 10pt; }
+  body { line-height: 1.45; }
+  .container { max-width: none; padding: 0; }
+  .site-header, .site-footer { display: none; }
+  .print-lesson .container > :not(#lessons),
+  .print-lesson #lessons > :not(h2, .print-me),
+  .print-me > summary::after,
+  .print-me .status, .print-me .practice, .print-me .notes, .print-me .lesson-actions { display: none !important; }
+  .print-lesson .print-sheet { display: block; border-top: 1px solid var(--line); margin-top: 1.5rem; }
+  details.print-me > summary, .print-me .lesson-body { padding-left: 0; padding-right: 0; }
+  .print-me .lesson-body > * { max-width: none; }
+  .print-me .takeaways h4::before { display: none; }
+  .print-options { list-style: upper-alpha; columns: 2; }
+  .print-sheet li { margin-bottom: .2rem; }
+  .print-note { white-space: pre-wrap; }
+  .example, .takeaways, .lesson-tips, .print-sheet li { break-inside: avoid; }
+  h2, h4, .example-label { break-after: avoid; }
 }

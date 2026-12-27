@@ -16,6 +16,7 @@
     <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="learn.html" aria-current="page">Learn</a>
+      <a href="cards.html">Flashcards</a>
       <a href="exam.html">Test exam</a>
     </nav>
   </header>
@@ -34,6 +35,12 @@
       <div class="bar"><div id="progress-bar" class="bar-fill"></div></div>
     </div>
 
+    <div class="search">
+      <label class="visually-hidden" for="lesson-search">Search lessons</label>
+      <input id="lesson-search" type="search" autocomplete="off">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+    <details id="saved-lessons" class="saved-lessons" hidden></details>
     <div id="subject-tabs" class="tabs" role="tablist"></div>
     <div id="lessons"></div>
 
@@ -71,6 +78,16 @@
   <script src="js/data/shs-humss.js"></script>
   <script src="js/data/shs-gas.js"></script>
   <script src="js/data/shs-tvl.js"></script>
+  <script src="js/data/more3-business-pe.js"></script>
+  <script src="js/data/more3-tech.js"></script>
+  <script src="js/data/more3-mapeh.js"></script>
+  <script src="js/data/more3-values.js"></script>
+  <script src="js/data/more3-social.js"></script>
+  <script src="js/data/more3-stem.js"></script>
+  <script src="js/data/more3-science.js"></script>
+  <script src="js/data/more3-math.js"></script>
+  <script src="js/data/more3-english.js"></script>
+  <script src="js/data/more3-filipino.js"></script>
   <script src="js/data/extras-mapeh.js"></script>
   <script src="js/data/extras-english.js"></script>
   <script src="js/data/extras-filipino.js"></script>
@@ -81,6 +98,8 @@
   <script src="js/data/extras-social.js"></script>
   <script src="js/data/extras-stem-tech.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
   <script src="js/learn.js"></script>
 </body>
 </html>

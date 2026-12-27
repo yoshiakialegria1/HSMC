@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards – HSMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">HSMC</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="cards.html" aria-current="page">Flashcards</a>
+      <a href="exam.html">Test exam</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1 id="cards-title">Flashcards</h1>
+        <p class="hint">The “Words to know” of every lesson. Say the meaning out loud, then flip the card to check.</p>
+      </div>
+    </div>
+
+    <div id="subject-tabs" class="tabs" role="tablist"></div>
+
+    <section class="panel deck">
+      <div class="deck-bar">
+        <span id="deck-count" class="count"></span>
+        <div class="deck-options">
+          <label class="mini-check"><input type="checkbox" id="only-learning"> Only cards I'm still learning</label>
+          <label class="mini-check"><input type="checkbox" id="meaning-first"> Show the meaning first</label>
+        </div>
+      </div>
+
+      <button type="button" id="card" class="flashcard" aria-live="polite">
+        <span id="card-lesson" class="card-lesson"></span>
+        <span id="card-front" class="card-front"></span>
+        <span id="card-back" class="card-back" hidden></span>
+        <span id="card-hint" class="card-hint">Tap or press Space to flip</span>
+      </button>
+
+      <div class="deck-actions">
+        <button type="button" id="prev" class="btn" aria-label="Previous card">←</button>
+        <button type="button" id="learning" class="btn">Still learning</button>
+        <button type="button" id="known" class="btn primary">I know this</button>
+        <button type="button" id="next" class="btn" aria-label="Next card">→</button>
+        <button type="button" id="shuffle" class="btn">Shuffle</button>
+      </div>
+      <p id="deck-done" class="hint" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">HSMC · Your progress is saved in this browser.</footer>
+
+  <script src="js/data/core.js"></script>
+  <script src="js/data/filipino.js"></script>
+  <script src="js/data/english.js"></script>
+  <script src="js/data/math.js"></script>
+  <script src="js/data/science.js"></script>
+  <script src="js/data/ap.js"></script>
+  <script src="js/data/esp.js"></script>
+  <script src="js/data/mapeh.js"></script>
+  <script src="js/data/filipino-more.js"></script>
+  <script src="js/data/english-more.js"></script>
+  <script src="js/data/math-more.js"></script>
+  <script src="js/data/science-more.js"></script>
+  <script src="js/data/ap-more.js"></script>
+  <script src="js/data/esp-more.js"></script>
+  <script src="js/data/mapeh-more.js"></script>
+  <script src="js/data/shs-core.js"></script>
+  <script src="js/data/shs-core-english.js"></script>
+  <script src="js/data/shs-core-media.js"></script>
+  <script src="js/data/shs-core-math.js"></script>
+  <script src="js/data/shs-core-filipino.js"></script>
+  <script src="js/data/shs-stem.js"></script>
+  <script src="js/data/shs-abm.js"></script>
+  <script src="js/data/shs-humss.js"></script>
+  <script src="js/data/shs-gas.js"></script>
+  <script src="js/data/shs-tvl.js"></script>
+  <script src="js/data/more3-business-pe.js"></script>
+  <script src="js/data/more3-tech.js"></script>
+  <script src="js/data/more3-mapeh.js"></script>
+  <script src="js/data/more3-values.js"></script>
+  <script src="js/data/more3-social.js"></script>
+  <script src="js/data/more3-stem.js"></script>
+  <script src="js/data/more3-science.js"></script>
+  <script src="js/data/more3-math.js"></script>
+  <script src="js/data/more3-english.js"></script>
+  <script src="js/data/more3-filipino.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/cards.js"></script>
+</body>
+</html>

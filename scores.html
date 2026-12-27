@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student scores – HSMC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">HSMC</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn</a>
+      <a href="cards.html">Flashcards</a>
+      <a href="exam.html">Test exam</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Student scores</h1>
+        <p id="scores-count" class="hint" role="status"></p>
+      </div>
+    </div>
+    <section id="scores-message" class="panel" hidden></section>
+
+    <section id="scores" class="panel" hidden>
+      <div class="filters">
+        <label class="field">Find a student <input type="search" id="find-student" placeholder="Type a name"></label>
+        <label class="field">Grade <select id="grade-filter"><option value="">All grades</option></select></label>
+      </div>
+      <div class="table-scroll"><table id="scores-table"></table></div>
+      <p id="no-match" class="hint" hidden></p>
+      <button type="button" id="older-scores" class="btn" hidden>Load older exams</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">HSMC · Your progress is saved in this browser.</footer>
+
+  <script src="js/data/core.js"></script>
+  <script src="js/data/filipino.js"></script>
+  <script src="js/data/english.js"></script>
+  <script src="js/data/math.js"></script>
+  <script src="js/data/science.js"></script>
+  <script src="js/data/ap.js"></script>
+  <script src="js/data/esp.js"></script>
+  <script src="js/data/mapeh.js"></script>
+  <script src="js/data/filipino-more.js"></script>
+  <script src="js/data/english-more.js"></script>
+  <script src="js/data/math-more.js"></script>
+  <script src="js/data/science-more.js"></script>
+  <script src="js/data/ap-more.js"></script>
+  <script src="js/data/esp-more.js"></script>
+  <script src="js/data/mapeh-more.js"></script>
+  <script src="js/data/shs-core.js"></script>
+  <script src="js/data/shs-core-english.js"></script>
+  <script src="js/data/shs-core-media.js"></script>
+  <script src="js/data/shs-core-math.js"></script>
+  <script src="js/data/shs-core-filipino.js"></script>
+  <script src="js/data/shs-stem.js"></script>
+  <script src="js/data/shs-abm.js"></script>
+  <script src="js/data/shs-humss.js"></script>
+  <script src="js/data/shs-gas.js"></script>
+  <script src="js/data/shs-tvl.js"></script>
+  <script src="js/data/more3-business-pe.js"></script>
+  <script src="js/data/more3-tech.js"></script>
+  <script src="js/data/more3-mapeh.js"></script>
+  <script src="js/data/more3-values.js"></script>
+  <script src="js/data/more3-social.js"></script>
+  <script src="js/data/more3-stem.js"></script>
+  <script src="js/data/more3-science.js"></script>
+  <script src="js/data/more3-math.js"></script>
+  <script src="js/data/more3-english.js"></script>
+  <script src="js/data/more3-filipino.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/scores.js"></script>
+</body>
+</html>

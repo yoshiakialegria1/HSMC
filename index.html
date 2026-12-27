@@ -16,6 +16,7 @@
     <nav aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <a href="learn.html">Learn</a>
+      <a href="cards.html">Flashcards</a>
       <a href="exam.html">Test exam</a>
     </nav>
   </header>
@@ -26,6 +27,9 @@
       <h1>High School Master Curriculum</h1>
       <p>A self-study path for Junior High (Grades 7–10) and Senior High (Grades 11–12, by strand), following the Philippine K to 12 subjects. Pick your grade and subjects, study the detailed lessons, then take a test exam to see how much you learned.</p>
     </section>
+
+    <section id="progress-panel" class="panel" hidden></section>
+    <section id="study-next" class="panel study-next" hidden></section>
 
     <form id="setup-form" novalidate>
       <fieldset class="step">
@@ -56,6 +60,16 @@
     </form>
 
     <section id="last-result" class="panel" hidden></section>
+    <section id="backup" class="panel">
+      <h2>Keep a copy of your progress</h2>
+      <p id="backup-hint" class="hint">Your progress, results and notes are saved only in this browser. Download them as a file to keep a copy, or to continue on another computer.</p>
+      <div class="actions">
+        <button type="button" id="download-progress" class="btn">Download my progress</button>
+        <button type="button" id="load-progress" class="btn">Load a progress file</button>
+        <input type="file" id="progress-file" accept=".json,application/json" hidden>
+      </div>
+      <div id="backup-message" aria-live="polite"></div>
+    </section>
   </main>
 
   <footer class="site-footer">HSMC · Your progress is saved in this browser.</footer>
@@ -85,7 +99,19 @@
   <script src="js/data/shs-humss.js"></script>
   <script src="js/data/shs-gas.js"></script>
   <script src="js/data/shs-tvl.js"></script>
+  <script src="js/data/more3-business-pe.js"></script>
+  <script src="js/data/more3-tech.js"></script>
+  <script src="js/data/more3-mapeh.js"></script>
+  <script src="js/data/more3-values.js"></script>
+  <script src="js/data/more3-social.js"></script>
+  <script src="js/data/more3-stem.js"></script>
+  <script src="js/data/more3-science.js"></script>
+  <script src="js/data/more3-math.js"></script>
+  <script src="js/data/more3-english.js"></script>
+  <script src="js/data/more3-filipino.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
   <script src="js/landing.js"></script>
 </body>
 </html>

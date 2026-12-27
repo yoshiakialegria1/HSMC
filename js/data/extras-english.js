@@ -16,8 +16,8 @@ addExtras("english", 7, {
     ],
     study: [
       "Keep a ‘word wall’ notebook: every new word you meet goes in with the sentence where you found it and the context clue that helped you.",
-      "For subject-verb agreement, practise crossing out ‘of’ phrases with a pencil before choosing the verb; it becomes automatic in a week.",
-      "Ask your lolo, lola or a neighbour for a bugtong, salawikain or alamat from your province and write it down; it helps you remember the kinds of folk literature.",
+      "For subject-verb agreement, practice crossing out ‘of’ phrases with a pencil before choosing the verb; it becomes automatic in a week.",
+      "Ask your lolo, lola or a neighbor for a bugtong, salawikain or alamat from your province and write it down; it helps you remember the kinds of folk literature.",
       "Before reading any module page, say your purpose aloud (‘I need the date’ or ‘I need to understand this’) and pick skimming, scanning or intensive reading to match.",
       "When writing a paragraph, write the topic sentence on top of the page and tick each sentence that supports it; cross out any that does not."
     ]
@@ -62,7 +62,7 @@ addExtras("english", 9, {
     ],
     study: [
       "Make a ‘conditional ladder’ card with one example for each type (zero to third) using your own life; say them aloud until you can form each without looking.",
-      "Practise reported speech by reporting what your family said at dinner: ‘Nanay said that she would buy fish the next day.’",
+      "Practice reported speech by reporting what your family said at dinner: ‘Nanay said that she would buy fish the next day.’",
       "Draw the plot diagram (exposition to resolution) and fill it in for a teleserye episode or movie you watched this week.",
       "Build a period timeline on one long strip of paper (450 to 1900s) and stick a key author and work on each period.",
       "When you read social media posts, label any fallacy you see (hasty generalization, ad hominem, false cause); it trains your judgment for essays."
@@ -107,7 +107,7 @@ addExtras("oralcomm", 11, {
     ],
     study: [
       "For one day, notice every conversation you have and label its speech style and context; it makes the categories easy to remember.",
-      "Practise a one-minute impromptu talk on random topics (pulled from slips of paper in a jar) with a timer.",
+      "Practice a one-minute impromptu talk on random topics (pulled from slips of paper in a jar) with a timer.",
       "Record yourself on a phone giving a short speech and play it back to check articulation, modulation and filler words like ‘ah’ and ‘um’.",
       "Make a table of the seven communicative strategies with one Filipino or English expression for each that you actually use.",
       "Talk with someone from another province or region and note one difference in words, gestures or customs; reflect on which Bennett stage you showed."
@@ -127,11 +127,11 @@ addExtras("readwrite", 11, {
       ["‘Write a counterclaim’ or ‘Support your assertion with textual evidence’", 2, "Critical reading (Lesson 3). State the opposing claim, then quote, paraphrase or summarize the text and explain the link."]
     ],
     study: [
-      "Read one newspaper editorial a week and underline the claim, labelling it fact, value or policy.",
+      "Read one newspaper editorial a week and underline the claim, labeling it fact, value or policy.",
       "Keep a list of signal words for each pattern of development and tape it inside your notebook cover.",
       "Draft your real résumé now, with your work immersion, school activities and skills, and update it every quarter.",
       "When browsing online, write down your ‘hypertext path’ for one topic (each link you clicked) and notice when you drifted from your purpose.",
-      "Practise ‘claim + evidence + explanation’ in every answer you write for any subject, not only in English."
+      "Practice ‘claim + evidence + explanation’ in every answer you write for any subject, not only in English."
     ]
   }
 });
@@ -171,7 +171,7 @@ addExtras("eapp", 12, {
     ],
     study: [
       "Keep an ‘informal to academic’ list: write a chatty phrase on the left and its academic version on the right (kids → children, a lot of → 35% of).",
-      "Practise paraphrasing by covering the original after reading it and writing from memory; then compare and add the citation.",
+      "Practice paraphrasing by covering the original after reading it and writing from memory; then compare and add the citation.",
       "When reading a research article, label the IMRaD parts in the margin before you take notes.",
       "Write one précis a week of a newspaper editorial, counting words to keep it within one-fourth to one-third of the original.",
       "Watch a Filipino film or read a story and write one critique sentence through each lens; it trains you to switch approaches quickly."

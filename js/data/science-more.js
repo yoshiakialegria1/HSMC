@@ -425,7 +425,7 @@ extendSubject("science", {
         terms: [
           ["projectile", "an object that, once launched, moves under the pull of gravity alone"],
           ["trajectory", "the curved path followed by a projectile"],
-          ["range", "the horizontal distance travelled by a projectile"],
+          ["range", "the horizontal distance traveled by a projectile"],
           ["momentum", "mass × velocity; a measure of how hard it is to stop a moving object"],
           ["impulse", "force × time; it equals the change in momentum"]
         ],
@@ -469,7 +469,7 @@ extendSubject("science", {
             heading: "How people use constellations",
             body: ["Long before clocks and printed calendars, people read the sky."],
             list: [
-              "Navigation: sailors and travellers used Polaris to find north.",
+              "Navigation: sailors and travelers used Polaris to find north.",
               "Farming calendar: the appearance of certain stars signalled the time to clear land, plant or harvest. Some Filipino farming communities called the stars of Orion's belt Balatik and the Pleiades cluster Moroporo, and watched for them to plan their work in the fields.",
               "Marking the seasons: in the evening sky of the Philippines, Orion is best seen from about December to February, while Scorpius is best seen in the middle months of the year."
             ]

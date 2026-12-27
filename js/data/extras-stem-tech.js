@@ -33,11 +33,11 @@ addExtras("genbio", 12, {
       ["Receptor, control center, effector, set point, insulin, sweating or ADH", 2, "This is homeostasis (Lesson 3). Ask whether the response reverses the change (negative feedback) or makes it bigger (positive feedback)."]
     ],
     study: [
-      "Keep a small codon table and practise one DNA-to-protein problem a day until transcription and translation feel automatic.",
+      "Keep a small codon table and practice one DNA-to-protein problem a day until transcription and translation feel automatic.",
       "For Hardy–Weinberg, always check your answer: p² + 2pq + q² must add up to 1.",
       "Make a comparison chart of plants versus animals for nutrition, gas exchange, transport and control.",
       "Draw every feedback loop as a circle with three boxes (receptor, control center, effector) and label the stimulus and response.",
-      "Learn the classification order with a mnemonic you make yourself, then use real Philippine species to practise."
+      "Learn the classification order with a mnemonic you make yourself, then use real Philippine species to practice."
     ]
   }
 });
@@ -56,7 +56,7 @@ addExtras("genchem", 11, {
     study: [
       "Write units on every number in a calculation; if the units do not cancel to the unit you want, the setup is wrong.",
       "Memorize the conversions once and keep them on a card: 1 atm = 760 mmHg = 101.325 kPa, K = °C + 273, R = 0.0821 L·atm/(mol·K).",
-      "Practise limiting-reagent problems with the four-step method until you can do it without looking at the lesson.",
+      "Practice limiting-reagent problems with the four-step method until you can do it without looking at the lesson.",
       "Shade a blank periodic table with arrows for the trends: radius grows down and to the left; ionization energy and electronegativity grow up and to the right.",
       "Round only at the final answer and keep the significant figures of the least precise measurement."
     ]
@@ -76,7 +76,7 @@ addExtras("genchem", 12, {
     ],
     study: [
       "Make a formula sheet that separates concentration formulas from colligative formulas, and note the unit each one needs.",
-      "Practise logarithms on your calculator: find pH from [H₃O⁺] and [H₃O⁺] from pH until both directions are easy.",
+      "Practice logarithms on your calculator: find pH from [H₃O⁺] and [H₃O⁺] from pH until both directions are easy.",
       "For Le Chatelier problems, first write the equation with moles of gas and the sign of ΔH, then decide the shift.",
       "Use OIL RIG and ‘An Ox, Red Cat’ (anode oxidation, reduction cathode) to keep electrochemistry straight.",
       "After each calculation, ask if the answer makes sense: a solution's freezing point must go down, and a strong acid's pH must be below 7."
@@ -118,7 +118,7 @@ addExtras("genphys", 12, {
       ["Photons, frequency in Hz with Planck's constant, work function, or speeds close to c", 2, "This is modern physics (Lesson 3). Use E = hf and KE = hf − φ for light on metals; use γ = 1 ÷ √(1 − v²/c²) for relativity."]
     ],
     study: [
-      "Practise powers of ten on your calculator: μ = 10⁻⁶, n = 10⁻⁹, and use the EXP or ×10ˣ key, not × 10 ^.",
+      "Practice powers of ten on your calculator: μ = 10⁻⁶, n = 10⁻⁹, and use the EXP or ×10ˣ key, not × 10 ^.",
       "Redraw every circuit with the parallel part boxed so you can reduce it to one resistor step by step.",
       "Make a sign chart for mirrors and lenses (f, dᵢ and m) and keep it beside you until you no longer need it.",
       "Read the label of one appliance at home each day and compute its current and monthly energy use.",
@@ -140,7 +140,7 @@ addExtras("emptech", 11, {
       ["A barangay or school project using social media, petitions or a website, or the words ‘digital divide’", 2, "This is ICT for social change (Lesson 3). Identify the stage: planning, development, release and promotion, or maintenance."]
     ],
     study: [
-      "Practise each spreadsheet function on paper with five numbers, then check the result in a real spreadsheet when you can.",
+      "Practice each spreadsheet function on paper with five numbers, then check the result in a real spreadsheet when you can.",
       "Keep a ‘suspicious messages’ list: copy real scam texts you receive (without clicking) and name the warning signs in each.",
       "Make a one-page chart of image formats: compression, transparency, animation and best use.",
       "Write three search queries a week for school topics using quotes, minus and site:gov.ph or site:edu.ph.",
@@ -163,7 +163,7 @@ addExtras("emptech", 12, {
     study: [
       "Interview a sari-sari store owner or online seller in your barangay and list which PECs you saw in their story.",
       "Write every costing formula on one card and solve one pricing problem a day using a local product.",
-      "Practise writing a value proposition and USP for businesses you pass on the way to school.",
+      "Practice writing a value proposition and USP for businesses you pass on the way to school.",
       "Keep a one-week cash record of your own allowance to get used to receipts and disbursements.",
       "Check break-even answers by multiplying back: units × contribution margin should equal the fixed costs."
     ]
@@ -209,9 +209,9 @@ addExtras("css", 11, {
     study: [
       "Make flash cards with a part on one side and its job and a typical failure symptom on the other.",
       "Recite the safe assembly order out loud until you can say it without notes; then explain why each step comes where it does.",
-      "Practise five binary-to-decimal and five decimal-to-binary conversions every day for a week.",
+      "Practice five binary-to-decimal and five decimal-to-binary conversions every day for a week.",
       "Write the 5S steps in Japanese and English and apply them to your own study desk.",
-      "Never practise on a plugged-in computer: study the parts from pictures, manuals or an unplugged old unit with a teacher."
+      "Never practice on a plugged-in computer: study the parts from pictures, manuals or an unplugged old unit with a teacher."
     ]
   }
 });
@@ -230,7 +230,7 @@ addExtras("css", 12, {
     ],
     study: [
       "Write the T568A and T568B color orders ten times; remember that only the green and orange pairs trade places.",
-      "Practise reading IP addresses: for ten made-up addresses, give the class, whether private, network and broadcast addresses.",
+      "Practice reading IP addresses: for ten made-up addresses, give the class, whether private, network and broadcast addresses.",
       "Draw your home or school network as a diagram, labeling each device and the topology.",
       "Learn the six troubleshooting steps as a checklist and use them on any real problem, even a phone that will not charge.",
       "Make a table of malware types with how each spreads and one sign that a computer has it."
@@ -254,7 +254,7 @@ addExtras("prog", 11, {
       "Trace code on paper with a table of variables before you run it; predicting the output is the core exam skill.",
       "Write the pseudocode or flowchart first for every program, even short ones, before typing any Java.",
       "Keep a list of your own bugs and what caused them; the same mistakes (missing semicolons, <= in array loops) repeat.",
-      "Practise integer division and modulus with ten quick examples until 17 / 5 = 3 and 17 % 5 = 2 are automatic.",
+      "Practice integer division and modulus with ten quick examples until 17 / 5 = 3 and 17 % 5 = 2 are automatic.",
       "Turn daily tasks into algorithms, such as computing a jeepney fare or splitting a bill, and write them as pseudocode."
     ]
   }
@@ -296,8 +296,8 @@ addExtras("cookery", 11, {
     study: [
       "Copy the conversion table onto a card and keep it in the kitchen; use it whenever someone at home follows a recipe.",
       "Classify the cooking method of every ulam your family eats for a week.",
-      "Practise costing with real palengke prices: cost one family dish and find its price per serving.",
-      "Always practise cooking skills with an adult present when you use the stove or a knife, and follow the kitchen safety rules in the lesson.",
+      "Practice costing with real palengke prices: cost one family dish and find its price per serving.",
+      "Always practice cooking skills with an adult present when you use the stove or a knife, and follow the kitchen safety rules in the lesson.",
       "Say the steps of cleaning and sanitizing in order while washing dishes at home until they become a habit."
     ]
   }
@@ -318,7 +318,7 @@ addExtras("cookery", 12, {
     ],
     study: [
       "Make a chart of each ingredient and its job, and test yourself by covering the job column.",
-      "Practise baker's percentage with different flour weights until you can compute a whole formula quickly.",
+      "Practice baker's percentage with different flour weights until you can compute a whole formula quickly.",
       "Learn the twelve stages of bread making in order by writing each on a slip of paper and arranging them.",
       "Keep a fault-and-cause table and add to it whenever a product at home or in class does not turn out right.",
       "When you bake at home, have an adult present for the oven and knives, use oven mitts, and price the batch afterward as practice."
