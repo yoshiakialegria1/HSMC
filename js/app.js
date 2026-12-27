@@ -1,31 +1,79 @@
 /* Shared helpers used by every page: saved state and small DOM utilities. */
 
-const Store = {
-  read(key, fallback) {
-    try {
-      const raw = localStorage.getItem("hsmc." + key);
-      return raw === null ? fallback : JSON.parse(raw);
-    } catch (e) {
-      return fallback;
+/* Saved state in this browser. Every key starts with the prefix. */
+function createStore(prefix) {
+  return {
+    read(key, fallback) {
+      try {
+        const raw = localStorage.getItem(prefix + key);
+        return raw === null ? fallback : JSON.parse(raw);
+      } catch (e) {
+        return fallback;
+      }
+    },
+    /* Returns false if the browser refuses (e.g. private mode): the site still works for this visit. */
+    write(key, value) {
+      try {
+        localStorage.setItem(prefix + key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
+    remove(key) {
+      try {
+        localStorage.removeItem(prefix + key);
+      } catch (e) {
+        /* nothing stored, nothing to remove */
+      }
     }
-  },
-  /* Returns false if the browser refuses (e.g. private mode): the site still works for this visit. */
-  write(key, value) {
-    try {
-      localStorage.setItem("hsmc." + key, JSON.stringify(value));
-      return true;
-    } catch (e) {
-      return false;
-    }
-  },
-  remove(key) {
-    try {
-      localStorage.removeItem("hsmc." + key);
-    } catch (e) {
-      /* nothing stored, nothing to remove */
-    }
-  }
+  };
+}
+
+/* What this learner saved. After signing in, js/firebase.js switches to a store of that account's own. */
+let Store = createStore("hsmc.");
+
+/*
+ * Everything a learner can have saved (the light or dark theme belongs to the device instead).
+ * Each item has a check, so a damaged or unrelated progress file can't break the site.
+ */
+const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
+const SAVED_ITEMS = {
+  prefs: isObject, learned: isObject, practice: isObject, missed: isObject, cards: isObject,
+  activity: isObject, saved: isObject, last: isObject,
+  notes: value => isObject(value) && Object.values(value).every(note => typeof note === "string"),
+  results: value => Array.isArray(value) && value.every(r => isObject(r) && Array.isArray(r.subjects))
 };
+
+function savedData(store) {
+  const data = {};
+  Object.keys(SAVED_ITEMS).forEach(key => {
+    const value = store.read(key, null);
+    if (value !== null) data[key] = value;
+  });
+  return data;
+}
+
+function progressCounts(data) {
+  const size = key => Object.keys(data[key] || {}).length;
+  return {
+    learned: size("learned"), practice: size("practice"), exams: size("results"),
+    cards: size("cards"), saved: size("saved"), notes: size("notes")
+  };
+}
+
+/* "3 lessons learned, 1 test exam", leaving out whatever there is none of. */
+function describeProgress(data) {
+  const counts = progressCounts(data);
+  return [
+    [counts.learned, "lesson learned", "lessons learned"],
+    [counts.practice, "lesson practiced", "lessons practiced"],
+    [counts.exams, "test exam", "test exams"],
+    [counts.cards, "flashcard known", "flashcards known"],
+    [counts.saved, "saved lesson", "saved lessons"],
+    [counts.notes, "note", "notes"]
+  ].filter(([n]) => n).map(([n, one, many]) => n + " " + (n === 1 ? one : many)).join(", ") || "no progress yet";
+}
 
 /* The learner's choice from the landing page, or null if it is missing or invalid. */
 function getPrefs() {

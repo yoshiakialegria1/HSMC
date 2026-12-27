@@ -70,6 +70,7 @@
   document.getElementById("intro-text").textContent =
     gradeLabel(prefs.grade, prefs.strand) + ". Multiple-choice questions. " +
     "You'll get a score for each subject, an explanation for every answer and a list of lessons to review.";
+  document.getElementById("guest-hint").hidden = !Account.enabled || Boolean(Account.user);
   document.getElementById("mine-label").textContent =
     "My subjects (" + scopes.mine.subjects.length + ")" +
     (scopes.mine.subjects.length <= 4 ? " — " + scopes.mine.subjects.map(subjectName).join(", ") : "");
@@ -184,6 +185,7 @@
       result.limit = timer.limit / 1000;
       timer = null;
     }
+    if (Account.user) result.unsent = true;  /* until the account has it: see saveStatus */
     const results = Store.read("results", []);
     results.push(result);
     Store.write("results", results);
@@ -192,6 +194,28 @@
 
     showResults(result, results);
     showHistory(results);
+  }
+
+  /* Say where this score was saved. A signed-in learner's score is sent to their account now, or later if that fails. */
+  function saveStatus(result) {
+    if (!Account.enabled) return null;
+    const kept = () => Store.read("results", []).find(r => r.date === result.date);
+    if (!kept()) return el("p", { class: "form-message" }, "This browser isn't letting HSMC save anything, so this score won't be kept.");
+    const status = el("p", { class: "hint", role: "status" });
+    if (!Account.user) {
+      status.append("This score is saved in this browser only. ",
+        el("a", { href: "account.html" }, "Sign in or create an account"), " to keep your scores online.");
+      return status;
+    }
+    status.textContent = "Saving your score to your account…";
+    Account.sync().catch(error => error).then(error => {
+      const waiting = kept().unsent;
+      status.className = waiting ? "form-message" : "notice";
+      status.textContent = waiting
+        ? "Your score isn't in your account yet. " + error.message + " It's saved in this browser, and HSMC will send it the next time you open it while signed in."
+        : "✓ Your score is saved in your account.";
+    });
+    return status;
   }
 
   function scoreBar(pct) {
@@ -270,6 +294,7 @@
       time,
       el("div", { class: "level " + level.tone }, level.label),
       el("p", null, level.advice),
+      saveStatus(result),
       el("div", { class: "actions" }, retake, el("a", { class: "btn", href: "learn.html" }, "Back to lessons")));
 
     const breakdown = el("section", { class: "panel" }, el("h2", null, "Score by subject"));
@@ -373,7 +398,7 @@
   }
 
   function showHistory(results) {
-    if (!results.length) return;
+    historyBox.hidden = !results.length;
     const rows = results.map((r, index) => ({ r, index })).reverse().slice(0, 10).map(({ r, index }) => {
       const pct = percent(r.score, r.total);
       const previous = previousResult(results, index);
@@ -392,8 +417,12 @@
           el("thead", null, el("tr", null,
             ["Date", "Grade", "Subjects", "Score", "Level", "Change"].map(h => el("th", { scope: "col" }, h)))),
           el("tbody", null, rows))));
-    historyBox.hidden = false;
   }
+
+  /* Results from the account arrived (exams taken on another computer). */
+  document.addEventListener("hsmc-results", () => {
+    if (!intro.hidden) showHistory(Store.read("results", []));
+  });
 
   document.getElementById("start-exam").addEventListener("click", startExam);
   form.addEventListener("change", () => { message.textContent = ""; updateAnswered(); });
